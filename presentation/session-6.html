@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Session 6C · User flows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css?v=23">
+  <link rel="stylesheet" href="deck-v2.css?v=12">
+  <link rel="stylesheet" href="mobile.css?v=9">
+  <style>
+    .s6-two, .s6-three, .s6-four {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .s6-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s6-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .s6-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .s6-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+    .s6-card strong {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--lime);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .s6-card h3 {
+      margin: 0 0 .45rem;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      line-height: 1.1;
+    }
+    .s6-card p { color: var(--muted); font-size: clamp(.72rem, .95vw, .84rem); line-height: 1.55; }
+    .s6-path {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+    .s6-path span {
+      flex: 1;
+      padding: .85rem .65rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      text-align: center;
+      font-size: clamp(.68rem, .95vw, .86rem);
+      line-height: 1.35;
+    }
+    .s6-path b { color: var(--lime); font-size: 1.25rem; }
+    .s6-symbols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .7rem;
+      margin-top: 1.25rem;
+    }
+    .s6-symbols article { text-align: center; padding: .9rem .65rem; border: 1px solid var(--line); }
+    .s6-symbols strong { display: block; color: var(--lime); margin-bottom: .4rem; font-size: .85rem; }
+    .s6-symbols span { color: var(--muted); font-size: .75rem; }
+    .s6-shape {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 34px;
+      margin: 0 auto .65rem;
+      border: 1px solid var(--lime);
+      color: var(--paper);
+      font-size: .6rem;
+      letter-spacing: .06em;
+    }
+    .s6-shape.oval { width: 66px; border-radius: 999px; }
+    .s6-shape.diamond { width: 36px; height: 36px; transform: rotate(45deg); }
+    .s6-shape.diamond span { transform: rotate(-45deg); }
+    .s6-source { margin-top: 1.1rem; font-size: .75rem; color: var(--muted); }
+    .s6-source a { color: var(--lime); }
+    .s6-resource-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .8rem; }
+    .s6-resource-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(212,241,105,.35);
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .s6-resource-links a:hover, .s6-resource-links a:focus-visible {
+      background: rgba(212,241,105,.08);
+      text-decoration: underline;
+    }
+    .s6-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+    .s6-output-card { padding: .7rem .8rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-output-card h3 { margin: 0 0 .35rem; color: var(--lime); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .s6-output-card p, .s6-output-card li { color: var(--muted); font-size: clamp(.65rem, .82vw, .76rem); line-height: 1.4; }
+    .s6-output-card ol, .s6-output-card ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+    .s6-output-card li { margin: .08rem 0; }
+    .s6-prompt {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(212,241,105,.24);
+      background: rgba(0,0,0,.2);
+      color: var(--paper);
+      font: clamp(.67rem, .85vw, .82rem)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .s6-login-root, .s6-login-choice {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      border: 1px solid var(--lime);
+      background: rgba(212,241,105,.07);
+      text-align: center;
+      font-size: .8rem;
+    }
+    .s6-login-root { border-radius: 999px; }
+    .s6-login-down { margin: .25rem auto; color: var(--lime); text-align: center; }
+    .s6-login-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .s6-login-branch { padding: .8rem 1rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-login-branch h3 { margin: 0 0 .55rem; color: var(--lime); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s6-login-step { padding: .48rem .6rem; border: 1px solid var(--line); text-align: center; font-size: .72rem; line-height: 1.35; }
+    .s6-login-arrow { margin: .12rem 0; color: var(--lime); text-align: center; line-height: 1; }
+    .s6-login-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .5rem; }
+    .s6-login-outcomes span { padding: .45rem; background: rgba(212,241,105,.06); color: var(--paper); font-size: .65rem; line-height: 1.4; }
+    .s6-login-note { margin-top: .55rem; color: var(--muted); font-size: .62rem; line-height: 1.4; }
+    @media (max-width: 800px) {
+      .s6-two, .s6-three, .s6-four { grid-template-columns: 1fr; }
+      .s6-path { display: grid; grid-template-columns: 1fr; }
+      .s6-path b { transform: rotate(90deg); text-align: center; }
+      .s6-symbols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s6-login-branches, .s6-login-outcomes { grid-template-columns: 1fr; }
+      .s6-output-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="deck-v2" data-deck-title="Session 6C · User flows">
+  <main class="deck" aria-live="polite">
+    <section class="slide cover title-only is-active" data-title="Session 6C · User flows">
+      <div class="slide-meta"><span>SESSION 06C</span><span>FROM USER NEED TO ROUTE</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">The path is the product</p>
+        <h1>User<br>flows.</h1>
+        <p class="lede">How do we help someone get where they need to go—with fewer wrong turns?</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+
+    <section class="slide approach-intro" data-title="The wrong turn">
+      <div class="slide-meta"><span>OPEN QUESTION</span><span>DON'T ANSWER YET</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Imagine this</p>
+        <h2>A user opens your app.<br><em>Then gets lost.</em></h2>
+        <p class="approach-intro-lede">Is that a screen problem—or did we design the wrong path?</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="What is a user flow?">
+      <div class="slide-meta"><span>REVEAL · THE DEFINITION</span><span>01 / 06</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The route, not the decoration</p>
+          <h2>A user flow maps the path to one task.</h2>
+          <p class="lp-subtitle">It shows the path a user can take while interacting with a product—and focuses on the user's needs and the most efficient way to meet them.</p>
+        </div>
+        <div class="s6-path" aria-label="Example user flow: open app, choose, start, finish">
+          <span>Enter</span><b aria-hidden="true">→</b><span>Choose</span><b aria-hidden="true">→</b><span>Do the task</span><b aria-hidden="true">→</b><span>Reach the goal</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Journey map or user flow?">
+      <div class="slide-meta"><span>ONE PRODUCT · TWO LENSES</span><span>COMPARE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">A useful distinction</p>
+          <h2>One tells the story.<br>The other draws the route.</h2>
+        </div>
+        <div class="s6-two">
+          <article class="s6-card"><strong>Journey map</strong><h3>The wider experience</h3><p><strong>Focus:</strong> emotions, motivations and experience.<br><strong>Purpose:</strong> empathize.<br><strong>Structure:</strong> complex and intricate.<br><strong>Used by:</strong> strategists, marketers and UX designers.<br><strong>Represents:</strong> multiple interactions.</p></article>
+          <article class="s6-card"><strong>User flow</strong><h3>The task inside a product</h3><p><strong>Focus:</strong> steps, sequences and interactions.<br><strong>Purpose:</strong> design efficient task completion.<br><strong>Structure:</strong> linear and structured.<br><strong>Used by:</strong> UX/UI designers and developers.<br><strong>Represents:</strong> one interaction.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Ask:</strong> Are we learning what the experience feels like—or designing how one task gets done?</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Six decisions shape a flow">
+      <div class="slide-meta"><span>THE METHOD</span><span>06 DECISIONS</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Before the boxes and arrows</p>
+        <h2>Six decisions<br>shape a useful flow.</h2>
+        <p class="approach-intro-lede">First understand the person. The diagram comes later.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="1. Understand the user's journey">
+      <div class="slide-meta"><span>STEP 01</span><span>UNDERSTAND</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Start with the person</p>
+          <h2>What is happening before the app?</h2>
+          <p class="lp-subtitle">Use personas to understand users' needs and motivations. Use a customer journey map to look across their interactions with the organization.</p>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Who?</strong><h3>The user</h3><p>Whose needs and motivations should shape this route?</p></article>
+          <article class="s6-card"><strong>What?</strong><h3>The situation</h3><p>What are they trying to do, and what is happening around them?</p></article>
+          <article class="s6-card"><strong>Where?</strong><h3>The experience</h3><p>What has happened before this interaction—and what happens after?</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="2. Match goals with aspirations">
+      <div class="slide-meta"><span>STEP 02</span><span>ALIGN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Two goals can disagree</p>
+          <h2>What the product wants may not be what the user wants.</h2>
+        </div>
+        <div class="s6-two">
+          <article class="s6-card"><strong>Product objective</strong><h3>What does the organization need?</h3><p>For example: a sale, a sign-up, or another product outcome.</p></article>
+          <article class="s6-card"><strong>User aspiration</strong><h3>What is the person trying to achieve?</h3><p>Use the persona and journey map to find the user's goal—and align the flow with it.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Curiosity check:</strong> If a sign-up adds friction before the user gets value, whose goal did the flow serve?</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="3. Find the entry point">
+      <div class="slide-meta"><span>STEP 03</span><span>FIND THE START</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Flows have beginnings</p>
+          <h2>Where does this task actually start?</h2>
+          <p class="lp-subtitle">Possible entry points include direct traffic, organic search and social media. The right starting point depends on how the person arrives.</p>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Direct</strong><h3>They came looking</h3><p>What task do they expect to continue?</p></article>
+          <article class="s6-card"><strong>Search</strong><h3>They found a result</h3><p>Does the landing place match what they searched for?</p></article>
+          <article class="s6-card"><strong>Social</strong><h3>They stumbled across it</h3><p>What context or explanation is missing?</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The entry point has a context">
+      <div class="slide-meta"><span>STEP 03 · LOOK CLOSER</span><span>CONTEXT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The same entry can mean different things</p>
+          <h2>Ask what the person brings with them.</h2>
+        </div>
+        <ul class="lp-list">
+          <li><span>What is the user's context when they enter the flow?</span></li>
+          <li><span>Are they actively seeking the product—or did they come across it?</span></li>
+          <li><span>Are they trying to solve a problem? If so, which one?</span></li>
+        </ul>
+        <div class="lp-checkpoint"><p><strong>Design tension:</strong> Simpler diagrams are easier to read—but oversimplification can hide what a user needs to understand.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="4. Craft the task steps">
+      <div class="slide-meta"><span>STEP 04</span><span>SHAPE THE ROUTE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Between the entry and the goal</p>
+          <h2>What does the user need to do next?</h2>
+        </div>
+        <div class="s6-two">
+          <article class="s6-card"><strong>Include</strong><h3>Steps that answer real questions</h3><p>Use the persona and journey map to identify the content and actions needed between the starting point and the final goal.</p></article>
+          <article class="s6-card"><strong>Challenge</strong><h3>Every extra step</h3><p>Can you reduce steps? Could the person complete the task first, then provide additional information?</p></article>
+        </div>
+        <p class="lp-subtitle">Map each entry point and process. Look for overlap, then streamline and simplify the routes.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="5. Visualize the flow">
+      <div class="slide-meta"><span>STEP 05</span><span>MAKE IT VISIBLE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">A shared visual language</p>
+          <h2>Let each shape answer a different question.</h2>
+          <p class="lp-subtitle">IxDF recommends standard UML conventions to make stages clear. Pair the shapes with concise labels.</p>
+        </div>
+        <div class="s6-symbols">
+          <article><span class="s6-shape oval">START</span><strong>Oval</strong><span>Start or end</span></article>
+          <article><span class="s6-shape">STEP</span><strong>Rectangle</strong><span>Action or process</span></article>
+          <article><span class="s6-shape diamond"><span>?</span></span><strong>Diamond</strong><span>Decision</span></article>
+          <article><span class="s6-shape">INPUT</span><strong>Parallelogram</strong><span>User input</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="6. Refine with feedback">
+      <div class="slide-meta"><span>STEP 06</span><span>TEST & REFINE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The first draft is a question</p>
+          <h2>Will this route make sense to someone else?</h2>
+          <p class="lp-subtitle">Share the initial flow with teammates. Incorporate perspectives from across the team, refine it, and use the final flow to guide design and development.</p>
+        </div>
+        <div class="s6-path" aria-label="Share, get feedback, refine, guide design and development">
+          <span>Share</span><b aria-hidden="true">→</b><span>Hear feedback</span><b aria-hidden="true">→</b><span>Refine</span><b aria-hidden="true">→</b><span>Guide the work</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Can a flow be too simple?">
+      <div class="slide-meta"><span>PAUSE & PREDICT</span><span>YOUR TURN</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">A diagram can look perfect and still fail</p>
+        <h2>Can a flow be<br><em>too simple?</em></h2>
+        <p class="approach-intro-lede">What might disappear when we remove every “extra” step?</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Entry, landing, process">
+      <div class="slide-meta"><span>REVEAL · FOLLOW THE FUNNEL</span><span>ENTRY → GOAL</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">A task-completion funnel</p>
+          <h2>Don't skip the welcome between the click and the task.</h2>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>01 · Entry point</strong><h3>How did they arrive?</h3><p>Banner ad, search text, email or another starting point.</p></article>
+          <article class="s6-card"><strong>02 · Landing page</strong><h3>How are they welcomed?</h3><p>Does the page initiate the process they came for?</p></article>
+          <article class="s6-card"><strong>03 · Process</strong><h3>What happens next?</h3><p>Design the steps that help the person complete the task.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Three flows, three different problems">
+      <div class="slide-meta"><span>EXAMPLES · 01—03</span><span>SPOT THE BRANCH</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Examples from the article</p>
+          <h2>Where does the path branch?</h2>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Health app</strong><h3>Notification → choice</h3><p>A short-look alert can lead to more detail, a voice message or template. The menu also leads to status, messages and favorites.</p></article>
+          <article class="s6-card"><strong>E-commerce</strong><h3>Product → checkout</h3><p>Explore products, inspect details and reviews, add to cart, adjust the cart, then check out.</p></article>
+          <article class="s6-card"><strong>Login</strong><h3>One goal → multiple routes</h3><p>Choose Facebook, Google, LinkedIn or email. Social sign-in redirects for permission and confirmation; email uses a form, verification and resend.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Upgrade your flow: goal, feedback, simplicity">
+      <div class="slide-meta"><span>UPGRADE THE DIAGRAM</span><span>01 / 02</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Three improvements</p>
+          <h2>Start with why. Keep learning. Remove friction.</h2>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Start with user goals</strong><h3>Not with your first screen</h3><p>Let what users aim to achieve drive the wireflow's structure.</p></article>
+          <article class="s6-card"><strong>Incorporate feedback</strong><h3>Test prototypes and wireframes</h3><p>Use what testing reveals to improve the route.</p></article>
+          <article class="s6-card"><strong>Simplify pathways</strong><h3>Make navigation easier</h3><p>Streamline paths to reduce complexity and improve navigation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Upgrade your flow: clarity and iteration">
+      <div class="slide-meta"><span>UPGRADE THE DIAGRAM</span><span>02 / 02</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Four more improvements</p>
+          <h2>Can every person see where the route starts and ends?</h2>
+        </div>
+        <ul class="lp-list">
+          <li><span><strong>Visual clarity:</strong> use consistent symbols and colors.</span></li>
+          <li><span><strong>Entry and exit points:</strong> mark them to identify where people may drop off.</span></li>
+          <li><span><strong>Business alignment:</strong> check that the flow supports the organization's objectives.</span></li>
+          <li><span><strong>Iteration:</strong> update the diagram when designs or user needs change.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Why draw a user flow?">
+      <div class="slide-meta"><span>WHY IT'S USEFUL</span><span>FIVE PAYOFFS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Before polishing screens</p>
+          <h2>What can the path reveal early?</h2>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>01 · Clarity</strong><h3>See the sequence</h3><p>Clarify which screens or pages a user navigates.</p></article>
+          <article class="s6-card"><strong>02 · Issues</strong><h3>Find roadblocks</h3><p>Spot likely obstacles before they reach the product.</p></article>
+          <article class="s6-card"><strong>03 · Communication</strong><h3>Share the same picture</h3><p>Give technical and non-technical teammates a visual they can understand.</p></article>
+          <article class="s6-card"><strong>04 · Testing</strong><h3>Write scenarios</h3><p>Use the flow to create user-testing scenarios.</p></article>
+          <article class="s6-card"><strong>05 · Refinement</strong><h3>Improve the experience</h3><p>Review and optimize how the user completes the task.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The Flow Canvas">
+      <div class="slide-meta"><span>OUR REPEATABLE FRAMEWORK</span><span>ONE CANVAS PER TASK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The Flow Canvas</p>
+          <h2>Six prompts. One clear route.</h2>
+          <p class="lp-subtitle">Use one canvas for one user goal. Map the ideal task path first; add branches only when a real decision or recovery needs them.</p>
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>01 · Who</strong><h3>User + moment</h3><p>Which person is this for? What is happening when they need it?</p></article>
+          <article class="s6-card"><strong>02 · Why</strong><h3>One outcome</h3><p>What is the specific task they want to finish?</p></article>
+          <article class="s6-card"><strong>03 · Start</strong><h3>Entry point</h3><p>Where do they enter, and what context do they bring?</p></article>
+          <article class="s6-card"><strong>04 · Route</strong><h3>Steps + inputs</h3><p>What do they do, and what information is needed to move forward?</p></article>
+          <article class="s6-card"><strong>05 · Branch</strong><h3>Decisions + recovery</h3><p>What can go another way? How can the user recover or choose again?</p></article>
+          <article class="s6-card"><strong>06 · Finish</strong><h3>Success + proof</h3><p>What does done look like? How will you test that the route makes sense?</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Canvas rule:</strong> If two tasks have different goals or end states, draw two flows—not one giant diagram.</p></div>
+        <div class="s6-resource-links" aria-label="Flow mapping resources">
+          <a href="https://www.figma.com/board/ck9fau16Ad4TNY8mDJGQRy/User-Flow---Task-Flow--Community-?node-id=0-1&amp;p=f&amp;t=bEkxT0YFdvAC8UIm-0" target="_blank" rel="noopener noreferrer">Open the FigJam flow board</a>
+          <a href="https://www.figma.com/community/file/1174820493855619258/user-flow-template" target="_blank" rel="noopener noreferrer">Open the Figma flow template</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Example · login and sign-up flow">
+      <div class="slide-meta"><span>WORKED EXAMPLE</span><span>ONE GOAL · TWO ROUTES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Example login / sign-up flow</p>
+          <h2>How can a new user create an account?</h2>
+        </div>
+        <div class="s6-login-root">START · Sign-up page</div>
+        <div class="s6-login-down" aria-hidden="true">↓</div>
+        <div class="s6-login-choice">Choose a method</div>
+        <div class="s6-login-branches">
+          <article class="s6-login-branch">
+            <h3>Route A · Email</h3>
+            <div class="s6-login-step">Enter email + required details</div>
+            <div class="s6-login-arrow" aria-hidden="true">↓</div>
+            <div class="s6-login-step">Submit form · verification email sent</div>
+            <div class="s6-login-outcomes">
+              <span><strong>Verified</strong><br>Account created → dashboard</span>
+              <span><strong>Not received?</strong><br>Resend verification → check email</span>
+            </div>
+          </article>
+          <article class="s6-login-branch">
+            <h3>Route B · Social sign-in</h3>
+            <div class="s6-login-step">Choose Facebook, Google or LinkedIn</div>
+            <div class="s6-login-arrow" aria-hidden="true">↓</div>
+            <div class="s6-login-step">Redirect to provider · review permission</div>
+            <div class="s6-login-outcomes">
+              <span><strong>Permission granted</strong><br>Return to app → confirm → dashboard</span>
+              <span><strong>Cancelled / denied</strong><br>Return to method choice</span>
+            </div>
+            <p class="s6-login-note">Recovery for a denied permission is a proposed branch to validate with users.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="AI prompt template · assigned area">
+      <div class="slide-meta"><span>AI PROMPT TEMPLATE</span><span>PART 1 · YOUR AREA</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Reusable for every team</p>
+          <h2>Tell the AI which area is yours.</h2>
+        </div>
+        <pre class="s6-prompt">Act as a UX flow-mapping partner. Help my team identify the candidate user-task flows ONLY for our assigned product area. We will draw the diagrams ourselves.
+
+PROJECT: [name and short description]
+PRODUCT / PLATFORM: [website, mobile app, service, etc.]
+MY TEAM'S AREA: [e.g. onboarding, search, meditation player, journal, profile]
+AREA RESPONSIBILITIES: [features and tasks owned by this area]
+USERS / PERSONAS: [who uses this area, their needs and context]
+USER GOALS / TASKS: [known goals, or "identify candidates from the area description"]
+ENTRY POINTS / HANDOFFS: [how users arrive; other areas this connects to]
+RESEARCH EVIDENCE: [findings, quotes, or "not available yet"]
+BUSINESS OBJECTIVES: [what the organization needs]
+SCOPE / RULES / CONSTRAINTS: [in-scope features, channels, policies, platform limits]
+
+If critical information is missing, ask up to 5 focused questions first. Do not invent research or present assumptions as facts. Label suggestions and unknowns clearly.</pre>
+        <div class="lp-checkpoint"><p><strong>Next:</strong> Copy Part 2 after this block, then paste both parts together into your AI tool.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="AI prompt template · detailed text output">
+      <div class="slide-meta"><span>AI PROMPT TEMPLATE</span><span>PART 2 · TEXT OUTPUT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Continue the prompt · demand this detail</p>
+          <h2>Get a clear written spec for every task.</h2>
+        </div>
+        <pre class="s6-prompt">After clarifying, list distinct candidate flows ONLY for MY TEAM'S AREA. Separate each user goal into its own flow. Group by persona or feature and explain priority.
+
+For EACH flow, use these headings in plain text:
+1. Flow ID, name, priority, and why it belongs in this area.
+2. User/persona, context, goal, and what success means to them.
+3. Trigger, preconditions, entry point, and relevant handoff from another area.
+4. Happy path as numbered steps. For each step state: actor (user/system), action or input, screen/page only if known, and system response.
+5. Every decision: the condition and each possible outcome, described in words.
+6. Alternate paths: back, skip, cancel, interruption, or a different valid choice.
+7. Errors and recovery: what can fail, what the user sees, how they retry or continue.
+8. End states: successful, incomplete, abandoned, and where the user goes next.
+9. Dependencies on other areas, evidence that supports the steps, assumptions to verify, and open research questions.
+
+TEXT ONLY: no diagram, flowchart, Mermaid, code, ASCII flow, table, or image. Use headings and numbered lists; do not use arrows. Do not invent screens or policies. Finish with area coverage, exclusions, unknowns, and user-test questions. Do not claim completeness until the team confirms scope.</pre>
+        <div class="lp-checkpoint"><p><strong>Expected output:</strong> Detailed text for each candidate flow—not a diagram. Each student uses that text to draw their own flow for their area.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Example AI text output · login flow">
+      <div class="slide-meta"><span>EXAMPLE · ACCOUNT ACCESS</span><span>TEXT ONLY · STUDENTS DRAW</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">What a detailed answer can look like</p>
+          <h2>Example flow spec · returning user logs in with email</h2>
+          <p class="lp-subtitle">Illustrative output only. No project research or password policy was provided; check the assumptions before drawing.</p>
+        </div>
+        <div class="s6-output-grid">
+          <article class="s6-output-card">
+            <h3>Scope + entry</h3>
+            <p><strong>ID:</strong> AUTH-01 · <strong>Priority:</strong> candidate high (confirm with the team)<br><strong>User:</strong> returning user with an account<br><strong>Goal:</strong> sign in and continue to the intended destination<br><strong>Preconditions:</strong> signed out; account exists<br><strong>Trigger / entry:</strong> chooses “Log in” from the app entry or a protected page</p>
+          </article>
+          <article class="s6-output-card">
+            <h3>Happy path · numbered</h3>
+            <ol>
+              <li><strong>User:</strong> opens the login page; <strong>system:</strong> shows email and password fields plus a submit action.</li>
+              <li><strong>User:</strong> enters credentials and submits; <strong>system:</strong> checks required fields and validates credentials.</li>
+              <li><strong>Decision:</strong> credentials valid? Yes: create a signed-in session and continue.</li>
+              <li><strong>System:</strong> shows the signed-in destination (requested page if applicable; otherwise the agreed home screen).</li>
+            </ol>
+          </article>
+          <article class="s6-output-card">
+            <h3>Branches + recovery</h3>
+            <ul>
+              <li>Missing/invalid field: show a clear field error; keep the user on login so they can correct it.</li>
+              <li>Credentials not accepted: explain the problem without exposing sensitive account details; allow correction or password recovery.</li>
+              <li>Forgot password: request the account email, explain the next step, send a reset link if the account can be verified, then let the user return to login.</li>
+              <li>User cancels: leave login and return to the previous page or public entry point (confirm expected behavior).</li>
+            </ul>
+          </article>
+          <article class="s6-output-card">
+            <h3>End states + questions</h3>
+            <p><strong>Success:</strong> signed in at the intended destination.<br><strong>Unresolved:</strong> still signed out with a recovery option.<br><strong>Verify:</strong> Is email/password login supported? What is the reset policy? How are locked accounts handled? Where should sign-in return the user?<br><strong>Evidence status:</strong> all rules above are examples to confirm, not research findings.</p>
+          </article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Draw it:</strong> Turn the numbered steps into process boxes, the “credentials valid?” check into a decision, then add the recovery paths and end states yourself.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Studio challenge">
+      <div class="slide-meta"><span>STUDIO · 15 MINUTES</span><span>PAIR UP</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Now make the route visible</p>
+        <h2>Can a beginner<br>start in two minutes?</h2>
+        <p class="approach-intro-lede">Fill in the prompt for your assigned area. Use the detailed text output as a guide, then draw and verify your own flow.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Build a first user flow">
+      <div class="slide-meta"><span>STUDIO · MAKE</span><span>ONE TASK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">A first draft, not a finished product</p>
+          <h2>From user goal to a testable route.</h2>
+        </div>
+        <ol class="lp-rules">
+          <li><span class="lp-rule-num">01</span><span><strong>Define</strong> the product objective and the user's desired outcome.</span></li>
+          <li><span class="lp-rule-num">02</span><span><strong>Research</strong> users to understand their needs and behavior.</span></li>
+          <li><span class="lp-rule-num">03</span><span><strong>Develop personas</strong> that represent different user types.</span></li>
+          <li><span class="lp-rule-num">04</span><span><strong>List</strong> the main tasks users need to perform.</span></li>
+          <li><span class="lp-rule-num">05</span><span><strong>Sketch</strong> the basic route from entry to goal.</span></li>
+          <li><span class="lp-rule-num">06</span><span><strong>Detail</strong> each step, user action and decision.</span></li>
+          <li><span class="lp-rule-num">07</span><span><strong>Test</strong> with real users, gather feedback and improve.</span></li>
+          <li><span class="lp-rule-num">08</span><span><strong>Finalize</strong> the diagram so it is clear and comprehensive.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Assignment · journey map plus flow">
+      <div class="slide-meta"><span>TAKE IT FORWARD</span><span>BEFORE SESSION 7</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Assignment · meditation app</p>
+          <h2>Turn research into a route a beginner can follow.</h2>
+        </div>
+        <div class="lp-assignment">
+          <p class="lp-assignment-label">Deliver</p>
+          <p>Create one user journey map and one simplified user flow for a beginner trying to start a calming session. Use the Flow Canvas, show the task and friction points, and mark any AI-generated assumptions before improving the route.</p>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Check before you share:</strong> Is the user's goal clear? Can a classmate follow the entry, choices, steps and end state without you explaining it?</p></div>
+        <div class="s6-resource-links" aria-label="Flow mapping resources">
+          <a href="https://www.figma.com/board/ck9fau16Ad4TNY8mDJGQRy/User-Flow---Task-Flow--Community-?node-id=0-1&amp;p=f&amp;t=bEkxT0YFdvAC8UIm-0" target="_blank" rel="noopener noreferrer">Open the FigJam flow board</a>
+          <a href="https://www.figma.com/community/file/1174820493855619258/user-flow-template" target="_blank" rel="noopener noreferrer">Open the Figma flow template</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide quote-slide" data-title="The route is the experience">
+      <div class="slide-meta"><span>SESSION 06C</span><span>EXIT CHECK</span></div>
+      <div class="quote-wrap">
+        <p class="eyebrow">Leave with this</p>
+        <blockquote>A journey map helps us understand the experience.<br>A user flow helps us design the task.</blockquote>
+        <p class="quote-detail">What is one decision you would test with a real user?</p>
+        <p class="s6-source">Lesson source: <a href="https://ixdf.org/literature/topics/user-flows" target="_blank" rel="noreferrer">Interaction Design Foundation · “User Flows” (updated 2026)</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="Slide controls">
+    <button class="prev" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" aria-live="polite">01 / 27</span>
+    <button class="next" type="button" aria-label="Next slide">→</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <script src="deck.js"></script>
+</body>
+</html>

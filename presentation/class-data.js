@@ -82,6 +82,19 @@ window.CLASS_GALLERY = {
       ],
       notes: { label: "Class notes", href: "notes.html#session-5" },
       assignmentIds: ["assign-mobile-flow"]
+    },
+    {
+      id: "session-6",
+      number: "06",
+      date: "5 November 2026",
+      title: "Research to route",
+      focus: "Turn raw research into a clear user task, a task flow, and a beginner-friendly happy path in Figma.",
+      status: "published",
+      slides: [
+        { label: "Session 6C deck", href: "session-6.html", note: "User flows" }
+      ],
+      notes: { label: "Class notes", href: "notes.html#session-6" },
+      assignmentIds: ["assign-journey-path"]
     }
   ],
   assignments: [
@@ -124,6 +137,14 @@ window.CLASS_GALLERY = {
       due: "Before Session 6",
       summary: "Clickthrough: a stranger starts a calm session. Welcome → Home → Session → Player, from the Meditation App UI Kit. Make and Agent only after play works.",
       href: "notes.html#s5-assignment"
+    },
+    {
+      id: "assign-journey-path",
+      session: "06",
+      title: "Journey map + first happy path",
+      due: "Before Session 7",
+      summary: "Create one user journey map and one simplified Figma flow for a beginner. Show the task, friction points, and the improved happy path.",
+      href: "notes.html#s6-assignment"
     }
   ]
 };
