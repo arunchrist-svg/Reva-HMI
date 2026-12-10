@@ -168,6 +168,15 @@
     .s7-q article { display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
     .s7-q b { color: var(--lime); font-size: .8rem; letter-spacing: .08em; }
     .s7-q span { font-size: clamp(.8rem, 1.1vw, 1rem); }
+    .s7-q2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; }
+    .s7-q2 article { grid-template-columns: 1.6rem 1fr; padding: .45rem .65rem; }
+    .s7-q2 span { font-size: clamp(.6rem, .82vw, .78rem); }
+    .s7-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.6rem; }
+    .s7-opts article { padding: 1rem 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,.04); display: grid; gap: .5rem; align-content: start; }
+    .s7-opts b { color: var(--lime); font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1; }
+    .s7-opts span { font-size: clamp(.9rem, 1.45vw, 1.35rem); font-weight: 700; line-height: 1.25; }
+    @media (max-width: 800px) { .s7-opts { grid-template-columns: 1fr; } }
+    .s7-bigq { font-weight: 800; font-size: clamp(2rem, 4.2vw, 4.2rem) !important; line-height: 1.3 !important; max-width: 24ch; margin-bottom: .4em; }
     .s7-q small { display: block; color: var(--muted); font-size: .72em; margin-top: .15rem; }
     @media (max-width: 800px) { .s7-times, .s7-audit { grid-template-columns: 1fr; } .s7-prompt { max-height: 40vh; } }
 </style>
@@ -178,7 +187,7 @@
       <div class="slide-meta"><span>SESSION 07</span><span>THE LAST SESSION · 6 HOURS</span></div>
       <div class="grid-lines"></div>
       <div class="cover-content">
-        <p class="eyebrow">No URL, no finish</p>
+        <p class="eyebrow">No BUILD, no finish</p>
         <h1>Ship<br>it.</h1>
         <p class="lede">Can a stranger open what you designed, on their own phone, today?</p>
       </div>
@@ -190,7 +199,7 @@
       <div class="approach-intro-content">
         <p class="eyebrow">Before we polish and build</p>
         <h2>Six sessions.<br><em>Thirty minutes.</em></h2>
-        <p class="approach-intro-lede">Sessions 1 to 6, four minutes each. Then five rapid-fire questions.</p>
+        <p class="approach-intro-lede">Sessions 1 to 6, four minutes each. Then a ten-question quiz.</p>
       </div>
     </section>
 
@@ -309,16 +318,52 @@
       </div>
     </section>
 
-    <section class="slide lesson-plan" data-title="S2 remember">
-      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>REMEMBER</span></div>
+    <section class="slide lesson-plan" data-title="S2 past behaviour">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>ASK ABOUT THE PAST</span></div>
       <div class="lp-body">
         <div class="lp-heading">
-          <p class="eyebrow">User research</p>
-          <h2>Remember.</h2>
+          <p class="eyebrow">Session 02</p>
+          <h2>Ask about what happened.</h2>
+          <p class="lp-subtitle">Evidence before design. Never ask “Do you like it?”</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 290" role="img" aria-label="Do you like it gets an opinion. Tell me about the last time you gets what happened."><defs><marker id="a21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="30" width="350" height="110" rx="18" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="2"/><text x="205" y="78" font-size="26" fill="var(--muted)" font-weight="800" text-anchor="middle">Do you like it?</text><text x="205" y="112" font-size="16" fill="var(--muted)" font-weight="700" text-anchor="middle">✕  Opinion</text><path d="M205 146 V190" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#a21)"/><rect x="80" y="194" width="250" height="66" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="2"/><text x="205" y="234" font-size="18" fill="var(--muted)" font-weight="700" text-anchor="middle">A polite guess</text><rect x="420" y="30" width="350" height="110" rx="18" fill="rgba(212,241,105,.08)" stroke="var(--lime)" stroke-width="2"/><text x="595" y="70" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">Tell me about the last</text><text x="595" y="98" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">time you…</text><text x="595" y="124" font-size="16" fill="var(--lime)" font-weight="700" text-anchor="middle">✓  Past behaviour</text><path d="M595 146 V190" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#a21)"/><rect x="470" y="194" width="250" height="66" rx="10" fill="rgba(212,241,105,.14)" stroke="var(--lime)" stroke-width="2"/><text x="595" y="234" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">What actually happened</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S2 evidence">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>EVIDENCE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 02</p>
+          <h2>A quote is evidence. An insight is a pattern.</h2>
           
         </div>
-        <ul class="lp-list"><li><span>Evidence before design. Ask about <strong>past behaviour</strong>: “Tell me about the last time you…”. Never “Do you like it?”</span></li><li><span>An insight is not an opinion. A quote is evidence. “I think people want…” is a guess.</span></li><li><span>Double Diamond: Discover · Define · Develop · Deliver · Evolve.</span></li><li><span>Research sheet: 2 interviews · 5 quotes · 3 insights · 1 HMW.</span></li></ul>
-        <div class="lp-checkpoint"><p><strong>Tip:</strong> Write Know / Guess / Find out. Do not ship a guess as a fact.</p></div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 290" role="img" aria-label="Quotes lead to an insight, and the insight leads to a how-might-we question."><defs><marker id="a22" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="180" width="220" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="140" y="218" font-size="24" fill="var(--paper)" font-weight="800" text-anchor="middle">Quotes</text><text x="140" y="246" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="middle">What they said</text><rect x="290" y="115" width="220" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="400" y="153" font-size="24" fill="var(--paper)" font-weight="800" text-anchor="middle">Insight</text><text x="400" y="181" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="middle">What it means across people</text><rect x="550" y="50" width="220" height="90" rx="10" fill="rgba(212,241,105,.10)" stroke="var(--lime)" stroke-width="2"/><text x="660" y="88" font-size="24" fill="var(--lime)" font-weight="800" text-anchor="middle">HMW</text><text x="660" y="116" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="middle">What you could try</text><path d="M252 220 C272 220 272 160 288 160" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#a22)"/><path d="M512 155 C532 155 532 95 548 95" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#a22)"/><text x="30" y="40" font-size="18" fill="var(--muted)" font-weight="700" text-anchor="start">“I think people want…”</text><text x="30" y="66" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">is a guess, not a quote.</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S2 double diamond">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>DOUBLE DIAMOND</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 02</p>
+          <h2>Open up. Then narrow down. Twice.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 290" role="img" aria-label="Double Diamond: Discover, Define, Develop, Deliver, then Evolve."><defs><marker id="a23" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><polygon points="20,160 170,60 320,160 170,260" fill="rgba(255,255,255,.03)" stroke="var(--lime)" stroke-width="2"/><polygon points="340,160 490,60 640,160 490,260" fill="rgba(255,255,255,.03)" stroke="var(--lime)" stroke-width="2"/><path d="M170 60 V260 M490 60 V260" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><text x="170" y="36" font-size="16" fill="var(--muted)" font-weight="700" text-anchor="middle">The problem</text><text x="490" y="36" font-size="16" fill="var(--muted)" font-weight="700" text-anchor="middle">The solution</text><text x="100" y="166" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Discover</text><text x="250" y="166" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Define</text><text x="420" y="166" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Develop</text><text x="570" y="166" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Deliver</text><path d="M642 160 H690" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#a23)"/><rect x="694" y="130" width="90" height="60" rx="30" fill="rgba(212,241,105,.10)" stroke="var(--lime)" stroke-width="2"/><text x="739" y="166" font-size="17" fill="var(--lime)" font-weight="800" text-anchor="middle">Evolve</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S2 research sheet">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>RESEARCH SHEET</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 02</p>
+          <h2>What the sheet holds.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 230" role="img" aria-label="Research sheet: 2 interviews, 5 quotes, 3 insights, 1 how-might-we."><rect x="30" y="30" width="170" height="160" rx="12" fill="rgba(212,241,105,.06)" stroke="var(--lime)" stroke-width="2"/><text x="115" y="112" font-size="64" fill="var(--lime)" font-weight="800" text-anchor="middle">2</text><text x="115" y="160" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="middle">Interviews</text><rect x="220" y="30" width="170" height="160" rx="12" fill="rgba(212,241,105,.06)" stroke="var(--lime)" stroke-width="2"/><text x="305" y="112" font-size="64" fill="var(--lime)" font-weight="800" text-anchor="middle">5</text><text x="305" y="160" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="middle">Quotes</text><rect x="410" y="30" width="170" height="160" rx="12" fill="rgba(212,241,105,.06)" stroke="var(--lime)" stroke-width="2"/><text x="495" y="112" font-size="64" fill="var(--lime)" font-weight="800" text-anchor="middle">3</text><text x="495" y="160" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="middle">Insights</text><rect x="600" y="30" width="170" height="160" rx="12" fill="rgba(212,241,105,.06)" stroke="var(--lime)" stroke-width="2"/><text x="685" y="112" font-size="64" fill="var(--lime)" font-weight="800" text-anchor="middle">1</text><text x="685" y="160" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="middle">HMW</text></svg></figure>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> write Know / Guess / Find out. Do not ship a guess as a fact.</p></div>
       </div>
     </section>
 
@@ -702,42 +747,206 @@ TEXT ONLY: no diagram, flowchart, Mermaid, code, ASCII flow, table, or image. Us
       </div>
     </section>
 
-    <section class="slide approach-intro" data-title="Rapid fire">
-      <div class="slide-meta"><span>RAPID FIRE</span><span>0:24–0:30</span></div>
+    <section class="slide approach-intro" data-title="Quiz" data-notes="Count down 3, 2, 1 so nobody copies. Keep score on the board.">
+      <div class="slide-meta"><span>QUIZ</span><span>0:24–0:30</span></div>
       <div class="approach-intro-content">
-        <p class="eyebrow">First hand answers</p>
-        <h2>Five questions.<br><em>Hands up.</em></h2>
-        <p class="approach-intro-lede">Exact 5. Close 3. Wrong −3. Same scoring as Session 5.</p>
+        <p class="eyebrow">Hold up A, B or C</p>
+        <h2>Ten questions.<br><em>Show your answer together.</em></h2>
+        <p class="approach-intro-lede">Count to three, then everyone shows A, B or C. Right +5. Wrong −3.</p>
       </div>
     </section>
 
-    <section class="slide lesson-plan" data-title="Rapid fire questions">
-      <div class="slide-meta"><span>RAPID FIRE</span><span>5 QUESTIONS</span></div>
+    <section class="slide lesson-plan" data-title="Question 1" data-notes="Answer: B. UX. The screens look fine, but people cannot get the task done.">
+      <div class="slide-meta"><span>QUESTION 1 OF 10</span><span>SESSION 1 · UX VS UI</span></div>
       <div class="lp-body">
-        <div class="lp-heading">
-          <p class="eyebrow">Questions</p>
-          <h2>Questions.</h2>
-          
-        </div>
-        <div class="s7-q"><article><b>S1</b><span>What is usability?</span></article><article><b>S2</b><span>Why not ask “Do you like it?”</span></article><article><b>S3</b><span>Name the five parts of a prompt.</span></article><article><b>S5</b><span>A screen has ten equal buttons. Which rule?</span></article><article><b>S5</b><span>The user taps and nothing happens. Which rule?</span></article></div>
+        <p class="eyebrow">Question 1 · UX vs UI</p>
+        <h2 class="s7-bigq">A banking app looks gorgeous. But users still call support to send money. What failed?</h2>
+        <div class="s7-opts"><article><b>A</b><span>The UI</span></article><article><b>B</b><span>The UX</span></article><article><b>C</b><span>Nothing. The users are the problem</span></article></div>
       </div>
     </section>
 
-    <section class="slide lesson-plan" data-title="Rapid fire answers">
-      <div class="slide-meta"><span>RAPID FIRE</span><span>ANSWERS</span></div>
+    <section class="slide approach-intro" data-title="Answer 1">
+      <div class="slide-meta"><span>ANSWER 1</span><span>SESSION 1 · UX VS UI</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 1 · UX vs UI</p>
+        <h2 class="s7-bigq">B. The UX</h2>
+        <p class="approach-intro-lede">UX. The screens look fine, but people cannot get the task done.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 2" data-notes="Answer: A. Stay silent. Where they get stuck is your finding. The test is finishing without help.">
+      <div class="slide-meta"><span>QUESTION 2 OF 10</span><span>SESSION 1 · USABILITY TESTING</span></div>
       <div class="lp-body">
-        <div class="lp-heading">
-          <p class="eyebrow">Answers</p>
-          <h2>Answers.</h2>
-          
-        </div>
-        <div class="s7-q"><article><b>S1</b><span>What is usability?<small>Effective, efficient, satisfying.</small></span></article><article><b>S2</b><span>Why not ask “Do you like it?”<small>It gets an opinion, not past behaviour.</small></span></article><article><b>S3</b><span>Name the five parts of a prompt.<small>Role, Context, Task, Format, Constraints.</small></span></article><article><b>S5</b><span>A screen has ten equal buttons. Which rule?<small>Simplicity or Hierarchy.</small></span></article><article><b>S5</b><span>The user taps and nothing happens. Which rule?<small>Feedback.</small></span></article></div>
-        <div class="lp-checkpoint"><p><strong>Today’s rule:</strong> no URL, no finish.</p></div>
+        <p class="eyebrow">Question 2 · Usability testing</p>
+        <h2 class="s7-bigq">You are testing your app and the user is stuck. What do you do?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Stay silent and watch where they get stuck</span></article><article><b>B</b><span>Explain the screen</span></article><article><b>C</b><span>Say “just tap the blue one”</span></article></div>
       </div>
     </section>
 
-    <section class="slide approach-intro" data-title="Polish">
-      <div class="slide-meta"><span>ACT 2 · POLISH</span><span>0:30–2:00</span></div>
+    <section class="slide approach-intro" data-title="Answer 2">
+      <div class="slide-meta"><span>ANSWER 2</span><span>SESSION 1 · USABILITY TESTING</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 2 · Usability testing</p>
+        <h2 class="s7-bigq">A. Stay silent and watch where they get stuck</h2>
+        <p class="approach-intro-lede">Stay silent. Where they get stuck is your finding. The test is finishing without help.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 3" data-notes="Answer: C. It is an opinion. Ask about the last time they did the task.">
+      <div class="slide-meta"><span>QUESTION 3 OF 10</span><span>SESSION 2 · USER INTERVIEWS</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 3 · User interviews</p>
+        <h2 class="s7-bigq">You ask five users about your idea. All five say “Yes, I would use it.” What have you learned?</h2>
+        <div class="s7-opts"><article><b>A</b><span>The idea is validated</span></article><article><b>B</b><span>Build it now</span></article><article><b>C</b><span>Nothing yet. It is only an opinion</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 3">
+      <div class="slide-meta"><span>ANSWER 3</span><span>SESSION 2 · USER INTERVIEWS</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 3 · User interviews</p>
+        <h2 class="s7-bigq">C. Nothing yet. It is only an opinion</h2>
+        <p class="approach-intro-lede">It is an opinion. Ask about the last time they did the task.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 4" data-notes="Answer: B. A pattern across quotes is an insight. Then write one How-might-we.">
+      <div class="slide-meta"><span>QUESTION 4 OF 10</span><span>SESSION 2 · INSIGHT SYNTHESIS</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 4 · Insight synthesis</p>
+        <h2 class="s7-bigq">You interviewed three people. Each told you a different annoying story. What do you do next?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Pick the loudest quote</span></article><article><b>B</b><span>Look for the pattern across all three</span></article><article><b>C</b><span>Interview three more people first</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 4">
+      <div class="slide-meta"><span>ANSWER 4</span><span>SESSION 2 · INSIGHT SYNTHESIS</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 4 · Insight synthesis</p>
+        <h2 class="s7-bigq">B. Look for the pattern across all three</h2>
+        <p class="approach-intro-lede">A pattern across quotes is an insight. Then write one How-might-we.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 5" data-notes="Answer: C. The third gives all five parts: Role, Context, Task, Format and Constraints.">
+      <div class="slide-meta"><span>QUESTION 5 OF 10</span><span>SESSION 3 · PROMPT ENGINEERING</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 5 · Prompt engineering</p>
+        <h2 class="s7-bigq">You ask an AI for a discussion guide. Which prompt gets you the best answer?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Make a discussion guide for my app.</span></article><article><b>B</b><span>Make a really good, very detailed discussion guide for my app.</span></article><article><b>C</b><span>Act as a UX researcher. Context: my app. Task: discussion guide. Format: 7 questions. Constraints: non-leading.</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 5">
+      <div class="slide-meta"><span>ANSWER 5</span><span>SESSION 3 · PROMPT ENGINEERING</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 5 · Prompt engineering</p>
+        <h2 class="s7-bigq">C. Act as a UX researcher. Context: my app. Task: discussion guide. Format: 7 questions. Constraints: non-leading.</h2>
+        <p class="approach-intro-lede">The third gives all five parts: Role, Context, Task, Format and Constraints.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 6" data-notes="Answer: A. Answer both questions, then write the job in one sentence. No answer, no frame.">
+      <div class="slide-meta"><span>QUESTION 6 OF 10</span><span>SESSION 4 · PRIMARY TASK</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 6 · Primary task</p>
+        <h2 class="s7-bigq">You are about to draw a new screen, but you cannot say what job it does. What do you do first?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Ask: what is this screen, and why does it exist?</span></article><article><b>B</b><span>Open Figma and start drawing</span></article><article><b>C</b><span>Copy a competitor’s screen</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 6">
+      <div class="slide-meta"><span>ANSWER 6</span><span>SESSION 4 · PRIMARY TASK</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 6 · Primary task</p>
+        <h2 class="s7-bigq">A. Ask: what is this screen, and why does it exist?</h2>
+        <p class="approach-intro-lede">Answer both questions, then write the job in one sentence. No answer, no frame.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 7" data-notes="Answer: B. A sheet. A toast is a short message that says it is done. A tab switches between sections.">
+      <div class="slide-meta"><span>QUESTION 7 OF 10</span><span>SESSION 5 · UI COMPONENTS</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 7 · UI components</p>
+        <h2 class="s7-bigq">A small panel slides up over the screen so the user can choose without leaving the page. What is it called?</h2>
+        <div class="s7-opts"><article><b>A</b><span>A toast</span></article><article><b>B</b><span>A sheet</span></article><article><b>C</b><span>A tab</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 7">
+      <div class="slide-meta"><span>ANSWER 7</span><span>SESSION 5 · UI COMPONENTS</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 7 · UI components</p>
+        <h2 class="s7-bigq">B. A sheet</h2>
+        <p class="approach-intro-lede">A sheet. A toast is a short message that says it is done. A tab switches between sections.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 8" data-notes="Answer: C. Feedback. They tap, the UI answers. Add a pressed state, a loader, or the next screen.">
+      <div class="slide-meta"><span>QUESTION 8 OF 10</span><span>SESSION 5 · FEEDBACK · SYSTEM STATUS</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 8 · Feedback · System status</p>
+        <h2 class="s7-bigq">A user taps Start and the screen does not change for two seconds. Which of the ten rules is broken?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Simplicity</span></article><article><b>B</b><span>Hierarchy</span></article><article><b>C</b><span>Feedback</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 8">
+      <div class="slide-meta"><span>ANSWER 8</span><span>SESSION 5 · FEEDBACK · SYSTEM STATUS</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 8 · Feedback · System status</p>
+        <h2 class="s7-bigq">C. Feedback</h2>
+        <p class="approach-intro-lede">Feedback. They tap, the UI answers. Add a pressed state, a loader, or the next screen.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 9" data-notes="Answer: A. Recover (stop the miss, help fix it) and Clarity (words they already know).">
+      <div class="slide-meta"><span>QUESTION 9 OF 10</span><span>SESSION 5 · ERROR RECOVERY</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 9 · Error recovery</p>
+        <h2 class="s7-bigq">An error message says “Invalid input” and clears the whole form. Which two rules does it break?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Recover and Clarity</span></article><article><b>B</b><span>Quiet and Fit</span></article><article><b>C</b><span>Access and Control</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 9">
+      <div class="slide-meta"><span>ANSWER 9</span><span>SESSION 5 · ERROR RECOVERY</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 9 · Error recovery</p>
+        <h2 class="s7-bigq">A. Recover and Clarity</h2>
+        <p class="approach-intro-lede">Recover (stop the miss, help fix it) and Clarity (words they already know).</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Question 10" data-notes="Answer: C. Different goals or end states mean separate flows. Draw three.">
+      <div class="slide-meta"><span>QUESTION 10 OF 10</span><span>SESSION 6 · USER FLOW</span></div>
+      <div class="lp-body">
+        <p class="eyebrow">Question 10 · User flow</p>
+        <h2 class="s7-bigq">One big diagram holds sign-up, log-in and password reset. What should you do?</h2>
+        <div class="s7-opts"><article><b>A</b><span>Add colours to separate them</span></article><article><b>B</b><span>Make the canvas bigger</span></article><article><b>C</b><span>Split it into three flows</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Answer 10">
+      <div class="slide-meta"><span>ANSWER 10</span><span>SESSION 6 · USER FLOW</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Answer 10 · User flow</p>
+        <h2 class="s7-bigq">C. Split it into three flows</h2>
+        <p class="approach-intro-lede">Different goals or end states mean separate flows. Draw three.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Scores">
+      <div class="slide-meta"><span>QUIZ</span><span>DONE</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Add up the points</p>
+        <h2>Today’s rule:<br><em>no BUILD, no finish.</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Close designs">
+      <div class="slide-meta"><span>ACT 2 · CLOSE THE DESIGNS</span><span>0:30–1:30</span></div>
       <div class="approach-intro-content">
         <p class="eyebrow">Your own screen</p>
         <h2>Is anything on it<br><em>an accident?</em></h2>
@@ -804,71 +1013,395 @@ Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
     </section>
 
     <section class="slide lesson-plan" data-title="Polish steps">
-      <div class="slide-meta"><span>THE BLOCK</span><span>1:30 TO WORK</span></div>
+      <div class="slide-meta"><span>THE BLOCK</span><span>60 MIN</span></div>
       <div class="lp-body">
         <div class="lp-heading">
-          <p class="eyebrow">How the 90 minutes run</p>
+          <p class="eyebrow">How the hour runs</p>
           <h2>Audit. Fix. Swap. Freeze.</h2>
           
         </div>
         <div class="s7-times">
-          <article><b>0:30 · 10 min</b><span>Intro and the audit sheet</span></article>
-          <article><b>0:40 · 30 min</b><span>Audit every screen. Mark the three worst fixes.</span></article>
-          <article><b>1:10 · 30 min</b><span>Fix sprint. Two people at the keyboard.</span></article>
-          <article><b>1:40 · 15 min</b><span>Peer swap: another team finds three flaws, each citing a rule.</span></article>
-          <article><b>1:55 · 5 min</b><span>Freeze. Duplicate the page as FROZEN.</span></article>
+          <article><b>0:30 · 20 min</b><span>Audit every screen. Mark the three worst fixes.</span></article>
+          <article><b>0:50 · 25 min</b><span>Fix sprint. Two people at the keyboard.</span></article>
+          <article><b>1:15 · 10 min</b><span>Peer swap: another team finds three flaws, each citing a rule.</span></article>
+          <article><b>1:25 · 5 min</b><span>Freeze. Duplicate the page as FROZEN.</span></article>
         </div>
       </div>
     </section>
 
     <section class="slide approach-intro" data-title="Freeze">
-      <div class="slide-meta"><span>DESIGN FREEZE</span><span>1:55</span></div>
+      <div class="slide-meta"><span>DESIGN FREEZE</span><span>1:25</span></div>
       <div class="approach-intro-content">
         <p class="eyebrow">Freeze</p>
-        <h2>After this,<br><em>no design changes.</em></h2>
-        <p class="approach-intro-lede">If it needs to change now, you change it in code.</p>
+        <h2>The designs are closed.<br><em>Now they move.</em></h2>
+        <p class="approach-intro-lede">Your frozen frames are the input for everything that follows.</p>
       </div>
     </section>
 
-    <section class="slide lesson-plan" data-title="Setup">
-      <div class="slide-meta"><span>ACT 3 · SETUP</span><span>2:00–2:15</span></div>
+    <section class="slide approach-intro" data-title="Figma Make">
+      <div class="slide-meta"><span>ACT 3 · FIGMA MAKE</span><span>1:30–3:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Most important block of the day</p>
+        <h2>Can your design click through<br><em>without you explaining it?</em></h2>
+        <p class="approach-intro-lede">Ninety minutes. Your frozen frames become a prototype that someone else can use.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make flow">
+      <div class="slide-meta"><span>FIGMA MAKE</span><span>WHAT GOES IN, WHAT COMES OUT</span></div>
       <div class="lp-body">
         <div class="lp-heading">
-          <p class="eyebrow">Setup</p>
-          <h2>First live URL.</h2>
+          <p class="eyebrow">Figma Make</p>
+          <h2>Frames and a brief in. A prototype out.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 240" role="img" aria-label="Frozen frames and a design brief go into Figma Make and come out as a clickable prototype."><defs><marker id="mk1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="30" width="200" height="70" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="130" y="72" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Frozen frames</text><rect x="30" y="130" width="200" height="70" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="130" y="172" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Design brief</text><path d="M232 65 C300 65 300 115 348 115" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mk1)"/><path d="M232 165 C300 165 300 125 348 125" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mk1)"/><rect x="350" y="80" width="180" height="80" rx="10" fill="rgba(212,241,105,.12)" stroke="var(--lime)" stroke-width="2"/><text x="440" y="128" font-size="21" fill="var(--lime)" font-weight="800" text-anchor="middle">Figma Make</text><path d="M532 120 H588" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mk1)"/><rect x="590" y="80" width="180" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="680" y="112" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Clickable</text><text x="680" y="138" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">prototype</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make what">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>WHAT IT IS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Figma Make</p>
+          <h2>Describe it. Attach your frames. Get a working app.</h2>
+          <p class="lp-subtitle">You write the prompt. Make writes the code and shows you a preview you can click.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 250" role="img" aria-label="A prompt and your frames go in. A working preview and its code come out."><defs><marker id="mw1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="40" width="200" height="70" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="130" y="82" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Your prompt</text><rect x="30" y="140" width="200" height="70" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="130" y="182" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Your frames</text><path d="M232 75 C300 75 300 115 348 115" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mw1)"/><path d="M232 175 C300 175 300 135 348 135" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mw1)"/><rect x="350" y="85" width="160" height="80" rx="10" fill="rgba(212,241,105,.12)" stroke="var(--lime)" stroke-width="2"/><text x="430" y="133" font-size="20" fill="var(--lime)" font-weight="800" text-anchor="middle">Figma Make</text><path d="M512 105 C560 105 560 70 598 70" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mw1)"/><path d="M512 145 C560 145 560 180 598 180" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mw1)"/><rect x="600" y="40" width="170" height="60" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="685" y="78" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Working preview</text><rect x="600" y="150" width="170" height="60" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="685" y="188" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Editable code</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make window">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>THE WINDOW</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Know the window</p>
+          <h2>Chat. Preview. Code. Publish.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 290" role="img" aria-label="The Figma Make window: chat, preview, code and publish."><rect x="30" y="10" width="740" height="250" rx="14" fill="rgba(255,255,255,.03)" stroke="var(--lime)" stroke-width="2"/><rect x="50" y="52" width="220" height="190" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="60" y="44" font-size="16" fill="var(--lime)" font-weight="800" text-anchor="start">Chat</text><rect x="64" y="70" width="180" height="8" rx="3" fill="rgba(255,255,255,.14)" stroke="none" stroke-width="2"/><rect x="64" y="88" width="140" height="8" rx="3" fill="rgba(255,255,255,.14)" stroke="none" stroke-width="2"/><rect x="64" y="205" width="150" height="24" rx="12" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="76" y="222" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="start">+ Attach frames</text><rect x="290" y="52" width="270" height="190" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="300" y="44" font-size="16" fill="var(--lime)" font-weight="800" text-anchor="start">Preview</text><rect x="375" y="62" width="100" height="170" rx="16" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5"/><rect x="388" y="190" width="74" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="2"/><rect x="580" y="52" width="170" height="190" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="590" y="44" font-size="16" fill="var(--lime)" font-weight="800" text-anchor="start">Code</text><rect x="594" y="70" width="40" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="90" width="77" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="110" width="114" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="130" width="61" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="150" width="98" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="170" width="45" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="190" width="82" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="594" y="210" width="119" height="7" rx="3" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="2"/><rect x="660" y="14" width="100" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="2"/><text x="710" y="31" font-size="13" fill="#101116" font-weight="800" text-anchor="middle">Publish</text><text x="400" y="282" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">Version history takes you back. Annotate the preview to point at one element.</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make attach">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>ATTACH</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Attach your frames</p>
+          <h2>Paste frames, not links.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Do</strong><h3>Paste frames or components</h3><p>Copy a frame in Figma and paste it into the chat. Up to 10 attachments per prompt.</p></article>
+          <article class="s6-card"><strong>Do</strong><h3>One frame per screen</h3><p>Name each screen in your prompt the same way you named it in Figma.</p></article>
+          <article class="s6-card"><strong>Do not</strong><h3>Paste a file URL</h3><p>Figma advises against pasting design file URLs into the prompt box.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make order">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>PROMPT ORDER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Say it in this order</p>
+          <h2>Job. Screens. One button each. Leave out. Look.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>1 · Job</strong><h3>One task</h3><p>“Job: start one calm session.”</p></article>
+          <article class="s6-card"><strong>2 · Screens</strong><h3>Only these, in order</h3><p>“Four screens only: Welcome, Home, Session, Player.”</p></article>
+          <article class="s6-card"><strong>3 · One button each</strong><h3>The verb</h3><p>“Welcome: one button, Get started.”</p></article>
+          <article class="s6-card"><strong>4 · Leave out</strong><h3>What you do not need</h3><p>“Do not add sign-in, tabs, search or a profile.”</p></article>
+          <article class="s6-card"><strong>5 · Look</strong><h3>Your frames</h3><p>“Use my attached frames for layout, colour and copy.”</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make compare">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>WEAK AND STRONG</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Compare</p>
+          <h2>Vague gets generic. Structure gets yours.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 280" role="img" aria-label="A vague prompt gives a generic app. A structured prompt gives your flow."><defs><marker id="mc1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="30" width="350" height="100" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="205" y="62" font-size="14" fill="var(--muted)" font-weight="700" text-anchor="middle">Vague</text><text x="205" y="104" font-size="20" fill="var(--paper)" font-weight="400" text-anchor="middle">Make me a meditation app</text><path d="M205 134 V176" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mc1)"/><rect x="80" y="180" width="250" height="64" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="2"/><text x="205" y="219" font-size="18" fill="var(--muted)" font-weight="700" text-anchor="middle">A generic app</text><rect x="420" y="30" width="350" height="100" rx="10" fill="rgba(212,241,105,.08)" stroke="var(--lime)" stroke-width="2"/><text x="595" y="62" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="middle">Structured</text><text x="595" y="98" font-size="17" fill="var(--paper)" font-weight="400" text-anchor="middle">Job · Screens · One button each</text><text x="595" y="120" font-size="17" fill="var(--paper)" font-weight="400" text-anchor="middle">Leave out · Look</text><path d="M595 134 V176" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mc1)"/><rect x="470" y="180" width="250" height="64" rx="10" fill="rgba(212,241,105,.14)" stroke="var(--lime)" stroke-width="2"/><text x="595" y="219" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">Your flow</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make iterate">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>COPY THEM</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Iterate</p>
+          <h2>One change per prompt.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Change only the heading on Welcome to “Start calm”. Keep everything else.
+The Get started button is too small. Make it full width and 48 px tall.
+Add an empty state to Home: “No sessions yet” and one button, “Find a session”.
+Match the spacing to my attached frame. Use multiples of 8.</pre></div>
+        <p class="s7-how"><b>How to use</b>Fix round: paste only the bad lines. Tell it exactly what to change. Run again. Annotate the preview to point at the element. If a change makes it worse, go back in version history.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make test">
+      <div class="slide-meta"><span>FIGMA MAKE · GET IT RIGHT</span><span>TEST</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Before you publish</p>
+          <h2>Click everything.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Click</strong><h3>Every button</h3><p>Each one goes somewhere or does something.</p></article>
+          <article class="s6-card"><strong>Compare</strong><h3>Frozen frame beside the preview</h3><p>List the differences. Fix the biggest first.</p></article>
+          <article class="s6-card"><strong>States</strong><h3>Empty, error, success</h3><p>Are they there? If not, ask for one at a time.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>If you cannot publish,</strong> share the preview with your instructor. Publishing depends on your Figma seat.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make steps">
+      <div class="slide-meta"><span>FIGMA MAKE</span><span>90 MIN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">How the 90 minutes run</p>
+          <h2>Brief. Generate. Refine. Publish.</h2>
+          
+        </div>
+        <div class="s7-times">
+          <article><b>1:30 · 15 min</b><span>Write the design brief from your project brief and research report.</span></article>
+          <article><b>1:45 · 30 min</b><span>Generate the flow in Figma Make from your frames and the brief.</span></article>
+          <article><b>2:15 · 30 min</b><span>Refine. One change per prompt. Match your frozen design.</span></article>
+          <article><b>2:45 · 15 min</b><span>Walk your happy path. Publish. Keep the link.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make brief">
+      <div class="slide-meta"><span>FIGMA MAKE · STEP 1</span><span>15 MIN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2>Write the design brief.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Put in</strong><h3>Your project brief</h3><p>The problem, the people, the goal.</p></article>
+          <article class="s6-card"><strong>Put in</strong><h3>Your research report</h3><p>Findings and design opportunities from your interviews.</p></article>
+          <article class="s6-card"><strong>Get out</strong><h3>A design brief</h3><p>Users, task, screens in order, parts and tone. Use the design-brief doc from Session 6.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make prompt">
+      <div class="slide-meta"><span>FIGMA MAKE · STEP 2</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 2 · generate</p>
+          <h2>Prompt Figma Make.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Make a mobile flow, 390 × 844.
+
+Job: [one task, from your happy path].
+
+[N] screens only:
+1. [Screen name] — [what it shows]. One button: [verb].
+2. [Screen name] — [what it shows]. One button: [verb].
+3. [Screen name] — [what it shows]. One button: [verb].
+
+Do not add [what you do not need: sign-in, tabs, search, a profile].
+Use my attached frames for layout, colour and copy.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach your frozen frames. Name the screens from your happy path, one button each. Say what to leave out. Generate, then play the flow.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make refine">
+      <div class="slide-meta"><span>FIGMA MAKE · STEP 3</span><span>30 MIN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 3</p>
+          <h2>Refine. One change at a time.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Fix round</strong><h3>Paste only the bad lines</h3><p>Tell it exactly what to change. Run again.</p></article>
+          <article class="s6-card"><strong>Compare</strong><h3>Frozen frame beside Make</h3><p>List the differences. Fix the biggest first.</p></article>
+          <article class="s6-card"><strong>Keep</strong><h3>The happy path</h3><p>Do not add screens or features you did not list.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Do not restart</strong> a good answer. Fix it.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make publish">
+      <div class="slide-meta"><span>FIGMA MAKE · STEP 4</span><span>15 MIN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 4</p>
+          <h2>Walk it. Publish it. Keep the link.</h2>
+          <p class="lp-subtitle">Send the link to your instructor. This is what gets reviewed.</p>
+        </div>
+        <div class="s6-path"><span>Play the happy path</span><b aria-hidden="true">→</b><span>Every button works</span><b aria-hidden="true">→</b><span>Publish</span><b aria-hidden="true">→</b><span>Copy the link</span></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make checkpoints">
+      <div class="slide-meta"><span>CHECKPOINTS</span><span>FIGMA MAKE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Checkpoints</p>
+          <h2>Where you should be.</h2>
+          
+        </div>
+        <div class="s7-times">
+          <article><b>2:15</b><span>The full flow is generated. Every screen exists.</span></article>
+          <article><b>2:45</b><span>The flow matches your frozen design. Start to finish.</span></article>
+          <article><b>3:00</b><span>Published. The link is with your instructor.</span></article>
+          <article><b>Need help?</b><span>Crash course and Zero to Expert playlist, below.</span></article>
+        </div>
+        <div class="s6-resource-links"><a href="https://youtu.be/w1IssNgKM28" target="_blank" rel="noopener noreferrer">Figma Make crash course</a><a href="https://www.youtube.com/playlist?list=PLXdRMPwB8CHmbSLEKimjJMuvlAQgi09I_" target="_blank" rel="noopener noreferrer">Figma Make: Zero to Expert</a></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Review">
+      <div class="slide-meta"><span>ACT 4 · REVIEW</span><span>3:00–3:45</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Desk by desk</p>
+        <h2>Five minutes<br><em>with every team.</em></h2>
+        <p class="approach-intro-lede">While you wait, keep refining.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Review checklist">
+      <div class="slide-meta"><span>REVIEW</span><span>WHAT I CHECK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The checklist</p>
+          <h2>Five checks per team.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Matches</strong><p>Does it match the frozen design?</p></article><article class="s6-card"><strong>Flow</strong><p>Does it follow the happy path, start to finish?</p></article><article class="s6-card"><strong>Buttons</strong><p>Does every button do something?</p></article><article class="s6-card"><strong>States</strong><p>Are empty, error and success shown?</p></article><article class="s6-card"><strong>Stranger</strong><p>Can someone finish without help?</p></article></div>
+        <div class="lp-checkpoint"><p><strong>While you wait:</strong> fix what the last team was told.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Vibe coding">
+      <div class="slide-meta"><span>ACT 5 · VIBE CODING</span><span>3:45–5:30</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Now the build</p>
+        <h2>What does the AI need<br><em>from you to build your app?</em></h2>
+        <p class="approach-intro-lede">Your design. Your prototype. Your rules.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Accounts check">
+      <div class="slide-meta"><span>ACT 5 · ACCOUNTS</span><span>3:45–3:55</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Before we start</p>
+          <h2>Three accounts. Already yours.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Code</strong><h3>GitHub</h3><p>Your free student account. Log in.</p></article>
+          <article class="s6-card"><strong>Host</strong><h3>Vercel</h3><p>Your free student account. Log in.</p></article>
+          <article class="s6-card"><strong>AI</strong><h3>Gemini or Claude</h3><p>The one you set up earlier. Open it.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 3:55:</strong> all three open on every laptop.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Build pipeline">
+      <div class="slide-meta"><span>ACT 5 · THE PIPELINE</span><span>FROM DESIGN TO LIVE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The path</p>
+          <h2>Frames and prototype in. A live build out.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 220" role="img" aria-label="Frozen frames and the Make prototype go to an AI, which writes code that goes to GitHub and then Vercel, which makes it live."><defs><marker id="pp1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="20" y="70" width="150" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="95" y="106" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Frames +</text><text x="95" y="130" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Make prototype</text><path d="M172 110 H208" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#pp1)"/><rect x="210" y="70" width="120" height="80" rx="10" fill="rgba(212,241,105,.12)" stroke="var(--lime)" stroke-width="2"/><text x="270" y="117" font-size="24" fill="var(--lime)" font-weight="800" text-anchor="middle">AI</text><path d="M332 110 H368" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#pp1)"/><rect x="370" y="70" width="120" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="430" y="117" font-size="20" fill="var(--paper)" font-weight="800" text-anchor="middle">Code</text><path d="M492 110 H528" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#pp1)"/><rect x="530" y="70" width="110" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2"/><text x="585" y="117" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">GitHub</text><path d="M642 110 H668" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#pp1)"/><rect x="670" y="70" width="110" height="80" rx="10" fill="rgba(212,241,105,.12)" stroke="var(--lime)" stroke-width="2"/><text x="725" y="117" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">Vercel</text></svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Pick track">
+      <div class="slide-meta"><span>ACT 5 · PICK YOUR TRACK</span><span>WEB · iOS · ANDROID</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Where will it run?</p>
+          <h2>Pick your track.</h2>
+          
+        </div>
+        <div class="s6-four">
+          <article class="s6-card"><strong>Web</strong><h3>HTML, CSS, JS</h3><p>Runs in any browser. Live on Vercel. The default.</p></article>
+          <article class="s6-card"><strong>Both phones</strong><h3>Expo</h3><p>One code base for iOS and Android. Test with Expo Go. Also exports to web.</p></article>
+          <article class="s6-card"><strong>iOS</strong><h3>SwiftUI</h3><p>Needs a Mac with Xcode. Runs in the Simulator.</p></article>
+          <article class="s6-card"><strong>Android</strong><h3>Jetpack Compose</h3><p>Needs Android Studio. Runs in the emulator.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Check first:</strong> the tool for your track is installed on your laptop. If not, take Web.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Handoff">
+      <div class="slide-meta"><span>ACT 5 · FROM FIGMA TO CODE</span><span>EXPORT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Take the design out</p>
+          <h2>Four things leave Figma.</h2>
+          <p class="lp-subtitle">Select a frame, then Export in the right panel. The Design panel shows colours, fonts and spacing.</p>
+        </div>
+        <div class="s6-four"><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="14" y="4" width="32" height="38" rx="5" fill="none" stroke="var(--lime)" stroke-width="2"/></svg><h3>Screenshots</h3><p>Every frozen frame as a PNG at 2x.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="18" cy="22" r="8" fill="var(--lime)"/><circle cx="40" cy="22" r="8" fill="none" stroke="var(--lime)" stroke-width="2"/></svg><h3>Styles</h3><p>Colours as hex, fonts, sizes, spacing.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M10 34 L26 10 L34 24 L40 16 L52 34 Z" fill="none" stroke="var(--lime)" stroke-width="2"/></svg><h3>Assets</h3><p>Icons and images exported as SVG or PNG.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 12 H52 M8 22 H40 M8 32 H46" stroke="var(--lime)" stroke-width="2"/></svg><h3>Copy and order</h3><p>Exact text, and your happy path in order.</p></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Handoff spec">
+      <div class="slide-meta"><span>ACT 5 · FROM FIGMA TO CODE</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 1 · every track</p>
+          <h2>Write the design spec first.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a front-end developer.
+Context: [your idea]. These are my frozen Figma frames: [attach every screenshot].
+Task: Write a design spec from the frames.
+Format: Colours (hex), fonts and sizes, spacing, and for each screen the parts top to bottom with exact copy.
+Constraints: Only what you can see. If something is unclear, ask me. Do not write code yet.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach all your screenshots. Read the spec and fix what is wrong. Save it. You paste it into every build prompt, so the AI stops guessing.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Starter repo">
+      <div class="slide-meta"><span>ACT 5 · STEP 1</span><span>3:55–4:15</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2>Repo, starter, Vercel.</h2>
           
         </div>
         <ol class="lp-rules">
-          <li><span class="lp-rule-num">01</span><span><strong>Download</strong> the starter repo: one mobile-ready page.</span></li>
-          <li><span class="lp-rule-num">02</span><span><strong>Create</strong> a GitHub repo for the team and upload it.</span></li>
+          <li><span class="lp-rule-num">01</span><span><strong>Download</strong> the starter page: one mobile-ready file.</span></li>
+          <li><span class="lp-rule-num">02</span><span><strong>Create</strong> a GitHub repo for the team. Upload it as index.html.</span></li>
           <li><span class="lp-rule-num">03</span><span><strong>Connect</strong> the repo to Vercel. Every push redeploys.</span></li>
           <li><span class="lp-rule-num">04</span><span><strong>Change</strong> the title to your app name. Push.</span></li>
           <li><span class="lp-rule-num">05</span><span><strong>Open</strong> the URL on your phone.</span></li>
         </ol>
-        <div class="lp-checkpoint"><p><strong>Checkpoint 2:15:</strong> every team shows a live URL on a phone.</p></div>
-      </div>
-    </section>
-
-    <section class="slide approach-intro" data-title="Build">
-      <div class="slide-meta"><span>ACT 4 · VIBE-CODE</span><span>2:15–5:00</span></div>
-      <div class="approach-intro-content">
-        <p class="eyebrow">Build</p>
-        <h2>What does a prompt need<br><em>to build exactly what is in Figma?</em></h2>
-        <p class="approach-intro-lede">Parts, copy, spacing, colour. Everything you named in the audit.</p>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 4:15:</strong> every team shows a live page on a phone.</p></div>
       </div>
     </section>
 
     <section class="slide lesson-plan" data-title="The loop">
-      <div class="slide-meta"><span>THE LOOP</span><span>REPEAT PER SCREEN</span></div>
+      <div class="slide-meta"><span>ACT 5 · THE LOOP</span><span>REPEAT PER SCREEN</span></div>
       <div class="lp-body">
         <div class="lp-heading">
-          <p class="eyebrow">The loop</p>
+          <p class="eyebrow">One screen at a time</p>
           <h2>Look. Prompt. Compare. Fix. Push.</h2>
           <p class="lp-subtitle">Your Session 6 happy path is your build order: one numbered step, one screen, one prompt.</p>
         </div>
         <div class="s6-path"><span>Look</span><b aria-hidden="true">→</b><span>Prompt</span><b aria-hidden="true">→</b><span>Compare</span><b aria-hidden="true">→</b><span>Fix round</span><b aria-hidden="true">→</b><span>Push</span></div>
         <div class="s6-three">
-          <article class="s6-card"><strong>Look</strong><h3>Name every part</h3><p>Open your frozen frame. Bar, heading, card, button.</p></article>
+          <article class="s6-card"><strong>Look</strong><h3>Your frozen frame and Make prototype</h3><p>Name every part. Bar, heading, card, button.</p></article>
           <article class="s6-card"><strong>Compare</strong><h3>Phone beside Figma</h3><p>List the differences. Do not say “make it nicer”.</p></article>
           <article class="s6-card"><strong>Push</strong><h3>See it live</h3><p>Commit. Reload the URL on your phone.</p></article>
         </div>
@@ -876,7 +1409,7 @@ Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
     </section>
 
     <section class="slide lesson-plan" data-title="Build prompt">
-      <div class="slide-meta"><span>BUILD · PROMPT 1</span><span>COPY IT</span></div>
+      <div class="slide-meta"><span>ACT 5 · PROMPT 1</span><span>COPY IT</span></div>
       <div class="lp-body">
         <div class="lp-heading">
           <p class="eyebrow">Prompt 1 · every screen</p>
@@ -885,15 +1418,15 @@ Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
         </div>
         <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a front-end developer building a mobile web app.
 Context: [your idea]. This is screen [n] of [N]: [step from my happy path].
-Task: Build this screen from the attached screenshot.
+Task: Build this screen from the attached frozen frame. My Figma Make prototype is here for the flow: [prototype link].
 Format: One HTML file with CSS and JS. 390 px wide, centred on desktop.
 Constraints: Parts, top to bottom: [part list with exact copy]. Spacing in multiples of 8. Tap targets at least 44 px. Do not add anything I did not list.</pre></div>
-        <p class="s7-how"><b>How to use</b>Attach the Figma screenshot. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
+        <p class="s7-how"><b>How to use</b>Attach the frozen frame. Paste your Make prototype link. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
       </div>
     </section>
 
     <section class="slide lesson-plan" data-title="Wire up and fix">
-      <div class="slide-meta"><span>BUILD · PROMPTS 2 AND 3</span><span>COPY THEM</span></div>
+      <div class="slide-meta"><span>ACT 5 · PROMPTS 2 AND 3</span><span>COPY THEM</span></div>
       <div class="lp-body">
         <div class="lp-heading">
           <p class="eyebrow">Prompts 2 and 3</p>
@@ -919,12 +1452,12 @@ Leave everything else as it is.</pre></div></article>
           <h2>Try this first.</h2>
           
         </div>
-        <div class="s6-three"><article class="s6-card"><strong>Output is wrong</strong><p>Paste the exact difference, not “make it nicer”.</p></article><article class="s6-card"><strong>Page is blank</strong><p>Open the console. Paste the error to the AI.</p></article><article class="s6-card"><strong>Everything broke</strong><p>Revert to the last working commit. Ask again in a smaller step.</p></article><article class="s6-card"><strong>AI invented something</strong><p>Add: “Do not add anything I did not list.”</p></article><article class="s6-card"><strong>Out of time</strong><p>Ship the happy path. Cut branches first.</p></article><article class="s6-card"><strong>Stuck 20+ minutes</strong><p>Fallback: paste your design brief into Figma Make, publish it, submit that URL.</p></article></div>
+        <div class="s6-three"><article class="s6-card"><strong>Output is wrong</strong><p>Paste the exact difference, not “make it nicer”.</p></article><article class="s6-card"><strong>Page is blank</strong><p>Open the console. Paste the error to the AI.</p></article><article class="s6-card"><strong>Everything broke</strong><p>Revert to the last working commit. Ask again in a smaller step.</p></article><article class="s6-card"><strong>AI invented something</strong><p>Add: “Do not add anything I did not list.”</p></article><article class="s6-card"><strong>Out of time</strong><p>Ship the happy path. Cut branches first.</p></article><article class="s6-card"><strong>Stuck 20+ minutes</strong><p>Call your instructor. Your published Make prototype is the safety net.</p></article></div>
       </div>
     </section>
 
-    <section class="slide lesson-plan" data-title="Checkpoints">
-      <div class="slide-meta"><span>CHECKPOINTS</span><span>THREE TIMES TODAY</span></div>
+    <section class="slide lesson-plan" data-title="Build checkpoints">
+      <div class="slide-meta"><span>CHECKPOINTS</span><span>VIBE CODING</span></div>
       <div class="lp-body">
         <div class="lp-heading">
           <p class="eyebrow">Checkpoints</p>
@@ -932,25 +1465,203 @@ Leave everything else as it is.</pre></div></article>
           
         </div>
         <div class="s7-times">
-          <article><b>3:30</b><span>Two screens match Figma, connected, live.</span></article>
-          <article><b>4:30</b><span>The whole happy path is clickable on the live URL.</span></article>
-          <article><b>5:00</b><span>Stop building. No exceptions.</span></article>
-          <article><b>Behind?</b><span>Cut the branches first. Then use Figma Make as the fallback.</span></article>
+          <article><b>4:15</b><span>A live page on a phone. Starter changed to your app name.</span></article>
+          <article><b>4:45</b><span>Two screens match Figma, connected, live.</span></article>
+          <article><b>5:15</b><span>The whole happy path is clickable in the live build.</span></article>
+          <article><b>5:30</b><span>Stop building. No exceptions.</span></article>
         </div>
       </div>
     </section>
 
-    <section class="slide approach-intro" data-title="Fidelity">
-      <div class="slide-meta"><span>ACT 5 · GO LIVE</span><span>5:00–5:30</span></div>
+    <section class="slide lesson-plan" data-title="Iterate errors">
+      <div class="slide-meta"><span>ACT 5 · ITERATE</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Iterate</p>
+          <h2>When it fails, paste the error.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">This is what I see: [paste the full error, or say exactly what is wrong].
+Fix only this. Leave everything else as it is.</pre></div>
+        <p class="s7-how"><b>How to use</b>Copy the whole error, or describe exactly what is wrong. One problem per prompt. If the fix breaks something else, revert to your last working commit and ask again in a smaller step.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Web deploy">
+      <div class="slide-meta"><span>WEB TRACK · DEPLOY</span><span>VERCEL</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Web · deploy</p>
+          <h2>Push. Wait a minute. Open it.</h2>
+          
+        </div>
+        <ol class="lp-rules">
+          <li><span class="lp-rule-num">01</span><span><strong>Commit</strong> your files to the GitHub repo. index.html sits at the root.</span></li>
+          <li><span class="lp-rule-num">02</span><span><strong>Wait</strong> for Vercel to redeploy. It takes about a minute.</span></li>
+          <li><span class="lp-rule-num">03</span><span><strong>Open</strong> the URL on your phone. Walk the happy path.</span></li>
+          <li><span class="lp-rule-num">04</span><span><strong>Fix</strong> what breaks. Push again. Every push redeploys.</span></li>
+        </ol>
+        <div class="lp-checkpoint"><p><strong>If you see a 404,</strong> the file is not named index.html or is not at the root.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="iOS setup">
+      <div class="slide-meta"><span>iOS TRACK · SETUP</span><span>SETUP</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">iOS · setup</p>
+          <h2>Set up and run.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Open Xcode</strong> on your Mac. New project: iOS, App. Interface: SwiftUI.</span></li><li><span class="lp-rule-num">02</span><span><strong>Run</strong> the blank app in the Simulator with the play button.</span></li><li><span class="lp-rule-num">03</span><span><strong>Export</strong> your frames and write the design spec.</span></li><li><span class="lp-rule-num">04</span><span><strong>Prompt</strong> one screen at a time. Add each file to the project and run again.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Checkpoint:</strong> a blank app runs in the Simulator before you add anything.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="iOS prompt">
+      <div class="slide-meta"><span>iOS TRACK · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">iOS · build</p>
+          <h2>Build one screen.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as an iOS developer using SwiftUI.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen as a SwiftUI view from the attached frame.
+Format: One file, [ScreenName]View.swift, for iPhone, with a #Preview.
+Constraints: Colours, fonts and spacing from the spec. Spacing in multiples of 8. Tap targets at least 44 pt. Do not add anything I did not list.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach the frame. Paste your spec. In Xcode choose File, New, File, SwiftUI View, then paste the code. Red errors? Paste them back with the error prompt. One change per prompt.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="iOS deploy">
+      <div class="slide-meta"><span>iOS TRACK · DEPLOY</span><span>DEPLOY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">iOS · deploy</p>
+          <h2>Get it running for others.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>On your own iPhone:</strong> plug it in, select it in Xcode and run. Xcode signs with your free Apple ID. The app expires after a week.</span></li><li><span class="lp-rule-num">02</span><span><strong>To share:</strong> screen-record the happy path and put the code on GitHub.</span></li><li><span class="lp-rule-num">03</span><span><strong>TestFlight and the App Store</strong> need the paid Apple Developer Program. Not for today.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Be honest in the showcase:</strong> show the Simulator or your phone, and say it is not in the App Store.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Android setup">
+      <div class="slide-meta"><span>ANDROID TRACK · SETUP</span><span>SETUP</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Android · setup</p>
+          <h2>Set up and run.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Open Android Studio.</strong> New project: Empty Activity, Jetpack Compose.</span></li><li><span class="lp-rule-num">02</span><span><strong>Run</strong> the blank app in the emulator from Device Manager.</span></li><li><span class="lp-rule-num">03</span><span><strong>Export</strong> your frames and write the design spec.</span></li><li><span class="lp-rule-num">04</span><span><strong>Prompt</strong> one screen at a time. Add each file to the project and run again.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Checkpoint:</strong> a blank app runs in the emulator before you add anything.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Android prompt">
+      <div class="slide-meta"><span>ANDROID TRACK · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Android · build</p>
+          <h2>Build one screen.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as an Android developer using Kotlin and Jetpack Compose.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen as a composable from the attached frame.
+Format: One file, [ScreenName]Screen.kt, for a phone, with a @Preview.
+Constraints: Material 3. Colours, fonts and spacing from the spec. Spacing in multiples of 8. Touch targets at least 48 dp. Do not add anything I did not list.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach the frame. Paste your spec. In Android Studio add a Kotlin file and paste the code. Red errors? Paste them back with the error prompt. One change per prompt.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Android deploy">
+      <div class="slide-meta"><span>ANDROID TRACK · DEPLOY</span><span>DEPLOY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Android · deploy</p>
+          <h2>Get it running for others.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>On your own phone:</strong> turn on USB debugging, plug it in and run.</span></li><li><span class="lp-rule-num">02</span><span><strong>To share:</strong> Build, Build APK(s), then send the file. Others install it from the file.</span></li><li><span class="lp-rule-num">03</span><span><strong>Google Play</strong> needs a paid developer account. Not for today.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Be honest in the showcase:</strong> show the emulator or your phone, and say it is not on Google Play.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Expo setup">
+      <div class="slide-meta"><span>EXPO · BOTH PHONES TRACK · SETUP</span><span>SETUP</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Expo · setup</p>
+          <h2>Set up and run.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Create</strong> the project with npx create-expo-app@latest. Open the folder.</span></li><li><span class="lp-rule-num">02</span><span><strong>Start</strong> it with npx expo start. Scan the QR code with Expo Go on your phone.</span></li><li><span class="lp-rule-num">03</span><span><strong>Export</strong> your frames and write the design spec.</span></li><li><span class="lp-rule-num">04</span><span><strong>Prompt</strong> one screen at a time. Save the file. The app reloads by itself.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Checkpoint:</strong> the starter app shows on your phone before you change anything.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Expo prompt">
+      <div class="slide-meta"><span>EXPO · BOTH PHONES TRACK · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Expo · build</p>
+          <h2>Build one screen.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a React Native developer using Expo and TypeScript.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen from the attached frame.
+Format: One file for this screen in the app folder (Expo Router). Tell me the file name.
+Constraints: Colours, fonts and spacing from the spec. Spacing in multiples of 8. Tap targets at least 44. The main button opens the next screen. Do not add anything I did not list.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach the frame. Paste your spec. Save the file the AI names in the app folder. Errors show on your phone and in the terminal: paste them back with the error prompt.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Expo deploy">
+      <div class="slide-meta"><span>EXPO · BOTH PHONES TRACK · DEPLOY</span><span>DEPLOY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Expo · deploy</p>
+          <h2>Get it running for others.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Export the web build:</strong> npx expo export --platform web. It writes a dist folder.</span></li><li><span class="lp-rule-num">02</span><span><strong>Put it on Vercel</strong> with a vercel.json that builds the export and serves dist. Push to GitHub and it deploys.</span></li><li><span class="lp-rule-num">03</span><span><strong>On phones</strong> Expo Go works while your computer runs the project. Store apps need paid accounts.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>Easiest live build:</strong> the web export on Vercel. Anyone opens it with a URL.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Expo vercel.json">
+      <div class="slide-meta"><span>EXPO TRACK · DEPLOY</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Expo · vercel.json</p>
+          <h2>Tell Vercel how to build it.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">{
+  "buildCommand": "npx expo export --platform web",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}</pre></div>
+        <p class="s7-how"><b>How to use</b>Save this as vercel.json at the root of the project. Set web output to static in app.json. Push, and Vercel builds the export and serves it.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Go live">
+      <div class="slide-meta"><span>ACT 6 · GO LIVE</span><span>5:30–6:00</span></div>
       <div class="approach-intro-content">
-        <p class="eyebrow">Fidelity pass</p>
-        <h2>Where are the three<br><em>biggest differences?</em></h2>
-        <p class="approach-intro-lede">Use the audit checks. Fix those three. Nothing else.</p>
+        <p class="eyebrow">Last thirty minutes</p>
+        <h2>Does a stranger finish<br><em>on your live build?</em></h2>
+        <p class="approach-intro-lede">Stranger test, then submit, then show it.</p>
       </div>
     </section>
 
     <section class="slide lesson-plan" data-title="Stranger test">
-      <div class="slide-meta"><span>STRANGER TEST</span><span>5:20</span></div>
+      <div class="slide-meta"><span>STRANGER TEST</span><span>5:30–5:40</span></div>
       <div class="lp-body">
         <div class="lp-heading">
           <p class="eyebrow">Stranger test</p>
@@ -958,12 +1669,12 @@ Leave everything else as it is.</pre></div></article>
           <p class="lp-subtitle">Someone from another team does the one task without help. Pass means they finish.</p>
         </div>
         <div class="s6-path"><span>Hand over</span><b aria-hidden="true">→</b><span>Say nothing</span><b aria-hidden="true">→</b><span>Watch where they stall</span><b aria-hidden="true">→</b><span>Fix one thing</span></div>
-        <div class="lp-checkpoint"><p><strong>Then submit:</strong> final push, then add your URL to the class sheet.</p></div>
+        <div class="lp-checkpoint"><p><strong>Then submit:</strong> final push, then add your build to the class sheet.</p></div>
       </div>
     </section>
 
     <section class="slide lesson-plan" data-title="Launch showcase">
-      <div class="slide-meta"><span>ACT 6 · LAUNCH</span><span>5:30–6:00</span></div>
+      <div class="slide-meta"><span>LAUNCH SHOWCASE</span><span>5:40–6:00</span></div>
       <div class="lp-body">
         <div class="lp-heading">
           <p class="eyebrow">Showcase</p>
@@ -972,7 +1683,7 @@ Leave everything else as it is.</pre></div></article>
         </div>
         <div class="s6-three">
           <article class="s6-card"><strong>Say</strong><h3>The user and the task</h3><p>One sentence.</p></article>
-          <article class="s6-card"><strong>Do</strong><h3>Someone does it live</h3><p>The room opens your URL and finishes the task.</p></article>
+          <article class="s6-card"><strong>Do</strong><h3>Someone does it live</h3><p>The room opens your build and finishes the task.</p></article>
           <article class="s6-card"><strong>Vote</strong><h3>Three scores</h3><p>Matches the design · The flow works · Polish.</p></article>
         </div>
       </div>
@@ -988,17 +1699,17 @@ Leave everything else as it is.</pre></div></article>
         </div>
         <div class="lp-assignment">
           <p class="lp-assignment-label">Deliver</p>
-          <p>One case-study page for your app: the problem, the research, the flow, before and after, and your live link. Publish it and share the URL.</p>
+          <p>One case-study page for your app: the problem, the research, the flow, before and after, and your live build. Publish it and share the link.</p>
         </div>
         <div class="lp-checkpoint"><p><strong>Check before you share:</strong> Can someone who was not here understand what you built, for whom, and why?</p></div>
       </div>
     </section>
 
-    <section class="slide quote-slide" data-title="The link is the proof">
+    <section class="slide quote-slide" data-title="Every team has a build">
       <div class="slide-meta"><span>SESSION 07</span><span>CLOSE</span></div>
       <div class="quote-wrap">
         <p class="eyebrow">Session 07</p>
-        <blockquote>Every team has a link today.</blockquote>
+        <blockquote>Every team has a build today.</blockquote>
         <p class="quote-detail">What could you not do in September that you can do now?</p>
       </div>
     </section>
@@ -1006,7 +1717,7 @@ Leave everything else as it is.</pre></div></article>
 
   <div class="controls" aria-label="Slide controls">
     <button class="prev" type="button" aria-label="Previous slide">←</button>
-    <span class="counter" aria-live="polite">01 / 58</span>
+    <span class="counter" aria-live="polite">01 / 114</span>
     <button class="next" type="button" aria-label="Next slide">→</button>
   </div>
   <div class="progress" aria-hidden="true"><span></span></div>

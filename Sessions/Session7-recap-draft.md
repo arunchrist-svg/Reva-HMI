@@ -277,7 +277,7 @@ First hand answers. Exact 5 · close 3 · wrong −3.
 4. **S5** · A screen has ten equal buttons. Which rule? (Simplicity or Hierarchy)
 5. **S5** · The user taps and nothing happens. Which rule? (Feedback)
 
-**Close:** "Today's rule: no URL, no finish."
+**Close:** "Today's rule: no BUILD, no finish."
 
 ---
 

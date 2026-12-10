@@ -67,12 +67,14 @@
 <li><a href="#s4">&nbsp;&nbsp;S4 · Open an app</a></li>
 <li><a href="#s5">&nbsp;&nbsp;S5 · Name the parts</a></li>
 <li><a href="#s6">&nbsp;&nbsp;S6 · User flows</a></li>
-<li><a href="#rapid">Rapid fire</a></li>
-<li><a href="#polish">Polish audit</a></li>
-<li><a href="#setup">Setup · starter repo</a></li>
-<li><a href="#build">Build prompts</a></li>
+<li><a href="#rapid">Quiz</a></li>
+<li><a href="#polish">Close the designs</a></li>
+<li><a href="#make">Figma Make</a></li>
+<li><a href="#review">Review</a></li>
+<li><a href="#build">Vibe coding</a></li>
+<li><a href="#tracks">Web · iOS · Android</a></li>
 <li><a href="#stuck">Stuck kit</a></li>
-<li><a href="#finish">Deploy and show</a></li>
+<li><a href="#finish">Go live</a></li>
 <li><a href="#assign">Assignment 07</a></li>
       </ul>
     </nav>
@@ -83,13 +85,14 @@
         <p class="lede">Keep this open all day. Every prompt has a Copy button and a line on how to use it. Put your idea in every bracket.</p>
         <h2 id="today">The day</h2>
         <table><tr><th>Time</th><th>Block</th></tr>
-        <tr><td>0:00–0:30</td><td>Recap of all six sessions</td></tr>
-        <tr><td>0:30–2:00</td><td>Pixel-perfect polish, freeze at 1:55</td></tr>
-        <tr><td>2:00–2:15</td><td>Setup: starter repo, first live URL</td></tr>
-        <tr><td>2:15–5:00</td><td>Vibe-code your happy path (checkpoints 3:30 and 4:30)</td></tr>
-        <tr><td>5:00–5:30</td><td>Fidelity pass, stranger test, submit URL</td></tr>
-        <tr><td>5:30–6:00</td><td>Launch showcase and vote</td></tr></table>
-        <p class="tip">Rule of the day: no URL, no finish.</p>
+        <tr><td>0:00–0:30</td><td>Recap of all six sessions, then a quiz</td></tr>
+        <tr><td>0:30–1:30</td><td>Close the designs: audit, fix, swap, freeze at 1:25</td></tr>
+        <tr><td>1:30–3:00</td><td>Prototype in Figma Make (the most important block)</td></tr>
+        <tr><td>3:00–3:45</td><td>Review, desk by desk, about 5 minutes each</td></tr>
+        <tr><td>3:45–5:30</td><td>Vibe coding: your instructor teaches, you build and push</td></tr>
+        <tr><td>5:30–6:00</td><td>Go live: stranger test, submit, showcase and vote</td></tr>
+        </table>
+        <p class="tip">Rule of the day: no BUILD, no finish.</p>
 <h2 id="recap">Recap · Remember</h2><p class="try">Sessions 1 to 6: what to remember, and the prompts you used.</p>
 <h2 id="s1">Session 01 · HCI foundations <small style="font-weight:600;color:var(--muted);font-size:.7em">0:00–0:04</small></h2>
         <ul><li><strong>UX</strong> is the whole experience of getting a task done. <strong>UI</strong> is what you see and touch.</li><li><strong>Usability</strong> is effective, efficient, satisfying. The test: a stranger finishes without help.</li><li>Core terms: affordance · signifier · feedback · mental model · primary task · error state.</li><li>Process: Observe → State the task → Prototype → Test → Iterate.</li></ul>
@@ -322,33 +325,71 @@ For EACH flow, use these headings in plain text:
 
 TEXT ONLY: no diagram, flowchart, Mermaid, code, ASCII flow, table, or image. Use headings and numbered lists; do not use arrows. Do not invent screens or policies. Finish with area coverage, exclusions, unknowns, and user-test questions. Do not claim completeness until the team confirms scope.</pre></div>
         <p class="how"><b>How to use</b>Expected output: detailed text for each candidate flow, not a diagram. Use that text to draw your own flow for your area.</p>
-<h2 id="rapid">Rapid fire</h2><p class="try">First hand answers. Exact 5, close 3, wrong −3.</p><table><tr><th>From</th><th>Question</th><th>Answer</th></tr><tr><td>S1</td><td>What is usability?</td><td>Effective, efficient, satisfying.</td></tr><tr><td>S2</td><td>Why not ask “Do you like it?”</td><td>It gets an opinion, not past behaviour.</td></tr><tr><td>S3</td><td>Name the five parts of a prompt.</td><td>Role, Context, Task, Format, Constraints.</td></tr><tr><td>S5</td><td>A screen has ten equal buttons. Which rule?</td><td>Simplicity or Hierarchy.</td></tr><tr><td>S5</td><td>The user taps and nothing happens. Which rule?</td><td>Feedback.</td></tr></table>
-<h2 id="polish">Polish audit · 0:30–2:00</h2>
+<h2 id="rapid">Quiz</h2><p class="try">Count to three, then everyone shows A, B or C. Right +5. Wrong −3.</p><table><tr><th>From</th><th>Tag</th><th>Question</th><th>Answer</th></tr><tr><td>S1</td><td>UX vs UI</td><td>A banking app looks gorgeous. But users still call support to send money. What failed?<br><strong>A</strong> The UI · <strong>B</strong> The UX · <strong>C</strong> Nothing. The users are the problem</td><td><strong>B</strong> · UX. The screens look fine, but people cannot get the task done.</td></tr><tr><td>S1</td><td>Usability testing</td><td>You are testing your app and the user is stuck. What do you do?<br><strong>A</strong> Stay silent and watch where they get stuck · <strong>B</strong> Explain the screen · <strong>C</strong> Say “just tap the blue one”</td><td><strong>A</strong> · Stay silent. Where they get stuck is your finding. The test is finishing without help.</td></tr><tr><td>S2</td><td>User interviews</td><td>You ask five users about your idea. All five say “Yes, I would use it.” What have you learned?<br><strong>A</strong> The idea is validated · <strong>B</strong> Build it now · <strong>C</strong> Nothing yet. It is only an opinion</td><td><strong>C</strong> · It is an opinion. Ask about the last time they did the task.</td></tr><tr><td>S2</td><td>Insight synthesis</td><td>You interviewed three people. Each told you a different annoying story. What do you do next?<br><strong>A</strong> Pick the loudest quote · <strong>B</strong> Look for the pattern across all three · <strong>C</strong> Interview three more people first</td><td><strong>B</strong> · A pattern across quotes is an insight. Then write one How-might-we.</td></tr><tr><td>S3</td><td>Prompt engineering</td><td>You ask an AI for a discussion guide. Which prompt gets you the best answer?<br><strong>A</strong> Make a discussion guide for my app. · <strong>B</strong> Make a really good, very detailed discussion guide for my app. · <strong>C</strong> Act as a UX researcher. Context: my app. Task: discussion guide. Format: 7 questions. Constraints: non-leading.</td><td><strong>C</strong> · The third gives all five parts: Role, Context, Task, Format and Constraints.</td></tr><tr><td>S4</td><td>Primary task</td><td>You are about to draw a new screen, but you cannot say what job it does. What do you do first?<br><strong>A</strong> Ask: what is this screen, and why does it exist? · <strong>B</strong> Open Figma and start drawing · <strong>C</strong> Copy a competitor’s screen</td><td><strong>A</strong> · Answer both questions, then write the job in one sentence. No answer, no frame.</td></tr><tr><td>S5</td><td>UI components</td><td>A small panel slides up over the screen so the user can choose without leaving the page. What is it called?<br><strong>A</strong> A toast · <strong>B</strong> A sheet · <strong>C</strong> A tab</td><td><strong>B</strong> · A sheet. A toast is a short message that says it is done. A tab switches between sections.</td></tr><tr><td>S5</td><td>Feedback · System status</td><td>A user taps Start and the screen does not change for two seconds. Which of the ten rules is broken?<br><strong>A</strong> Simplicity · <strong>B</strong> Hierarchy · <strong>C</strong> Feedback</td><td><strong>C</strong> · Feedback. They tap, the UI answers. Add a pressed state, a loader, or the next screen.</td></tr><tr><td>S5</td><td>Error recovery</td><td>An error message says “Invalid input” and clears the whole form. Which two rules does it break?<br><strong>A</strong> Recover and Clarity · <strong>B</strong> Quiet and Fit · <strong>C</strong> Access and Control</td><td><strong>A</strong> · Recover (stop the miss, help fix it) and Clarity (words they already know).</td></tr><tr><td>S6</td><td>User flow</td><td>One big diagram holds sign-up, log-in and password reset. What should you do?<br><strong>A</strong> Add colours to separate them · <strong>B</strong> Make the canvas bigger · <strong>C</strong> Split it into three flows</td><td><strong>C</strong> · Different goals or end states mean separate flows. Draw three.</td></tr></table>
+<h2 id="polish">Close the designs · 0:30–1:30</h2>
         <p class="try">Run the ten checks on every screen. Mark ✓ or ✕. Pick the three worst fixes. Then swap with another team and find three flaws, each citing a rule.</p>
         <table><tr><th>#</th><th>Check</th><th>Pass when</th><th>Rule</th></tr><tr><td>01</td><td><strong>Grid</strong></td><td>Spacing is a multiple of 8 (4 for small gaps).</td><td>Consistency</td></tr><tr><td>02</td><td><strong>Type</strong></td><td>Max 3 sizes, 2 weights, one font.</td><td>Hierarchy</td></tr><tr><td>03</td><td><strong>Alignment</strong></td><td>Left edges line up. Same side padding on every screen.</td><td>Consistency</td></tr><tr><td>04</td><td><strong>Proximity</strong></td><td>A label sits on its field. Gaps between groups are bigger than gaps inside.</td><td>Clarity</td></tr><tr><td>05</td><td><strong>Contrast</strong></td><td>Readable at arm’s length. Body text at least 4.5 : 1.</td><td>Access</td></tr><tr><td>06</td><td><strong>Touch</strong></td><td>Every tap target at least 44 px. Primary button in the thumb zone.</td><td>Fit</td></tr><tr><td>07</td><td><strong>States</strong></td><td>Empty, loading, error and success exist where the user can hit them.</td><td>Recover</td></tr><tr><td>08</td><td><strong>Copy</strong></td><td>Real words, no lorem ipsum. One verb on each button.</td><td>Clarity</td></tr><tr><td>09</td><td><strong>Components</strong></td><td>Repeated parts are instances. Colours and text use styles.</td><td>Consistency</td></tr><tr><td>10</td><td><strong>Names</strong></td><td>Frames named 01-welcome. Layers named. Auto layout on.</td><td>Handoff</td></tr></table>
-        <p class="tip">At 1:55: freeze. Duplicate the page as FROZEN. After this, no design changes. Fix it in code.</p>
+        <p class="tip">At 1:25: freeze. Duplicate the page as FROZEN. After this, no design changes. Fix it in code.</p>
         <div class="prompt"><header><span>AI check · Ten-rule check · new for today</span><button type="button" data-copy>Copy</button></header><pre>Act as a critical design reviewer.
 Context: [your idea]. This is the [Welcome] screen: [part list or screenshot].
 Task: Check it against these ten rules: Simplicity, Consistency, Hierarchy, Feedback, Access, Clarity, Control, Recover, Quiet, Fit.
 Format: A table: rule · pass or fail · one fix. Fails first.
 Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
         <p class="how"><b>How to use</b>Run it per screen after your own audit. Make the three fixes in Figma, then run it again. Trust your eyes over the AI when they disagree.</p>
-<h2 id="setup">Setup · 2:00–2:15</h2>
+<h2 id="make">Prototype in Figma Make · 1:30–3:00</h2>
+        <p class="try">The most important block. Your frozen frames and a design brief go in. A clickable prototype comes out.</p>
+        <table><tr><th>Time</th><th>Step</th></tr>
+        <tr><td>1:30</td><td><strong>Design brief.</strong> Put your project brief and research report into the design-brief doc from Session 6. Get a design brief.</td></tr>
+        <tr><td>1:45</td><td><strong>Generate.</strong> Prompt Figma Make with your frames and the brief.</td></tr>
+        <tr><td>2:15</td><td><strong>Refine.</strong> One change per prompt. Fix round: paste only the bad lines, say exactly what to change, run again.</td></tr>
+        <tr><td>2:45</td><td><strong>Publish.</strong> Walk the happy path, publish, send your instructor the link.</td></tr></table>
+        <div class="prompt"><header><span>Prompt · Figma Make prompt · from your Session 5 prompt</span><button type="button" data-copy>Copy</button></header><pre>Make a mobile flow, 390 × 844.
+
+Job: [one task, from your happy path].
+
+[N] screens only:
+1. [Screen name] — [what it shows]. One button: [verb].
+2. [Screen name] — [what it shows]. One button: [verb].
+3. [Screen name] — [what it shows]. One button: [verb].
+
+Do not add [what you do not need: sign-in, tabs, search, a profile].
+Use my attached frames for layout, colour and copy.</pre></div>
+        <p class="how"><b>How to use</b>Attach your frozen frames. Name the screens from your happy path, one button each. Say what to leave out. Generate, then play the flow.</p>
+        <p class="tip">Checkpoints: 2:15 the full flow is generated. 2:45 it matches your frozen design. 3:00 published and sent.</p>
+        <p class="try">Learn it: <a href="https://youtu.be/w1IssNgKM28" target="_blank" rel="noopener">Figma Make crash course</a> · <a href="https://www.youtube.com/playlist?list=PLXdRMPwB8CHmbSLEKimjJMuvlAQgi09I_" target="_blank" rel="noopener">Figma Make: Zero to Expert</a></p>
+<h3>Get Figma Make right</h3>
+        <ul>
+          <li><strong>Attach frames, not links.</strong> Copy a frame in Figma and paste it into the chat. Up to 10 attachments per prompt. Do not paste a design file URL.</li>
+          <li><strong>Prompt order:</strong> Job, Screens, One button each, Leave out, Look.</li>
+          <li><strong>One change per prompt.</strong> Annotate the preview to point at an element. Version history takes you back.</li>
+          <li><strong>Before you publish:</strong> click every button, compare to the frozen frame, check empty, error and success states.</li>
+          <li>Publishing depends on your Figma seat. If you cannot publish, share the preview with your instructor.</li>
+        </ul>
+        <div class="prompt"><header><span>Iterate · Iterate in Make · copy and edit</span><button type="button" data-copy>Copy</button></header><pre>Change only the heading on Welcome to “Start calm”. Keep everything else.
+The Get started button is too small. Make it full width and 48 px tall.
+Add an empty state to Home: “No sessions yet” and one button, “Find a session”.
+Match the spacing to my attached frame. Use multiples of 8.</pre></div>
+        <p class="how"><b>How to use</b>One change per prompt. Paste only the bad lines.</p>
+<h2 id="review">Review · 3:00–3:45</h2>
+        <p class="try">Your instructor visits each desk for about 5 minutes. While you wait, keep refining.</p>
+        <table><tr><th>Check</th><th>Question</th></tr>
+        <tr><td>Matches</td><td>Does it match the frozen design?</td></tr>
+        <tr><td>Flow</td><td>Does it follow the happy path, start to finish?</td></tr>
+        <tr><td>Buttons</td><td>Does every button do something?</td></tr>
+        <tr><td>States</td><td>Are empty, error and success shown?</td></tr>
+        <tr><td>Stranger</td><td>Can someone finish without help?</td></tr></table>
+<h2 id="build">Vibe coding · 3:45–5:30</h2>
+        <p class="try">Your instructor teaches this step by step. Build from your frozen frames and your Figma Make prototype. Your free student accounts for GitHub, Vercel and your AI tool are already set up: log in at 3:45.</p>
         <ol>
-          <li><strong>Download</strong> the <a href="starter/index.html" download>starter page</a> (one mobile-ready HTML file) and read <a href="starter/README.md">the readme</a>.</li>
-          <li><strong>Create</strong> a GitHub repo for your team (one owner, one collaborator). Upload the file as <code>index.html</code>.</li>
-          <li><strong>Connect</strong> the repo to Vercel: New Project, import the repo, Deploy. Every push redeploys.</li>
-          <li><strong>Change</strong> the title to your app name and push.</li>
-          <li><strong>Open</strong> the URL on your phone. Checkpoint at 2:15: show it.</li>
+          <li><strong>3:55 Repo.</strong> Download the <a href="starter/index.html" download>starter page</a> and read <a href="starter/README.md">the readme</a>. Create a GitHub repo for your team and upload the file as <code>index.html</code>. Connect it to Vercel. Change the title to your app name and push. Checkpoint 4:15: a live page on your phone.</li>
+          <li><strong>The loop for every screen:</strong> Look, Prompt, Compare, Fix round, Push. Your Session 6 happy path is the build order: one numbered step, one screen, one prompt.</li>
         </ol>
-<h2 id="build">Build prompts · 2:15–5:00</h2>
-        <p class="try">The loop for every screen: Look, Prompt, Compare, Fix round, Push. Your Session 6 happy path is the build order: one numbered step, one screen, one prompt.</p>
         <div class="prompt"><header><span>Prompt 1 · Build one screen · every screen</span><button type="button" data-copy>Copy</button></header><pre>Act as a front-end developer building a mobile web app.
 Context: [your idea]. This is screen [n] of [N]: [step from my happy path].
-Task: Build this screen from the attached screenshot.
+Task: Build this screen from the attached frozen frame. My Figma Make prototype is here for the flow: [prototype link].
 Format: One HTML file with CSS and JS. 390 px wide, centred on desktop.
 Constraints: Parts, top to bottom: [part list with exact copy]. Spacing in multiples of 8. Tap targets at least 44 px. Do not add anything I did not list.</pre></div>
-        <p class="how"><b>How to use</b>Attach the Figma screenshot. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
+        <p class="how"><b>How to use</b>Attach the frozen frame. Paste your Make prototype link. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
         <div class="prompt"><header><span>Prompt 2 · Wire up · after two screens</span><button type="button" data-copy>Copy</button></header><pre>Connect the screens so tapping [button] on screen 1 opens screen 2.
 Keep the back button working. Add a short transition.
 Do not change any layout.</pre></div>
@@ -357,19 +398,65 @@ Do not change any layout.</pre></div>
 Leave everything else as it is.</pre></div>
         <p class="how"><b>How to use</b>Paste only the exact difference. One change per prompt.</p>
         <table style="margin-top:1rem"><tr><th>Checkpoint</th><th>What must be true</th></tr>
-        <tr><td>3:30</td><td>Two screens match Figma, connected, live.</td></tr>
-        <tr><td>4:30</td><td>The whole happy path is clickable on the live URL.</td></tr>
-        <tr><td>5:00</td><td>Stop building.</td></tr></table>
-<h2 id="stuck">Stuck kit</h2><table><tr><th>When</th><th>Do this</th></tr><tr><td>Output is wrong</td><td>Paste the exact difference, not “make it nicer”.</td></tr><tr><td>Page is blank</td><td>Open the console. Paste the error to the AI.</td></tr><tr><td>Everything broke</td><td>Revert to the last working commit. Ask again in a smaller step.</td></tr><tr><td>AI invented something</td><td>Add: “Do not add anything I did not list.”</td></tr><tr><td>Out of time</td><td>Ship the happy path. Cut branches first.</td></tr><tr><td>Stuck 20+ minutes</td><td>Fallback: paste your design brief into Figma Make, publish it, submit that URL.</td></tr></table>
-<h2 id="finish">Deploy and show · 5:00–6:00</h2>
+        <tr><td>4:15</td><td>A live page on a phone. Starter changed to your app name.</td></tr>
+        <tr><td>4:45</td><td>Two screens match Figma, connected, live.</td></tr>
+        <tr><td>5:15</td><td>The whole happy path is clickable in the live build.</td></tr>
+        <tr><td>5:30</td><td>Stop building.</td></tr></table>
+<h2 id="tracks">From Figma to code · web, iOS, Android</h2>
+        <p class="try">Pick a track. Web is the default and goes live on Vercel. Expo builds for both phones. iOS needs a Mac with Xcode. Android needs Android Studio. If your tool is not installed, take Web.</p>
+        <h3>Step 1 · every track: take the design out</h3>
+        <p>Export every frozen frame as a PNG at 2x. Note colours, fonts, sizes and spacing from the Design panel. Export icons as SVG. Keep the exact copy and your happy path order.</p>
+        <div class="prompt"><header><span>Spec · Design spec · every track</span><button type="button" data-copy>Copy</button></header><pre>Act as a front-end developer.
+Context: [your idea]. These are my frozen Figma frames: [attach every screenshot].
+Task: Write a design spec from the frames.
+Format: Colours (hex), fonts and sizes, spacing, and for each screen the parts top to bottom with exact copy.
+Constraints: Only what you can see. If something is unclear, ask me. Do not write code yet.</pre></div>
+        <p class="how"><b>How to use</b>Attach all screenshots. Fix what is wrong. Paste the spec into every build prompt.</p>
+        <h3>Web</h3>
+        <p>Use the build prompts above. Commit to GitHub, wait about a minute for Vercel, open the URL on your phone. If you see a 404, the file is not named index.html or is not at the root.</p>
+        <h3>iOS (SwiftUI)</h3>
+        <ol><li>Xcode: New project, iOS, App, SwiftUI. Run the blank app in the Simulator first.</li><li>Prompt one screen at a time. Add each file with File, New, File, SwiftUI View.</li><li>Run on your own iPhone with a free Apple ID (expires after a week). TestFlight and the App Store need the paid Developer Program.</li></ol>
+        <div class="prompt"><header><span>iOS · iOS screen · SwiftUI</span><button type="button" data-copy>Copy</button></header><pre>Act as an iOS developer using SwiftUI.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen as a SwiftUI view from the attached frame.
+Format: One file, [ScreenName]View.swift, for iPhone, with a #Preview.
+Constraints: Colours, fonts and spacing from the spec. Spacing in multiples of 8. Tap targets at least 44 pt. Do not add anything I did not list.</pre></div>
+        <p class="how"><b>How to use</b>One screen per prompt. Red errors: paste them back.</p>
+        <h3>Android (Jetpack Compose)</h3>
+        <ol><li>Android Studio: New project, Empty Activity, Compose. Run the blank app in the emulator first.</li><li>Prompt one screen at a time. Add each file to the project.</li><li>On your phone: turn on USB debugging and run. To share: Build, Build APK(s). Google Play needs a paid account.</li></ol>
+        <div class="prompt"><header><span>Android · Android screen · Compose</span><button type="button" data-copy>Copy</button></header><pre>Act as an Android developer using Kotlin and Jetpack Compose.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen as a composable from the attached frame.
+Format: One file, [ScreenName]Screen.kt, for a phone, with a @Preview.
+Constraints: Material 3. Colours, fonts and spacing from the spec. Spacing in multiples of 8. Touch targets at least 48 dp. Do not add anything I did not list.</pre></div>
+        <p class="how"><b>How to use</b>One screen per prompt. Red errors: paste them back.</p>
+        <h3>Both phones (Expo)</h3>
+        <ol><li><code>npx create-expo-app@latest</code>, then <code>npx expo start</code>. Scan the QR code with Expo Go.</li><li>Prompt one screen at a time. Save the file and the app reloads.</li><li>For a live build: <code>npx expo export --platform web</code> writes a dist folder. Serve it on Vercel with the vercel.json below.</li></ol>
+        <div class="prompt"><header><span>Expo · Expo screen · React Native</span><button type="button" data-copy>Copy</button></header><pre>Act as a React Native developer using Expo and TypeScript.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path]. My design spec: [paste the spec].
+Task: Build this screen from the attached frame.
+Format: One file for this screen in the app folder (Expo Router). Tell me the file name.
+Constraints: Colours, fonts and spacing from the spec. Spacing in multiples of 8. Tap targets at least 44. The main button opens the next screen. Do not add anything I did not list.</pre></div>
+        <p class="how"><b>How to use</b>One screen per prompt. Errors show on the phone and in the terminal.</p>
+        <div class="prompt"><header><span>Deploy · vercel.json for Expo web · save at the project root</span><button type="button" data-copy>Copy</button></header><pre>{
+  "buildCommand": "npx expo export --platform web",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}</pre></div>
+        <p class="how"><b>How to use</b>Set web output to static in app.json, push to GitHub, and Vercel builds the export.</p>
+        <h3>Iterate</h3>
+        <div class="prompt"><header><span>Iterate · Fix an error · any track</span><button type="button" data-copy>Copy</button></header><pre>This is what I see: [paste the full error, or say exactly what is wrong].
+Fix only this. Leave everything else as it is.</pre></div>
+        <p class="how"><b>How to use</b>One problem per prompt. If a fix breaks something else, go back to your last working commit.</p>
+<h2 id="stuck">Stuck kit</h2><table><tr><th>When</th><th>Do this</th></tr><tr><td>Output is wrong</td><td>Paste the exact difference, not “make it nicer”.</td></tr><tr><td>Page is blank</td><td>Open the console. Paste the error to the AI.</td></tr><tr><td>Everything broke</td><td>Revert to the last working commit. Ask again in a smaller step.</td></tr><tr><td>AI invented something</td><td>Add: “Do not add anything I did not list.”</td></tr><tr><td>Out of time</td><td>Ship the happy path. Cut branches first.</td></tr><tr><td>Stuck 20+ minutes</td><td>Call your instructor. Your published Make prototype is the safety net.</td></tr></table>
+<h2 id="finish">Go live · 5:30–6:00</h2>
         <ol>
-          <li><strong>5:00 Side by side.</strong> Phone next to Figma. Fix the three biggest differences using the audit.</li>
-          <li><strong>5:20 Stranger test.</strong> Someone from another team does the one task without help. Pass means they finish. Note where they stall.</li>
-          <li><strong>5:25 Submit.</strong> Final push, then add your URL to the class sheet.</li>
-          <li><strong>5:30 Showcase.</strong> 90 seconds each: the user and the task, then the room opens your URL and does it. Vote on three scores: matches the design, the flow works, polish.</li>
+          <li><strong>5:30 Stranger test.</strong> Someone from another team does the one task on your live build without help. Pass means they finish. Note where they stall and fix one thing.</li>
+          <li><strong>5:35 Submit.</strong> Final push, then add your build to the class sheet.</li>
+          <li><strong>5:40 Showcase.</strong> 90 seconds each: the user and the task, then the room opens your build and does it. Vote on three scores: matches the design, the flow works, polish.</li>
         </ol>
 <h2 id="assign">Assignment 07</h2>
-        <p class="name"><strong>Tell the story of your app.</strong> One case-study page: the problem, the research, the flow, before and after, and your live link. Publish it and share the URL. Check: can someone who was not here understand what you built, for whom, and why?</p>
+        <p class="name"><strong>Tell the story of your app.</strong> One case-study page: the problem, the research, the flow, before and after, and your live build. Publish it and share the link. Check: can someone who was not here understand what you built, for whom, and why?</p>
         <footer>UI/UX Design in Practice · REVA University</footer>
       </article>
     </main>

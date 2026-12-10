@@ -101,7 +101,7 @@ window.CLASS_GALLERY = {
       number: "07",
       date: "Final session · date to be confirmed",
       title: "Ship it",
-      focus: "Recap, pixel-perfect polish, then vibe-code your own app and go live. No URL, no finish.",
+      focus: "Recap, close the designs, prototype in Figma Make, then learn vibe coding and go live. No BUILD, no finish.",
       status: "published",
       slides: [
         { label: "Session 7 deck", href: "session-7.html", note: "Classroom" },
@@ -165,7 +165,7 @@ window.CLASS_GALLERY = {
       session: "07",
       title: "Case-study page",
       due: "After the final session",
-      summary: "Tell the story of your app: problem, research, flow, before and after, and your live link. Publish it and share the URL.",
+      summary: "Tell the story of your app: problem, research, flow, before and after, and your live build. Publish it and share the URL.",
       href: "session-7-guide.html#assign"
     }
   ]

@@ -1,7 +1,7 @@
 # Session 7 · Ship It — Day after the recap (0:30–6:00) · DRAFT
 
 Recap (0:00–0:30) is approved: see Session7-recap-draft.md.
-Rule for the day: **No URL, no finish.** Teams are the existing groups. Each team finishes its own project.
+Rule for the day: **No BUILD, no finish.** Teams are the existing groups. Each team finishes its own project.
 
 | Time | Block | Output |
 |---|---|---|
