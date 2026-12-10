@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <title>Ship it · Remember and studio sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#171717;--muted:#71717a;--paper:#f7f6f2;--lime:#66751f;--lime-dark:#56631a;--line:#e2ded4;--sans:"Manrope",Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72}
+    .layout{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);min-height:100vh}
+    nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:1.3rem 1rem 2rem;background:#fbfaf7;border-right:1px solid var(--line)}
+    nav a.back{display:inline-block;margin-bottom:.8rem;border:1px solid var(--line);border-radius:999px;background:#fff;padding:.45rem .75rem;font-size:.82rem;font-weight:800;color:var(--ink);text-decoration:none}
+    nav p{margin:0 0 .8rem;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--lime-dark)}
+    nav ul{list-style:none;margin:0;padding:0}
+    nav li{margin:.15rem 0}
+    nav ul a{display:block;padding:.4rem .55rem;border-radius:10px;color:#3a3b42;text-decoration:none;font-size:.86rem;font-weight:650}
+    nav ul a:hover{background:rgba(102,117,31,.07)}
+    main{padding:clamp(1.2rem,3vw,2.6rem) clamp(1rem,4vw,4rem) 4rem}
+    article{max-width:760px}
+    .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--lime-dark);margin:0 0 .7rem}
+    h1{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.08;letter-spacing:-.04em;margin:0}
+    h2{font-size:clamp(1.25rem,2vw,1.55rem);letter-spacing:-.03em;margin:2.3rem 0 .55rem;scroll-margin-top:1.2rem}
+    h2:before{content:"";display:block;width:2rem;height:3px;border-radius:999px;background:var(--lime);margin:0 0 .65rem}
+    p,li{font-size:1.02rem;color:#2f2f35}
+    .lede{max-width:620px;color:var(--muted);margin:1rem 0 0}
+    .try{margin:.7rem 0;font-weight:700}
+    .name{margin:1rem 0;padding:.85rem 1rem;border-left:5px solid var(--lime);background:#fff;border:1px solid var(--line);border-radius:12px}
+    .keys{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:.05rem .4rem;background:#fff;font-weight:800;font-size:.9em}
+    ol{padding-left:1.2rem}
+    .prompt{margin:1rem 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+    .prompt header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .9rem;border-bottom:1px solid var(--line);background:#fbfaf7}
+    .prompt header span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--lime-dark)}
+    .prompt button{border:1px solid var(--line);border-radius:999px;background:#fff;padding:.35rem .7rem;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+    .prompt pre{margin:0;padding:1rem .95rem 1.1rem;white-space:pre-wrap;font:inherit;font-size:.98rem;line-height:1.55}
+    .weak{margin:.5rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:650}
+    footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+    a{color:var(--lime-dark);font-weight:700}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:relative;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+  
+    .how{margin:.55rem 0 0;padding:.7rem .95rem;border-left:5px solid var(--lime);background:#fff;border:1px solid var(--line);border-radius:12px;font-size:.96rem}
+    .how b{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-dark);margin-right:.5rem}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}
+    th,td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-dark);background:#fbfaf7}
+    td:first-child{font-weight:800;white-space:nowrap}
+    .tip{margin:.8rem 0 0;font-weight:700}
+    h3{font-size:1.05rem;margin:1.5rem 0 .2rem;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <nav aria-label="Sheet">
+      <a class="back" href="index.html">Class home</a>
+      <p>Session 7 · Ship it</p>
+      <ul>
+        <li><a href="#today">The day</a></li>
+<li><a href="#recap">Recap · Remember</a></li>
+<li><a href="#s1">&nbsp;&nbsp;S1 · HCI foundations</a></li>
+<li><a href="#s2">&nbsp;&nbsp;S2 · User research</a></li>
+<li><a href="#s3">&nbsp;&nbsp;S3 · Working with AI</a></li>
+<li><a href="#s4">&nbsp;&nbsp;S4 · Open an app</a></li>
+<li><a href="#s5">&nbsp;&nbsp;S5 · Name the parts</a></li>
+<li><a href="#s6">&nbsp;&nbsp;S6 · User flows</a></li>
+<li><a href="#rapid">Rapid fire</a></li>
+<li><a href="#polish">Polish audit</a></li>
+<li><a href="#setup">Setup · starter repo</a></li>
+<li><a href="#build">Build prompts</a></li>
+<li><a href="#stuck">Stuck kit</a></li>
+<li><a href="#finish">Deploy and show</a></li>
+<li><a href="#assign">Assignment 07</a></li>
+      </ul>
+    </nav>
+    <main>
+      <article>
+        <p class="kicker">Session 7 · Ship it</p>
+        <h1>Remember sheet and studio sheet.</h1>
+        <p class="lede">Keep this open all day. Every prompt has a Copy button and a line on how to use it. Put your idea in every bracket.</p>
+        <h2 id="today">The day</h2>
+        <table><tr><th>Time</th><th>Block</th></tr>
+        <tr><td>0:00–0:30</td><td>Recap of all six sessions</td></tr>
+        <tr><td>0:30–2:00</td><td>Pixel-perfect polish, freeze at 1:55</td></tr>
+        <tr><td>2:00–2:15</td><td>Setup: starter repo, first live URL</td></tr>
+        <tr><td>2:15–5:00</td><td>Vibe-code your happy path (checkpoints 3:30 and 4:30)</td></tr>
+        <tr><td>5:00–5:30</td><td>Fidelity pass, stranger test, submit URL</td></tr>
+        <tr><td>5:30–6:00</td><td>Launch showcase and vote</td></tr></table>
+        <p class="tip">Rule of the day: no URL, no finish.</p>
+<h2 id="recap">Recap · Remember</h2><p class="try">Sessions 1 to 6: what to remember, and the prompts you used.</p>
+<h2 id="s1">Session 01 · HCI foundations <small style="font-weight:600;color:var(--muted);font-size:.7em">0:00–0:04</small></h2>
+        <ul><li><strong>UX</strong> is the whole experience of getting a task done. <strong>UI</strong> is what you see and touch.</li><li><strong>Usability</strong> is effective, efficient, satisfying. The test: a stranger finishes without help.</li><li>Core terms: affordance · signifier · feedback · mental model · primary task · error state.</li><li>Process: Observe → State the task → Prototype → Test → Iterate.</li></ul>
+        <p class="tip">Tip: Task first, looks second. Looks interesting but fails in use is bad design.</p>
+        
+<h2 id="s2">Session 02 · User research <small style="font-weight:600;color:var(--muted);font-size:.7em">0:04–0:08</small></h2>
+        <ul><li>Evidence before design. Ask about <strong>past behaviour</strong>: “Tell me about the last time you…”. Never “Do you like it?”</li><li>An insight is not an opinion. A quote is evidence. “I think people want…” is a guess.</li><li>Double Diamond: Discover · Define · Develop · Deliver · Evolve.</li><li>Research sheet: 2 interviews · 5 quotes · 3 insights · 1 HMW.</li></ul>
+        <p class="tip">Tip: Write Know / Guess / Find out. Do not ship a guess as a fact.</p>
+        <div class="prompt"><header><span>Prompt 1 · Research Prompt Template · from Session 6: upload transcripts, get a research report</span><button type="button" data-copy>Copy</button></header><pre># ROLE
+You are a senior UX researcher. You have read all the interview transcripts and
+research notes I have uploaded. Your job is to synthesise them into a complete,
+rigorous UX research report — the kind a professional research team would
+produce after conducting real fieldwork.
+# PROJECT CONTEXT
+Project name: [NAME OF YOUR PROJECT OR PRODUCT]
+Product / service description: [ONE PARAGRAPH — what does it do, who is it for]
+Organisation: [COMPANY OR HOSPITAL OR CLIENT NAME]
+Domain: [e.g. Healthcare / Fintech / EdTech / E-commerce / SaaS / Government]
+Geography / market: [e.g. India — Tier 2 cities / Urban US / Southeast Asia]
+Research stage: [e.g. Discovery / Generative / Evaluative / Post-launch]
+# PARTICIPANT GROUPS
+Group 1: [e.g. End users — patients, students, customers, employees]
+  - Number of participants: [n = X]
+  - Age range: [e.g. 22–55]
+  - Key characteristics: [e.g. low digital literacy, rural, mobile-only]
+Group 2: [e.g. Operators / admins / staff / professionals]
+  - Number of participants: [n = X]
+  - Age range: [e.g. 28–52]
+  - Key characteristics: [e.g. desk-based, process-heavy, legacy tools]
+[Add Group 3, 4 etc. if applicable]
+# RESEARCH QUESTIONS
+RQ1: [Your primary research question]
+RQ2: [Your second research question]
+RQ3: [Your third research question]
+[Add more if needed]
+# HYPOTHESES TO EVALUATE (optional — remove if not applicable)
+H1: [Your first hypothesis]
+H2: [Your second hypothesis]
+H3: [Your third hypothesis]
+# TRANSCRIPTS
+I have uploaded [X] transcript files. They are labelled [describe labelling].
+Language: [English / Tamil / Hindi / Mixed — specify]
+Method used: [Semi-structured interviews / Contextual inquiry / Usability tests /  Diary study]
+Session duration: [e.g. 25–45 minutes each]
+Any gaps or limitations: [e.g. 2 participants spoke only in Tamil — rough translation provided]
+# WHAT TO PRODUCE
+Generate a complete UX research report with ALL of the following sections.
+Base every claim on evidence from the transcripts.
+Distinguish clearly between participant statements, observed behaviour,
+and your interpretations.
+Write in clear, professional prose — no bullet-point padding.
+---
+## SECTION 1 — RESEARCH OVERVIEW
+1.1 Project context (2–3 paragraphs)
+1.2 Research objectives (bulleted)
+1.3 Methods used and rationale
+1.4 Participant summary table (group, n, age range, profile description)
+1.5 Ethical considerations and data handling
+## SECTION 2 — USER PERSONAS
+Create [X] personas for Group 1 and [X] personas for Group 2.
+For EACH persona include:
+  - Persona name, archetype label, and demographic profile
+  - Core goals and motivations
+  - Observed behaviour relevant to the product or service
+  - Mental model and beliefs
+  - Frustrations and pain points (evidence-grounded)
+  - Workarounds or coping strategies currently in use
+  - Triggers and moments of highest engagement
+  - Representative direct quote from the transcripts
+  - Key design implication for this persona
+Ground every persona in multiple participants — not any single individual.
+## SECTION 3 — RESEARCH FINDINGS
+Identify [5–8] major findings from the transcripts.
+For EACH finding:
+  - Finding headline (one sentence, specific and direct)
+  - Evidence summary (which participants, how many, what they said)
+  - 1–2 direct participant quotes
+  - Contradicting evidence or nuance, if any
+  - Design implication
+  - Which research question or hypothesis this addresses
+## SECTION 4 — CURRENT-STATE JOURNEY MAP (narrative)
+Map the current user experience stage by stage.
+For each stage include:
+  - Stage name
+  - What the user is doing, thinking, and feeling
+  - What the system or organisation is doing in parallel
+  - Pain points and moments of friction
+  - Bright spots (what currently works well)
+  - Emotional tone (frustrated / neutral / relieved / confused etc.)
+Note: map what actually happens based on evidence,
+not an idealised version of the process.
+## SECTION 5 — HYPOTHESIS EVALUATION
+For each hypothesis listed above:
+  - Verdict: Supported / Partially Supported / Not Supported / Inconclusive
+  - Supporting evidence (with participant references)
+  - Contradicting evidence
+  - Nuance and context
+  - Confidence level: High / Medium / Low
+## SECTION 6 — GAPS AND UNEXPECTED FINDINGS
+List findings that emerged from the data but were not anticipated
+in the original research questions or hypotheses.
+These are often the most valuable insights.
+## SECTION 7 — PRIORITISED DESIGN OPPORTUNITIES
+List 6–10 design opportunities ranked by priority.
+For each:
+  - Opportunity headline
+  - User group(s) served
+  - Evidence base (finding or hypothesis it links to)
+  - Potential impact if addressed
+  - Complexity / effort estimate (Low / Medium / High)
+## SECTION 8 — USER AND SYSTEM REQUIREMENTS
+Translate validated findings into requirements.
+Separate:
+  - User needs (what users need to be able to do or understand)
+  - Functional requirements (what the system must do)
+  - Non-functional requirements (performance, accessibility, language, trust)
+  - Constraints (technical, organisational, ethical)
+Mark each requirement as Must Have / Should Have / Could Have.
+## SECTION 9 — RECOMMENDATIONS
+Short-term quick wins (can be done without new technology)
+Medium-term design interventions (require design and development)
+Long-term systemic changes (require process or organisational change)
+Each recommendation should link to at least one finding.
+## SECTION 10 — RESEARCH LIMITATIONS AND NEXT STEPS
+Limitations of this research (sample size, access constraints, language gaps)
+Findings that need further validation
+Recommended follow-on research methods
+Suggested usability testing focus areas for the design phase
+---
+# EVIDENCE STANDARDS
+Follow these rules throughout:
+- Label every claim with the participant group and approximate n
+  (e.g. "8 of 12 patients reported..." or "All staff participants described...")
+- Use direct quotes from the transcripts wherever they add clarity.
+  Attribute each quote to participant type and session, not name.
+  (e.g. "Patient P-04, inpatient, age 52")
+- Do not state an interpretation as a finding. Mark interpretations clearly.
+- Do not confirm a hypothesis unless the evidence clearly supports it.
+- If the transcripts do not contain enough data to address a section,
+  say so explicitly rather than speculating.</pre></div>
+        <p class="how"><b>How to use</b>Upload the transcripts (.txt, PDF or Word, named P01_transcript.txt). Copy the prompt, fill the [BRACKETS], send. If the report pauses, reply “continue”. Use the follow-up prompts to go deeper: persona deep dive, affinity map, emotional journey map, hypothesis evidence audit, requirements prioritisation, quick win analysis, usability test plan, executive summary.</p>
+<h2 id="s3">Session 03 · Working with AI <small style="font-weight:600;color:var(--muted);font-size:.7em">0:08–0:12</small></h2>
+        <ul><li>AI is a fast intern. You bring the context. You judge the output.</li><li>Five parts: <strong>Role · Context · Task · Format · Constraints.</strong></li><li>Write your project idea in one rough line. Keep it. Put it in every bracket.</li><li>Run the one-line prompt, then the five-part one, and compare both replies.</li></ul>
+        <p class="tip">Tip: The more specific the constraints, the less you rewrite.</p>
+        <div class="prompt"><header><span>Prompt 1 · First run · put your idea in the brackets</span><button type="button" data-copy>Copy</button></header><pre>Make a discussion guide for [your idea]</pre></div>
+        <p class="how"><b>How to use</b>Run this first. Then run the next one with the same idea. Compare both replies.</p><div class="prompt"><header><span>Prompt 2 · Five-part prompt · Role · Context · Task · Format · Constraints</span><button type="button" data-copy>Copy</button></header><pre>Act as an experienced UX researcher.
+Context: [paste your project idea in one paragraph].
+Task: Create a discussion guide for 1:1 interviews.
+Format: 7 questions with follow-up probes.
+Constraints: Non-leading, neutral tone, suitable for 30-minute conversations.
+The people must be people I could actually meet.</pre></div>
+        <p class="how"><b>How to use</b>Same idea in the brackets. Compare it with the first reply.</p><div class="prompt"><header><span>Prompt 3 · The frame · build each piece with it</span><button type="button" data-copy>Copy</button></header><pre>Act as [role you wrote].
+Context: [your paragraph].
+Task: [your exact deliverable].
+Format: [the shape you want].
+Constraints: [your three rules].</pre></div>
+        <p class="how"><b>How to use</b>Write these yourself. Paste with your idea. Look at what comes back. Fix round: paste only the bad lines. Tell it exactly what to change. Run again.</p><div class="prompt"><header><span>Prompt 4 · Main task · groups of 5–6</span><button type="button" data-copy>Copy</button></header><pre>Act as an experienced UX researcher.
+Context: [your project idea, in one paragraph].
+Task: Draft a project plan, a research plan, and a discussion guide.
+Format:
+- Project plan: problem, users, goals, scope, out of scope
+- Research plan: aim, people, method, use
+- Discussion guide: open, core questions with probes, close
+Constraints: Non-leading questions. Realistic for this week. No feature list. Suitable for real interviews.</pre></div>
+        <p class="how"><b>How to use</b>Stay with your idea. Project plan. Research plan. Discussion guide. Publish one public page.</p><div class="prompt"><header><span>Prompt 5 · Campus Cart example · the colour-mapped prompt</span><button type="button" data-copy>Copy</button></header><pre>Act as a UX researcher.
+I am designing Campus Cart: a campus-only, geofenced marketplace for verified students to buy and sell with each other.
+I will interview 2nd–4th year students who have bought or sold something on campus in the last year.
+I need three research questions that help me decide whether verification + on-campus meetup is enough for students to feel safe.
+Avoid leading questions. Focus on real past behaviour.</pre></div>
+        <p class="how"><b>How to use</b>Role, context, people, decision, constraints. One line each.</p><div class="prompt"><header><span>Prompt 6 · Project brief · run it in your group chat</span><button type="button" data-copy>Copy</button></header><pre>Act as an experienced UX strategist.
+Context: [paste your group's chosen idea or real-world brief].
+Task: Write a sharp project brief that can guide the full project — research through build, deploy, and test.
+Format: Fill every section with concrete detail:
+1 Problem — who is hurt, what is hard today, where it happens, why it matters (one tight paragraph).
+2 People — 2–3 interviewable user types; for each: role, situation, what to learn.
+3 Goals — 3 measurable user outcomes + 1 decision this research must unlock.
+4 Scope — In: 3–5 items. Out: 3 items. Constraints: time, campus/city, access.
+5 Roadmap — for each phase write What we do + Deliverable + Done when: Brief → Research → Define → Design → Build → Deploy → Test.
+Constraints: Specific names and places. Researchable this term. No buzzwords. No feature wish-list. No vague “improve UX” lines.</pre></div>
+        <p class="how"><b>How to use</b>Paste your idea in Context. Iterate until every section is concrete.</p>
+<h2 id="s4">Session 04 · Open an app <small style="font-weight:600;color:var(--muted);font-size:.7em">0:12–0:16</small></h2>
+        <ul><li>Phone first. Two questions before you draw: <strong>What is this screen? Why does it exist?</strong></li><li>Job sentence: “A [person] can [task] without [barrier].”</li><li>Screen shape: <strong>job · one fact · one verb.</strong> Big type is the job. Small type is the helper.</li><li>A screen with two jobs is two screens.</li></ul>
+        <p class="tip">Tip: No answer to “what is this screen?” means no frame yet.</p>
+        
+<h2 id="s5">Session 05 · Name the parts <small style="font-weight:600;color:var(--muted);font-size:.7em">0:16–0:20</small></h2>
+        <ul><li><strong>1 Simplicity</strong> one job · <strong>2 Consistency</strong> same control, same place · <strong>3 Hierarchy</strong> next tap first</li><li><strong>4 Feedback</strong> they tap, the UI answers · <strong>5 Access</strong> readable · <strong>6 Clarity</strong> words they know</li><li><strong>7 Control</strong> leave and undo · <strong>8 Recover</strong> stop the miss, help fix · <strong>9 Quiet</strong> not decoration · <strong>10 Fit</strong> phone first</li><li>Parts: bar · row · card · field · button · sheet · toast · chip · tab. Figma: frame 390 × 844, instances, auto layout, named layers.</li></ul>
+        <p class="tip">Tip: If you cannot name a part, you cannot ask for it. The AI answers the vocabulary you give it.</p>
+        <div class="prompt"><header><span>Prompt 1 · Figma Make · mobile flow · 390 × 844</span><button type="button" data-copy>Copy</button></header><pre>Make a mobile flow, 390 × 844.
+
+Job: start one calm meditation session.
+
+Four screens only:
+1. Welcome — one Get started button.
+2. Home — title Home. Three session cards.
+3. Session — one card (name, length). One button: Start.
+4. Player — now playing. Pause. That is After.
+
+Do not add sign-in, tabs, search, FAB, or a profile.
+Use the Meditation App UI Kit.</pre></div>
+        <p class="how"><b>How to use</b>Four screens only. Use the Meditation App UI Kit. Make and Agent only after play works.</p>
+<h2 id="s6">Session 06 · User flows <small style="font-weight:600;color:var(--muted);font-size:.7em">0:20–0:24</small></h2>
+        <ul><li>One user. One task. One happy path. Two goals mean two flows.</li><li>Six questions: <strong>Who · Why · Start · Route · Branch · Finish.</strong></li><li>Text first, then you draw it. Figma Make turns the brief and the research into wireframes.</li><li>Unknowns are assumptions, not facts.</li></ul>
+        <p class="tip">Tip: One numbered step in the flow is one screen. Count them.</p>
+        <div class="prompt"><header><span>Prompt 1 · Part 1 · your area · reusable for every team</span><button type="button" data-copy>Copy</button></header><pre>Act as a UX flow-mapping partner. Help my team identify the candidate user-task flows ONLY for our assigned product area. We will draw the diagrams ourselves.
+
+PROJECT: [name and short description]
+PRODUCT / PLATFORM: [website, mobile app, service, etc.]
+MY TEAM'S AREA: [e.g. onboarding, search, meditation player, journal, profile]
+AREA RESPONSIBILITIES: [features and tasks owned by this area]
+USERS / PERSONAS: [who uses this area, their needs and context]
+USER GOALS / TASKS: [known goals, or "identify candidates from the area description"]
+ENTRY POINTS / HANDOFFS: [how users arrive; other areas this connects to]
+RESEARCH EVIDENCE: [findings, quotes, or "not available yet"]
+BUSINESS OBJECTIVES: [what the organization needs]
+SCOPE / RULES / CONSTRAINTS: [in-scope features, channels, policies, platform limits]
+
+If critical information is missing, ask up to 5 focused questions first. Do not invent research or present assumptions as facts. Label suggestions and unknowns clearly.</pre></div>
+        <p class="how"><b>How to use</b>Tell the AI which area is yours. Copy Part 2 after this block, then paste both parts together into your AI tool.</p><div class="prompt"><header><span>Prompt 2 · Part 2 · text output · continue the prompt</span><button type="button" data-copy>Copy</button></header><pre>After clarifying, list distinct candidate flows ONLY for MY TEAM'S AREA. Separate each user goal into its own flow. Group by persona or feature and explain priority.
+
+For EACH flow, use these headings in plain text:
+1. Flow ID, name, priority, and why it belongs in this area.
+2. User/persona, context, goal, and what success means to them.
+3. Trigger, preconditions, entry point, and relevant handoff from another area.
+4. Happy path as numbered steps. For each step state: actor (user/system), action or input, screen/page only if known, and system response.
+5. Every decision: the condition and each possible outcome, described in words.
+6. Alternate paths: back, skip, cancel, interruption, or a different valid choice.
+7. Errors and recovery: what can fail, what the user sees, how they retry or continue.
+8. End states: successful, incomplete, abandoned, and where the user goes next.
+9. Dependencies on other areas, evidence that supports the steps, assumptions to verify, and open research questions.
+
+TEXT ONLY: no diagram, flowchart, Mermaid, code, ASCII flow, table, or image. Use headings and numbered lists; do not use arrows. Do not invent screens or policies. Finish with area coverage, exclusions, unknowns, and user-test questions. Do not claim completeness until the team confirms scope.</pre></div>
+        <p class="how"><b>How to use</b>Expected output: detailed text for each candidate flow, not a diagram. Use that text to draw your own flow for your area.</p>
+<h2 id="rapid">Rapid fire</h2><p class="try">First hand answers. Exact 5, close 3, wrong −3.</p><table><tr><th>From</th><th>Question</th><th>Answer</th></tr><tr><td>S1</td><td>What is usability?</td><td>Effective, efficient, satisfying.</td></tr><tr><td>S2</td><td>Why not ask “Do you like it?”</td><td>It gets an opinion, not past behaviour.</td></tr><tr><td>S3</td><td>Name the five parts of a prompt.</td><td>Role, Context, Task, Format, Constraints.</td></tr><tr><td>S5</td><td>A screen has ten equal buttons. Which rule?</td><td>Simplicity or Hierarchy.</td></tr><tr><td>S5</td><td>The user taps and nothing happens. Which rule?</td><td>Feedback.</td></tr></table>
+<h2 id="polish">Polish audit · 0:30–2:00</h2>
+        <p class="try">Run the ten checks on every screen. Mark ✓ or ✕. Pick the three worst fixes. Then swap with another team and find three flaws, each citing a rule.</p>
+        <table><tr><th>#</th><th>Check</th><th>Pass when</th><th>Rule</th></tr><tr><td>01</td><td><strong>Grid</strong></td><td>Spacing is a multiple of 8 (4 for small gaps).</td><td>Consistency</td></tr><tr><td>02</td><td><strong>Type</strong></td><td>Max 3 sizes, 2 weights, one font.</td><td>Hierarchy</td></tr><tr><td>03</td><td><strong>Alignment</strong></td><td>Left edges line up. Same side padding on every screen.</td><td>Consistency</td></tr><tr><td>04</td><td><strong>Proximity</strong></td><td>A label sits on its field. Gaps between groups are bigger than gaps inside.</td><td>Clarity</td></tr><tr><td>05</td><td><strong>Contrast</strong></td><td>Readable at arm’s length. Body text at least 4.5 : 1.</td><td>Access</td></tr><tr><td>06</td><td><strong>Touch</strong></td><td>Every tap target at least 44 px. Primary button in the thumb zone.</td><td>Fit</td></tr><tr><td>07</td><td><strong>States</strong></td><td>Empty, loading, error and success exist where the user can hit them.</td><td>Recover</td></tr><tr><td>08</td><td><strong>Copy</strong></td><td>Real words, no lorem ipsum. One verb on each button.</td><td>Clarity</td></tr><tr><td>09</td><td><strong>Components</strong></td><td>Repeated parts are instances. Colours and text use styles.</td><td>Consistency</td></tr><tr><td>10</td><td><strong>Names</strong></td><td>Frames named 01-welcome. Layers named. Auto layout on.</td><td>Handoff</td></tr></table>
+        <p class="tip">At 1:55: freeze. Duplicate the page as FROZEN. After this, no design changes. Fix it in code.</p>
+        <div class="prompt"><header><span>AI check · Ten-rule check · new for today</span><button type="button" data-copy>Copy</button></header><pre>Act as a critical design reviewer.
+Context: [your idea]. This is the [Welcome] screen: [part list or screenshot].
+Task: Check it against these ten rules: Simplicity, Consistency, Hierarchy, Feedback, Access, Clarity, Control, Recover, Quiet, Fit.
+Format: A table: rule · pass or fail · one fix. Fails first.
+Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
+        <p class="how"><b>How to use</b>Run it per screen after your own audit. Make the three fixes in Figma, then run it again. Trust your eyes over the AI when they disagree.</p>
+<h2 id="setup">Setup · 2:00–2:15</h2>
+        <ol>
+          <li><strong>Download</strong> the <a href="starter/index.html" download>starter page</a> (one mobile-ready HTML file) and read <a href="starter/README.md">the readme</a>.</li>
+          <li><strong>Create</strong> a GitHub repo for your team (one owner, one collaborator). Upload the file as <code>index.html</code>.</li>
+          <li><strong>Connect</strong> the repo to Vercel: New Project, import the repo, Deploy. Every push redeploys.</li>
+          <li><strong>Change</strong> the title to your app name and push.</li>
+          <li><strong>Open</strong> the URL on your phone. Checkpoint at 2:15: show it.</li>
+        </ol>
+<h2 id="build">Build prompts · 2:15–5:00</h2>
+        <p class="try">The loop for every screen: Look, Prompt, Compare, Fix round, Push. Your Session 6 happy path is the build order: one numbered step, one screen, one prompt.</p>
+        <div class="prompt"><header><span>Prompt 1 · Build one screen · every screen</span><button type="button" data-copy>Copy</button></header><pre>Act as a front-end developer building a mobile web app.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path].
+Task: Build this screen from the attached screenshot.
+Format: One HTML file with CSS and JS. 390 px wide, centred on desktop.
+Constraints: Parts, top to bottom: [part list with exact copy]. Spacing in multiples of 8. Tap targets at least 44 px. Do not add anything I did not list.</pre></div>
+        <p class="how"><b>How to use</b>Attach the Figma screenshot. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
+        <div class="prompt"><header><span>Prompt 2 · Wire up · after two screens</span><button type="button" data-copy>Copy</button></header><pre>Connect the screens so tapping [button] on screen 1 opens screen 2.
+Keep the back button working. Add a short transition.
+Do not change any layout.</pre></div>
+        <p class="how"><b>How to use</b>Run it once the first two screens match Figma.</p>
+        <div class="prompt"><header><span>Prompt 3 · Fix round · every difference</span><button type="button" data-copy>Copy</button></header><pre>Only change this: [the exact difference, e.g. "heading is 24 px, should be 32 px; gap to the card is 16, should be 24"].
+Leave everything else as it is.</pre></div>
+        <p class="how"><b>How to use</b>Paste only the exact difference. One change per prompt.</p>
+        <table style="margin-top:1rem"><tr><th>Checkpoint</th><th>What must be true</th></tr>
+        <tr><td>3:30</td><td>Two screens match Figma, connected, live.</td></tr>
+        <tr><td>4:30</td><td>The whole happy path is clickable on the live URL.</td></tr>
+        <tr><td>5:00</td><td>Stop building.</td></tr></table>
+<h2 id="stuck">Stuck kit</h2><table><tr><th>When</th><th>Do this</th></tr><tr><td>Output is wrong</td><td>Paste the exact difference, not “make it nicer”.</td></tr><tr><td>Page is blank</td><td>Open the console. Paste the error to the AI.</td></tr><tr><td>Everything broke</td><td>Revert to the last working commit. Ask again in a smaller step.</td></tr><tr><td>AI invented something</td><td>Add: “Do not add anything I did not list.”</td></tr><tr><td>Out of time</td><td>Ship the happy path. Cut branches first.</td></tr><tr><td>Stuck 20+ minutes</td><td>Fallback: paste your design brief into Figma Make, publish it, submit that URL.</td></tr></table>
+<h2 id="finish">Deploy and show · 5:00–6:00</h2>
+        <ol>
+          <li><strong>5:00 Side by side.</strong> Phone next to Figma. Fix the three biggest differences using the audit.</li>
+          <li><strong>5:20 Stranger test.</strong> Someone from another team does the one task without help. Pass means they finish. Note where they stall.</li>
+          <li><strong>5:25 Submit.</strong> Final push, then add your URL to the class sheet.</li>
+          <li><strong>5:30 Showcase.</strong> 90 seconds each: the user and the task, then the room opens your URL and does it. Vote on three scores: matches the design, the flow works, polish.</li>
+        </ol>
+<h2 id="assign">Assignment 07</h2>
+        <p class="name"><strong>Tell the story of your app.</strong> One case-study page: the problem, the research, the flow, before and after, and your live link. Publish it and share the URL. Check: can someone who was not here understand what you built, for whom, and why?</p>
+        <footer>UI/UX Design in Practice · REVA University</footer>
+      </article>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pre = btn.closest(".prompt").querySelector("pre");
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

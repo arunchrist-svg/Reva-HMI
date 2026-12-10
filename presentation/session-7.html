@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Session 7 · Ship it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css?v=23">
+  <link rel="stylesheet" href="deck-v2.css?v=12">
+  <link rel="stylesheet" href="mobile.css?v=9">
+  <style>
+    .s6-two, .s6-three, .s6-four {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .s6-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s6-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .s6-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .s6-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+    .s6-card strong {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--lime);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .s6-card h3 {
+      margin: 0 0 .45rem;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      line-height: 1.1;
+    }
+    .s6-card p { color: var(--muted); font-size: clamp(.72rem, .95vw, .84rem); line-height: 1.55; }
+    .s6-path {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+    .s6-path span {
+      flex: 1;
+      padding: .85rem .65rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      text-align: center;
+      font-size: clamp(.68rem, .95vw, .86rem);
+      line-height: 1.35;
+    }
+    .s6-path b { color: var(--lime); font-size: 1.25rem; }
+    .s6-symbols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .7rem;
+      margin-top: 1.25rem;
+    }
+    .s6-symbols article { text-align: center; padding: .9rem .65rem; border: 1px solid var(--line); }
+    .s6-symbols strong { display: block; color: var(--lime); margin-bottom: .4rem; font-size: .85rem; }
+    .s6-symbols span { color: var(--muted); font-size: .75rem; }
+    .s6-shape {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 34px;
+      margin: 0 auto .65rem;
+      border: 1px solid var(--lime);
+      color: var(--paper);
+      font-size: .6rem;
+      letter-spacing: .06em;
+    }
+    .s6-shape.oval { width: 66px; border-radius: 999px; }
+    .s6-shape.diamond { width: 36px; height: 36px; transform: rotate(45deg); }
+    .s6-shape.diamond span { transform: rotate(-45deg); }
+    .s6-source { margin-top: 1.1rem; font-size: .75rem; color: var(--muted); }
+    .s6-source a { color: var(--lime); }
+    .s6-resource-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .8rem; }
+    .s6-resource-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(212,241,105,.35);
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .s6-resource-links a:hover, .s6-resource-links a:focus-visible {
+      background: rgba(212,241,105,.08);
+      text-decoration: underline;
+    }
+    .s6-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+    .s6-output-card { padding: .7rem .8rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-output-card h3 { margin: 0 0 .35rem; color: var(--lime); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .s6-output-card p, .s6-output-card li { color: var(--muted); font-size: clamp(.65rem, .82vw, .76rem); line-height: 1.4; }
+    .s6-output-card ol, .s6-output-card ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+    .s6-output-card li { margin: .08rem 0; }
+    .s6-prompt {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(212,241,105,.24);
+      background: rgba(0,0,0,.2);
+      color: var(--paper);
+      font: clamp(.67rem, .85vw, .82rem)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .s6-login-root, .s6-login-choice {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      border: 1px solid var(--lime);
+      background: rgba(212,241,105,.07);
+      text-align: center;
+      font-size: .8rem;
+    }
+    .s6-login-root { border-radius: 999px; }
+    .s6-login-down { margin: .25rem auto; color: var(--lime); text-align: center; }
+    .s6-login-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .s6-login-branch { padding: .8rem 1rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-login-branch h3 { margin: 0 0 .55rem; color: var(--lime); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s6-login-step { padding: .48rem .6rem; border: 1px solid var(--line); text-align: center; font-size: .72rem; line-height: 1.35; }
+    .s6-login-arrow { margin: .12rem 0; color: var(--lime); text-align: center; line-height: 1; }
+    .s6-login-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .5rem; }
+    .s6-login-outcomes span { padding: .45rem; background: rgba(212,241,105,.06); color: var(--paper); font-size: .65rem; line-height: 1.4; }
+    .s6-login-note { margin-top: .55rem; color: var(--muted); font-size: .62rem; line-height: 1.4; }
+    @media (max-width: 800px) {
+      .s6-two, .s6-three, .s6-four { grid-template-columns: 1fr; }
+      .s6-path { display: grid; grid-template-columns: 1fr; }
+      .s6-path b { transform: rotate(90deg); text-align: center; }
+      .s6-symbols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s6-login-branches, .s6-login-outcomes { grid-template-columns: 1fr; }
+      .s6-output-grid { grid-template-columns: 1fr; }
+    }
+  
+    .s7-copy { float: right; margin: 0 0 .5rem .75rem; padding: .3rem .7rem; border: 1px solid rgba(212,241,105,.35); background: transparent; color: var(--lime); font: 700 .68rem/1 var(--sans, inherit); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .s7-copy:hover, .s7-copy:focus-visible { background: rgba(212,241,105,.1); }
+    .s7-prompt { max-height: 56vh; overflow: auto; font-size: clamp(.72rem, 1vw, 1rem); }
+    .s7-prompt.long { font-size: clamp(.62rem, .82vw, .84rem); }
+    .s7-fig { margin: 1rem 0 0; display: flex; justify-content: center; }
+    .s7-fig svg { width: 100%; max-width: 900px; max-height: 50vh; }
+    .s7-term svg { width: 56px; height: 42px; margin-bottom: .4rem; }
+    .s7-how { margin-top: .85rem; padding: .7rem .95rem; border-left: 3px solid var(--lime); background: rgba(212,241,105,.06); color: var(--paper); font-size: clamp(.72rem, .95vw, .88rem); line-height: 1.5; }
+    .s7-how b { color: var(--lime); letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; margin-right: .5rem; }
+    .s7-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.1rem; }
+    .s7-times article { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-times b { color: var(--lime); font-size: .8rem; letter-spacing: .04em; }
+    .s7-times span { font-size: clamp(.7rem, .95vw, .86rem); line-height: 1.35; }
+    .s7-audit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+    .s7-audit article { padding: .75rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .s7-audit h3 { margin: 0 0 .25rem; font-family: var(--serif); font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+    .s7-audit h3 i { color: var(--lime); font-style: normal; font-family: inherit; font-size: .7rem; letter-spacing: .12em; margin-right: .5rem; }
+    .s7-audit p { margin: 0; color: var(--muted); font-size: clamp(.64rem, .85vw, .78rem); line-height: 1.45; }
+    .s7-audit em { display: block; margin-top: .3rem; color: var(--lime); font-style: normal; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s7-q { display: grid; gap: .5rem; margin-top: 1rem; counter-reset: q; }
+    .s7-q article { display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-q b { color: var(--lime); font-size: .8rem; letter-spacing: .08em; }
+    .s7-q span { font-size: clamp(.8rem, 1.1vw, 1rem); }
+    .s7-q small { display: block; color: var(--muted); font-size: .72em; margin-top: .15rem; }
+    @media (max-width: 800px) { .s7-times, .s7-audit { grid-template-columns: 1fr; } .s7-prompt { max-height: 40vh; } }
+</style>
+</head>
+<body class="deck-v2" data-deck-title="Session 7 · Ship it">
+  <main class="deck" aria-live="polite">
+    <section class="slide cover title-only is-active" data-title="Session 7 · Ship it">
+      <div class="slide-meta"><span>SESSION 07</span><span>THE LAST SESSION · 6 HOURS</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">No URL, no finish</p>
+        <h1>Ship<br>it.</h1>
+        <p class="lede">Can a stranger open what you designed, on their own phone, today?</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Recap" data-notes="4 minutes per session, then 6 minutes rapid fire.">
+      <div class="slide-meta"><span>ACT 1 · RECAP</span><span>0:00–0:30</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Before we polish and build</p>
+        <h2>Six sessions.<br><em>Thirty minutes.</em></h2>
+        <p class="approach-intro-lede">Sessions 1 to 6, four minutes each. Then five rapid-fire questions.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S1 question">
+      <div class="slide-meta"><span>SESSION 01 · HCI FOUNDATIONS</span><span>0:00–0:04</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 01</p>
+        <h2>A stranger holds your app.<br><em>What stops them finishing?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S1 UX and UI">
+      <div class="slide-meta"><span>SESSION 01 · HCI FOUNDATIONS</span><span>UX AND UI</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 01</p>
+          <h2>UX is the trip. UI is the screen.</h2>
+          <p class="lp-subtitle">UX is the whole experience of getting a task done. UI is what you see and touch.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 330" role="img" aria-label="UI is the screen. UX is the whole trip from arriving to done.">
+  <g fill="none" stroke="var(--lime)" stroke-width="2">
+    <rect x="40" y="10" width="140" height="250" rx="22"/>
+    <rect x="62" y="48" width="96" height="12" rx="3" fill="var(--lime)" stroke="none"/>
+    <rect x="62" y="74" width="70" height="6" rx="3" stroke="var(--muted)"/>
+    <rect x="62" y="90" width="84" height="6" rx="3" stroke="var(--muted)"/>
+    <rect x="62" y="120" width="96" height="62" rx="8" stroke="var(--muted)"/>
+    <rect x="62" y="214" width="96" height="28" rx="14" fill="var(--lime)" stroke="none"/>
+  </g>
+  <text x="110" y="300" text-anchor="middle" fill="var(--paper)" font-size="20" font-weight="800">UI</text>
+  <text x="110" y="322" text-anchor="middle" fill="var(--muted)" font-size="13">what you see and touch</text>
+  <g stroke="var(--lime)" stroke-width="2" fill="none">
+    <path d="M330 130 H470 M490 130 H630 M650 130 H730" stroke-dasharray="6 6"/>
+  </g>
+  <g fill="var(--bg, #101116)" stroke="var(--lime)" stroke-width="2">
+    <circle cx="320" cy="130" r="14"/><circle cx="480" cy="130" r="14"/><circle cx="640" cy="130" r="14"/><circle cx="740" cy="130" r="14" fill="var(--lime)"/>
+  </g>
+  <g fill="var(--paper)" font-size="15" text-anchor="middle">
+    <text x="320" y="176">Arrive</text><text x="480" y="176">Choose</text><text x="640" y="176">Do the task</text><text x="740" y="176">Done</text>
+  </g>
+  <text x="530" y="300" text-anchor="middle" fill="var(--paper)" font-size="20" font-weight="800">UX</text>
+  <text x="530" y="322" text-anchor="middle" fill="var(--muted)" font-size="13">the whole trip to getting it done</text>
+</svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S1 Usability">
+      <div class="slide-meta"><span>SESSION 01 · HCI FOUNDATIONS</span><span>USABILITY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 01</p>
+          <h2>A stranger finishes without help.</h2>
+          <p class="lp-subtitle">Usability is effective, efficient and satisfying. That is the test.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 330" role="img" aria-label="Usability is effective, efficient and satisfying.">
+  <g fill="rgba(212,241,105,.10)" stroke="var(--lime)" stroke-width="2">
+    <circle cx="190" cy="120" r="86"/><circle cx="290" cy="120" r="86"/><circle cx="240" cy="205" r="86"/>
+  </g>
+  <g fill="var(--paper)" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="150" y="100">Effective</text><text x="330" y="100">Efficient</text><text x="240" y="262">Satisfying</text>
+  </g>
+  <text x="240" y="156" text-anchor="middle" fill="var(--lime)" font-size="15" font-weight="800">Usable</text>
+  <g fill="var(--paper)" font-size="18">
+    <text x="470" y="96" font-weight="800">Effective</text><text x="470" y="122" fill="var(--muted)" font-size="15">They finish the task.</text>
+    <text x="470" y="176" font-weight="800">Efficient</text><text x="470" y="202" fill="var(--muted)" font-size="15">With little effort and few steps.</text>
+    <text x="470" y="256" font-weight="800">Satisfying</text><text x="470" y="282" fill="var(--muted)" font-size="15">And they feel fine about it.</text>
+  </g>
+</svg></figure>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S1 Core terms">
+      <div class="slide-meta"><span>SESSION 01 · HCI FOUNDATIONS</span><span>CORE TERMS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 01</p>
+          <h2>Six words to use.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="8" y="12" width="44" height="20" rx="10" fill="none" stroke="var(--lime)" stroke-width="2"/></svg><h3>Affordance</h3><p>What the object lets you do.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M10 22 H46 M38 14 L46 22 L38 30" fill="none" stroke="var(--lime)" stroke-width="2"/></svg><h3>Signifier</h3><p>The cue that shows how.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M14 24 L26 34 L48 10" fill="none" stroke="var(--lime)" stroke-width="3"/></svg><h3>Feedback</h3><p>The answer after a tap.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="20" r="14" fill="none" stroke="var(--lime)" stroke-width="2"/><circle cx="14" cy="38" r="3" fill="var(--lime)"/><circle cx="20" cy="34" r="2" fill="var(--lime)"/></svg><h3>Mental model</h3><p>What the user expects.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="22" r="16" fill="none" stroke="var(--lime)" stroke-width="2"/><circle cx="30" cy="22" r="8" fill="none" stroke="var(--lime)" stroke-width="2"/><circle cx="30" cy="22" r="2" fill="var(--lime)"/></svg><h3>Primary task</h3><p>The one job the user came for.</p></article><article class="s6-card s7-term"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M30 6 L54 40 H6 Z" fill="none" stroke="var(--lime)" stroke-width="2"/><path d="M30 18 V30 M30 34 V36" stroke="var(--lime)" stroke-width="3"/></svg><h3>Error state</h3><p>What shows when it goes wrong.</p></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S1 Process">
+      <div class="slide-meta"><span>SESSION 01 · HCI FOUNDATIONS</span><span>THE PROCESS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Session 01</p>
+          <h2>Observe. State the task. Prototype. Test. Iterate.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 300" role="img" aria-label="Observe, state the task, prototype, test, iterate, and repeat.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs>
+  <g fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2">
+    <rect x="20" y="70" width="124" height="64" rx="10"/><rect x="176" y="70" width="124" height="64" rx="10"/><rect x="332" y="70" width="124" height="64" rx="10"/><rect x="488" y="70" width="124" height="64" rx="10"/><rect x="644" y="70" width="124" height="64" rx="10"/>
+  </g>
+  <g fill="var(--paper)" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="82" y="108">Observe</text><text x="238" y="108">State the task</text><text x="394" y="108">Prototype</text><text x="550" y="108">Test</text><text x="706" y="108">Iterate</text>
+  </g>
+  <g stroke="var(--lime)" stroke-width="2" fill="none" marker-end="url(#ah)">
+    <path d="M146 102 H174"/><path d="M302 102 H330"/><path d="M458 102 H486"/><path d="M614 102 H642"/>
+    <path d="M706 138 C706 250 82 250 82 142"/>
+  </g>
+  <text x="394" y="268" text-anchor="middle" fill="var(--muted)" font-size="14">Repeat until a stranger finishes.</text>
+</svg></figure>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> Task first, looks second. Looks interesting but fails in use is bad design.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S2 question">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>0:04–0:08</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 02</p>
+        <h2>Which line is evidence?<br><em>Which one is just an opinion?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S2 remember">
+      <div class="slide-meta"><span>SESSION 02 · USER RESEARCH</span><span>REMEMBER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">User research</p>
+          <h2>Remember.</h2>
+          
+        </div>
+        <ul class="lp-list"><li><span>Evidence before design. Ask about <strong>past behaviour</strong>: “Tell me about the last time you…”. Never “Do you like it?”</span></li><li><span>An insight is not an opinion. A quote is evidence. “I think people want…” is a guess.</span></li><li><span>Double Diamond: Discover · Define · Develop · Deliver · Evolve.</span></li><li><span>Research sheet: 2 interviews · 5 quotes · 3 insights · 1 HMW.</span></li></ul>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> Write Know / Guess / Find out. Do not ship a guess as a fact.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S2 prompt 1">
+      <div class="slide-meta"><span>SESSION 02 · PROMPT</span><span>FULL TEXT ON THE SHEET</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · from Session 6: upload transcripts, get a research report</p>
+          <h2>Research Prompt Template.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Context</strong><p>Project, product, organisation, domain, market, research stage.</p></article><article class="s6-card"><strong>People</strong><p>Participant groups: how many, age range, key traits.</p></article><article class="s6-card"><strong>Questions</strong><p>Research questions and the hypotheses to test.</p></article><article class="s6-card"><strong>Transcripts</strong><p>How many files, language, method, any gaps.</p></article><article class="s6-card"><strong>Produce</strong><p>Overview · personas · findings · journey map · hypothesis check · unexpected findings · design opportunities.</p></article><article class="s6-card"><strong>Evidence</strong><p>Every claim grounded in what participants said. Observation kept apart from interpretation.</p></article></div><p class="s7-how"><b>How to use</b>Upload the transcripts (.txt, PDF or Word, named P01_transcript.txt). Copy the prompt, fill the [BRACKETS], send. If the report pauses, reply “continue”.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S3 question">
+      <div class="slide-meta"><span>SESSION 03 · WORKING WITH AI</span><span>0:08–0:12</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 03</p>
+        <h2>Same AI. Same idea.<br><em>Why is one answer average and the other yours?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S3 remember">
+      <div class="slide-meta"><span>SESSION 03 · WORKING WITH AI</span><span>REMEMBER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Working with AI</p>
+          <h2>Remember.</h2>
+          
+        </div>
+        <ul class="lp-list"><li><span>AI is a fast intern. You bring the context. You judge the output.</span></li><li><span>Five parts: <strong>Role · Context · Task · Format · Constraints.</strong></span></li><li><span>Write your project idea in one rough line. Keep it. Put it in every bracket.</span></li><li><span>Run the one-line prompt, then the five-part one, and compare both replies.</span></li></ul>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> The more specific the constraints, the less you rewrite.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S3 prompt 1">
+      <div class="slide-meta"><span>SESSION 03 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · put your idea in the brackets</p>
+          <h2>First run.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Make a discussion guide for [your idea]</pre></div>
+        <p class="s7-how"><b>How to use</b>Run this first. Then run the next one with the same idea. Compare both replies.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S3 prompt 2">
+      <div class="slide-meta"><span>SESSION 03 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · Role · Context · Task · Format · Constraints</p>
+          <h2>Five-part prompt.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as an experienced UX researcher.
+Context: [paste your project idea in one paragraph].
+Task: Create a discussion guide for 1:1 interviews.
+Format: 7 questions with follow-up probes.
+Constraints: Non-leading, neutral tone, suitable for 30-minute conversations.
+The people must be people I could actually meet.</pre></div>
+        <p class="s7-how"><b>How to use</b>Same idea in the brackets. Compare it with the first reply.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S3 prompt 3">
+      <div class="slide-meta"><span>SESSION 03 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · build each piece with it</p>
+          <h2>The frame.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as [role you wrote].
+Context: [your paragraph].
+Task: [your exact deliverable].
+Format: [the shape you want].
+Constraints: [your three rules].</pre></div>
+        <p class="s7-how"><b>How to use</b>Write these yourself. Paste with your idea. Look at what comes back. Fix round: paste only the bad lines. Tell it exactly what to change. Run again.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S3 prompt 4">
+      <div class="slide-meta"><span>SESSION 03 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · groups of 5–6</p>
+          <h2>Main task.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as an experienced UX researcher.
+Context: [your project idea, in one paragraph].
+Task: Draft a project plan, a research plan, and a discussion guide.
+Format:
+- Project plan: problem, users, goals, scope, out of scope
+- Research plan: aim, people, method, use
+- Discussion guide: open, core questions with probes, close
+Constraints: Non-leading questions. Realistic for this week. No feature list. Suitable for real interviews.</pre></div>
+        <p class="s7-how"><b>How to use</b>Stay with your idea. Project plan. Research plan. Discussion guide. Publish one public page.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S4 question">
+      <div class="slide-meta"><span>SESSION 04 · OPEN AN APP</span><span>0:12–0:16</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 04</p>
+        <h2>Remove one thing from this screen.<br><em>Does the job still work?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S4 remember">
+      <div class="slide-meta"><span>SESSION 04 · OPEN AN APP</span><span>REMEMBER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Open an app</p>
+          <h2>Remember.</h2>
+          
+        </div>
+        <ul class="lp-list"><li><span>Phone first. Two questions before you draw: <strong>What is this screen? Why does it exist?</strong></span></li><li><span>Job sentence: “A [person] can [task] without [barrier].”</span></li><li><span>Screen shape: <strong>job · one fact · one verb.</strong> Big type is the job. Small type is the helper.</span></li><li><span>A screen with two jobs is two screens.</span></li></ul>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> No answer to “what is this screen?” means no frame yet.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S5 question">
+      <div class="slide-meta"><span>SESSION 05 · NAME THE PARTS</span><span>0:16–0:20</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 05</p>
+        <h2>Ten rules.<br><em>Which one is your screen breaking right now?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S5 remember">
+      <div class="slide-meta"><span>SESSION 05 · NAME THE PARTS</span><span>REMEMBER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Name the parts</p>
+          <h2>Remember.</h2>
+          
+        </div>
+        <ul class="lp-list"><li><span><strong>1 Simplicity</strong> one job · <strong>2 Consistency</strong> same control, same place · <strong>3 Hierarchy</strong> next tap first</span></li><li><span><strong>4 Feedback</strong> they tap, the UI answers · <strong>5 Access</strong> readable · <strong>6 Clarity</strong> words they know</span></li><li><span><strong>7 Control</strong> leave and undo · <strong>8 Recover</strong> stop the miss, help fix · <strong>9 Quiet</strong> not decoration · <strong>10 Fit</strong> phone first</span></li><li><span>Parts: bar · row · card · field · button · sheet · toast · chip · tab. Figma: frame 390 × 844, instances, auto layout, named layers.</span></li></ul>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> If you cannot name a part, you cannot ask for it. The AI answers the vocabulary you give it.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S5 prompt 1">
+      <div class="slide-meta"><span>SESSION 05 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · 390 × 844</p>
+          <h2>Figma Make · mobile flow.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Make a mobile flow, 390 × 844.
+
+Job: start one calm meditation session.
+
+Four screens only:
+1. Welcome — one Get started button.
+2. Home — title Home. Three session cards.
+3. Session — one card (name, length). One button: Start.
+4. Player — now playing. Pause. That is After.
+
+Do not add sign-in, tabs, search, FAB, or a profile.
+Use the Meditation App UI Kit.</pre></div>
+        <p class="s7-how"><b>How to use</b>Four screens only. Use the Meditation App UI Kit. Make and Agent only after play works.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S6 question">
+      <div class="slide-meta"><span>SESSION 06 · USER FLOWS</span><span>0:20–0:24</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Session 06</p>
+        <h2>Where does the path start?<br><em>And where does it end?</em></h2>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S6 remember">
+      <div class="slide-meta"><span>SESSION 06 · USER FLOWS</span><span>REMEMBER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">User flows</p>
+          <h2>Remember.</h2>
+          
+        </div>
+        <ul class="lp-list"><li><span>One user. One task. One happy path. Two goals mean two flows.</span></li><li><span>Six questions: <strong>Who · Why · Start · Route · Branch · Finish.</strong></span></li><li><span>Text first, then you draw it. Figma Make turns the brief and the research into wireframes.</span></li><li><span>Unknowns are assumptions, not facts.</span></li></ul>
+        <div class="lp-checkpoint"><p><strong>Tip:</strong> One numbered step in the flow is one screen. Count them.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S6 prompt 1">
+      <div class="slide-meta"><span>SESSION 06 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · reusable for every team</p>
+          <h2>Part 1 · your area.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt long">Act as a UX flow-mapping partner. Help my team identify the candidate user-task flows ONLY for our assigned product area. We will draw the diagrams ourselves.
+
+PROJECT: [name and short description]
+PRODUCT / PLATFORM: [website, mobile app, service, etc.]
+MY TEAM'S AREA: [e.g. onboarding, search, meditation player, journal, profile]
+AREA RESPONSIBILITIES: [features and tasks owned by this area]
+USERS / PERSONAS: [who uses this area, their needs and context]
+USER GOALS / TASKS: [known goals, or "identify candidates from the area description"]
+ENTRY POINTS / HANDOFFS: [how users arrive; other areas this connects to]
+RESEARCH EVIDENCE: [findings, quotes, or "not available yet"]
+BUSINESS OBJECTIVES: [what the organization needs]
+SCOPE / RULES / CONSTRAINTS: [in-scope features, channels, policies, platform limits]
+
+If critical information is missing, ask up to 5 focused questions first. Do not invent research or present assumptions as facts. Label suggestions and unknowns clearly.</pre></div>
+        <p class="s7-how"><b>How to use</b>Tell the AI which area is yours. Copy Part 2 after this block, then paste both parts together into your AI tool.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="S6 prompt 2">
+      <div class="slide-meta"><span>SESSION 06 · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt · continue the prompt</p>
+          <h2>Part 2 · text output.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt long">After clarifying, list distinct candidate flows ONLY for MY TEAM'S AREA. Separate each user goal into its own flow. Group by persona or feature and explain priority.
+
+For EACH flow, use these headings in plain text:
+1. Flow ID, name, priority, and why it belongs in this area.
+2. User/persona, context, goal, and what success means to them.
+3. Trigger, preconditions, entry point, and relevant handoff from another area.
+4. Happy path as numbered steps. For each step state: actor (user/system), action or input, screen/page only if known, and system response.
+5. Every decision: the condition and each possible outcome, described in words.
+6. Alternate paths: back, skip, cancel, interruption, or a different valid choice.
+7. Errors and recovery: what can fail, what the user sees, how they retry or continue.
+8. End states: successful, incomplete, abandoned, and where the user goes next.
+9. Dependencies on other areas, evidence that supports the steps, assumptions to verify, and open research questions.
+
+TEXT ONLY: no diagram, flowchart, Mermaid, code, ASCII flow, table, or image. Use headings and numbered lists; do not use arrows. Do not invent screens or policies. Finish with area coverage, exclusions, unknowns, and user-test questions. Do not claim completeness until the team confirms scope.</pre></div>
+        <p class="s7-how"><b>How to use</b>Expected output: detailed text for each candidate flow, not a diagram. Use that text to draw your own flow for your area.</p>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Rapid fire">
+      <div class="slide-meta"><span>RAPID FIRE</span><span>0:24–0:30</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">First hand answers</p>
+        <h2>Five questions.<br><em>Hands up.</em></h2>
+        <p class="approach-intro-lede">Exact 5. Close 3. Wrong −3. Same scoring as Session 5.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Rapid fire questions">
+      <div class="slide-meta"><span>RAPID FIRE</span><span>5 QUESTIONS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Questions</p>
+          <h2>Questions.</h2>
+          
+        </div>
+        <div class="s7-q"><article><b>S1</b><span>What is usability?</span></article><article><b>S2</b><span>Why not ask “Do you like it?”</span></article><article><b>S3</b><span>Name the five parts of a prompt.</span></article><article><b>S5</b><span>A screen has ten equal buttons. Which rule?</span></article><article><b>S5</b><span>The user taps and nothing happens. Which rule?</span></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Rapid fire answers">
+      <div class="slide-meta"><span>RAPID FIRE</span><span>ANSWERS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Answers</p>
+          <h2>Answers.</h2>
+          
+        </div>
+        <div class="s7-q"><article><b>S1</b><span>What is usability?<small>Effective, efficient, satisfying.</small></span></article><article><b>S2</b><span>Why not ask “Do you like it?”<small>It gets an opinion, not past behaviour.</small></span></article><article><b>S3</b><span>Name the five parts of a prompt.<small>Role, Context, Task, Format, Constraints.</small></span></article><article><b>S5</b><span>A screen has ten equal buttons. Which rule?<small>Simplicity or Hierarchy.</small></span></article><article><b>S5</b><span>The user taps and nothing happens. Which rule?<small>Feedback.</small></span></article></div>
+        <div class="lp-checkpoint"><p><strong>Today’s rule:</strong> no URL, no finish.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Polish">
+      <div class="slide-meta"><span>ACT 2 · POLISH</span><span>0:30–2:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Your own screen</p>
+        <h2>Is anything on it<br><em>an accident?</em></h2>
+        <p class="approach-intro-lede">If a spacing, a size or a colour has no reason, someone will guess when they build it.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Pixel-perfect">
+      <div class="slide-meta"><span>THE DEFINITION</span><span>PIXEL-PERFECT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">What it means</p>
+          <h2>Every value has a reason.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>On a system</strong><h3>Grid, scale, rule</h3><p>Every value comes from a grid, a type scale or one of the ten rules.</p></article>
+          <article class="s6-card"><strong>Buildable</strong><h3>No guessing</h3><p>The next person, or the AI, can build it from your frame without asking.</p></article>
+          <article class="s6-card"><strong>Honest</strong><h3>Every state exists</h3><p>Empty, loading, error and success are designed, not forgotten.</p></article>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Ask:</strong> Could someone build this screen from your frame alone?</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Audit 1">
+      <div class="slide-meta"><span>THE AUDIT</span><span>CHECKS 01–06</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten checks</p>
+          <h2>Mark each one ✓ or ✕.</h2>
+          
+        </div>
+        <div class="s7-audit"><article><h3><i>01</i>Grid</h3><p>Spacing is a multiple of 8 (4 for small gaps).</p><em>Consistency</em></article><article><h3><i>02</i>Type</h3><p>Max 3 sizes, 2 weights, one font.</p><em>Hierarchy</em></article><article><h3><i>03</i>Alignment</h3><p>Left edges line up. Same side padding on every screen.</p><em>Consistency</em></article><article><h3><i>04</i>Proximity</h3><p>A label sits on its field. Gaps between groups are bigger than gaps inside.</p><em>Clarity</em></article><article><h3><i>05</i>Contrast</h3><p>Readable at arm’s length. Body text at least 4.5 : 1.</p><em>Access</em></article><article><h3><i>06</i>Touch</h3><p>Every tap target at least 44 px. Primary button in the thumb zone.</p><em>Fit</em></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Audit 2">
+      <div class="slide-meta"><span>THE AUDIT</span><span>CHECKS 07–10</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten checks</p>
+          <h2>Almost there.</h2>
+          
+        </div>
+        <div class="s7-audit"><article><h3><i>07</i>States</h3><p>Empty, loading, error and success exist where the user can hit them.</p><em>Recover</em></article><article><h3><i>08</i>Copy</h3><p>Real words, no lorem ipsum. One verb on each button.</p><em>Clarity</em></article><article><h3><i>09</i>Components</h3><p>Repeated parts are instances. Colours and text use styles.</p><em>Consistency</em></article><article><h3><i>10</i>Names</h3><p>Frames named 01-welcome. Layers named. Auto layout on.</p><em>Handoff</em></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="AI second pair of eyes">
+      <div class="slide-meta"><span>THE AUDIT · PROMPT</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Use AI as a second pair of eyes</p>
+          <h2>Ten-rule check.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a critical design reviewer.
+Context: [your idea]. This is the [Welcome] screen: [part list or screenshot].
+Task: Check it against these ten rules: Simplicity, Consistency, Hierarchy, Feedback, Access, Clarity, Control, Recover, Quiet, Fit.
+Format: A table: rule · pass or fail · one fix. Fails first.
+Constraints: Max 3 fixes. Do not redesign the screen.</pre></div>
+        <p class="s7-how"><b>How to use</b>Run it per screen after your own audit. Make the three fixes in Figma, then run it again. Trust your eyes over the AI when they disagree.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Polish steps">
+      <div class="slide-meta"><span>THE BLOCK</span><span>1:30 TO WORK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">How the 90 minutes run</p>
+          <h2>Audit. Fix. Swap. Freeze.</h2>
+          
+        </div>
+        <div class="s7-times">
+          <article><b>0:30 · 10 min</b><span>Intro and the audit sheet</span></article>
+          <article><b>0:40 · 30 min</b><span>Audit every screen. Mark the three worst fixes.</span></article>
+          <article><b>1:10 · 30 min</b><span>Fix sprint. Two people at the keyboard.</span></article>
+          <article><b>1:40 · 15 min</b><span>Peer swap: another team finds three flaws, each citing a rule.</span></article>
+          <article><b>1:55 · 5 min</b><span>Freeze. Duplicate the page as FROZEN.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Freeze">
+      <div class="slide-meta"><span>DESIGN FREEZE</span><span>1:55</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Freeze</p>
+        <h2>After this,<br><em>no design changes.</em></h2>
+        <p class="approach-intro-lede">If it needs to change now, you change it in code.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Setup">
+      <div class="slide-meta"><span>ACT 3 · SETUP</span><span>2:00–2:15</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Setup</p>
+          <h2>First live URL.</h2>
+          
+        </div>
+        <ol class="lp-rules">
+          <li><span class="lp-rule-num">01</span><span><strong>Download</strong> the starter repo: one mobile-ready page.</span></li>
+          <li><span class="lp-rule-num">02</span><span><strong>Create</strong> a GitHub repo for the team and upload it.</span></li>
+          <li><span class="lp-rule-num">03</span><span><strong>Connect</strong> the repo to Vercel. Every push redeploys.</span></li>
+          <li><span class="lp-rule-num">04</span><span><strong>Change</strong> the title to your app name. Push.</span></li>
+          <li><span class="lp-rule-num">05</span><span><strong>Open</strong> the URL on your phone.</span></li>
+        </ol>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 2:15:</strong> every team shows a live URL on a phone.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Build">
+      <div class="slide-meta"><span>ACT 4 · VIBE-CODE</span><span>2:15–5:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Build</p>
+        <h2>What does a prompt need<br><em>to build exactly what is in Figma?</em></h2>
+        <p class="approach-intro-lede">Parts, copy, spacing, colour. Everything you named in the audit.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The loop">
+      <div class="slide-meta"><span>THE LOOP</span><span>REPEAT PER SCREEN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The loop</p>
+          <h2>Look. Prompt. Compare. Fix. Push.</h2>
+          <p class="lp-subtitle">Your Session 6 happy path is your build order: one numbered step, one screen, one prompt.</p>
+        </div>
+        <div class="s6-path"><span>Look</span><b aria-hidden="true">→</b><span>Prompt</span><b aria-hidden="true">→</b><span>Compare</span><b aria-hidden="true">→</b><span>Fix round</span><b aria-hidden="true">→</b><span>Push</span></div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Look</strong><h3>Name every part</h3><p>Open your frozen frame. Bar, heading, card, button.</p></article>
+          <article class="s6-card"><strong>Compare</strong><h3>Phone beside Figma</h3><p>List the differences. Do not say “make it nicer”.</p></article>
+          <article class="s6-card"><strong>Push</strong><h3>See it live</h3><p>Commit. Reload the URL on your phone.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Build prompt">
+      <div class="slide-meta"><span>BUILD · PROMPT 1</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompt 1 · every screen</p>
+          <h2>Build one screen.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a front-end developer building a mobile web app.
+Context: [your idea]. This is screen [n] of [N]: [step from my happy path].
+Task: Build this screen from the attached screenshot.
+Format: One HTML file with CSS and JS. 390 px wide, centred on desktop.
+Constraints: Parts, top to bottom: [part list with exact copy]. Spacing in multiples of 8. Tap targets at least 44 px. Do not add anything I did not list.</pre></div>
+        <p class="s7-how"><b>How to use</b>Attach the Figma screenshot. Fill every bracket with the exact copy from your frame. Open the result on your phone, then run the fix round.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Wire up and fix">
+      <div class="slide-meta"><span>BUILD · PROMPTS 2 AND 3</span><span>COPY THEM</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prompts 2 and 3</p>
+          <h2>Connect it. Then fix it.</h2>
+          
+        </div>
+        <div class="s6-two">
+          <article class="s6-card"><strong>Wire up · after two screens</strong><div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Connect the screens so tapping [button] on screen 1 opens screen 2.
+Keep the back button working. Add a short transition.
+Do not change any layout.</pre></div></article>
+          <article class="s6-card"><strong>Fix round · every time</strong><div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Only change this: [the exact difference, e.g. "heading is 24 px, should be 32 px; gap to the card is 16, should be 24"].
+Leave everything else as it is.</pre></div></article>
+        </div>
+        <p class="s7-how"><b>How to use</b>Wire up once the first two screens match Figma. For every difference after that, paste only the exact difference. One change per prompt.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Stuck kit">
+      <div class="slide-meta"><span>THE STUCK KIT</span><span>KEEP OPEN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">When it breaks</p>
+          <h2>Try this first.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Output is wrong</strong><p>Paste the exact difference, not “make it nicer”.</p></article><article class="s6-card"><strong>Page is blank</strong><p>Open the console. Paste the error to the AI.</p></article><article class="s6-card"><strong>Everything broke</strong><p>Revert to the last working commit. Ask again in a smaller step.</p></article><article class="s6-card"><strong>AI invented something</strong><p>Add: “Do not add anything I did not list.”</p></article><article class="s6-card"><strong>Out of time</strong><p>Ship the happy path. Cut branches first.</p></article><article class="s6-card"><strong>Stuck 20+ minutes</strong><p>Fallback: paste your design brief into Figma Make, publish it, submit that URL.</p></article></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Checkpoints">
+      <div class="slide-meta"><span>CHECKPOINTS</span><span>THREE TIMES TODAY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Checkpoints</p>
+          <h2>Where you should be.</h2>
+          
+        </div>
+        <div class="s7-times">
+          <article><b>3:30</b><span>Two screens match Figma, connected, live.</span></article>
+          <article><b>4:30</b><span>The whole happy path is clickable on the live URL.</span></article>
+          <article><b>5:00</b><span>Stop building. No exceptions.</span></article>
+          <article><b>Behind?</b><span>Cut the branches first. Then use Figma Make as the fallback.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="Fidelity">
+      <div class="slide-meta"><span>ACT 5 · GO LIVE</span><span>5:00–5:30</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Fidelity pass</p>
+        <h2>Where are the three<br><em>biggest differences?</em></h2>
+        <p class="approach-intro-lede">Use the audit checks. Fix those three. Nothing else.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Stranger test">
+      <div class="slide-meta"><span>STRANGER TEST</span><span>5:20</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Stranger test</p>
+          <h2>A stranger finishes the task.</h2>
+          <p class="lp-subtitle">Someone from another team does the one task without help. Pass means they finish.</p>
+        </div>
+        <div class="s6-path"><span>Hand over</span><b aria-hidden="true">→</b><span>Say nothing</span><b aria-hidden="true">→</b><span>Watch where they stall</span><b aria-hidden="true">→</b><span>Fix one thing</span></div>
+        <div class="lp-checkpoint"><p><strong>Then submit:</strong> final push, then add your URL to the class sheet.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Launch showcase">
+      <div class="slide-meta"><span>ACT 6 · LAUNCH</span><span>5:30–6:00</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Showcase</p>
+          <h2>Ninety seconds each.</h2>
+          
+        </div>
+        <div class="s6-three">
+          <article class="s6-card"><strong>Say</strong><h3>The user and the task</h3><p>One sentence.</p></article>
+          <article class="s6-card"><strong>Do</strong><h3>Someone does it live</h3><p>The room opens your URL and finishes the task.</p></article>
+          <article class="s6-card"><strong>Vote</strong><h3>Three scores</h3><p>Matches the design · The flow works · Polish.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Assignment 07">
+      <div class="slide-meta"><span>TAKE IT FORWARD</span><span>AFTER THE COURSE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Assignment 07</p>
+          <h2>The case study.</h2>
+          
+        </div>
+        <div class="lp-assignment">
+          <p class="lp-assignment-label">Deliver</p>
+          <p>One case-study page for your app: the problem, the research, the flow, before and after, and your live link. Publish it and share the URL.</p>
+        </div>
+        <div class="lp-checkpoint"><p><strong>Check before you share:</strong> Can someone who was not here understand what you built, for whom, and why?</p></div>
+      </div>
+    </section>
+
+    <section class="slide quote-slide" data-title="The link is the proof">
+      <div class="slide-meta"><span>SESSION 07</span><span>CLOSE</span></div>
+      <div class="quote-wrap">
+        <p class="eyebrow">Session 07</p>
+        <blockquote>Every team has a link today.</blockquote>
+        <p class="quote-detail">What could you not do in September that you can do now?</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="Slide controls">
+    <button class="prev" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" aria-live="polite">01 / 47</span>
+    <button class="next" type="button" aria-label="Next slide">→</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <script src="deck.js"></script>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pre = b.parentElement.querySelector('pre');
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

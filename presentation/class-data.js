@@ -95,6 +95,20 @@ window.CLASS_GALLERY = {
       ],
       notes: { label: "Class notes", href: "notes.html#session-6" },
       assignmentIds: ["assign-journey-path"]
+    },
+    {
+      id: "session-7",
+      number: "07",
+      date: "Final session · date to be confirmed",
+      title: "Ship it",
+      focus: "Recap, pixel-perfect polish, then vibe-code your own app and go live. No URL, no finish.",
+      status: "published",
+      slides: [
+        { label: "Session 7 deck", href: "session-7.html", note: "Classroom" },
+        { label: "Remember + studio sheet", href: "session-7-guide.html", note: "Keep open" },
+        { label: "Starter page", href: "starter/index.html", note: "Download" }
+      ],
+      assignmentIds: ["assign-case-study"]
     }
   ],
   assignments: [
@@ -145,6 +159,14 @@ window.CLASS_GALLERY = {
       due: "Before Session 7",
       summary: "Create one user journey map and one simplified Figma flow for a beginner. Show the task, friction points, and the improved happy path.",
       href: "notes.html#s6-assignment"
+    },
+    {
+      id: "assign-case-study",
+      session: "07",
+      title: "Case-study page",
+      due: "After the final session",
+      summary: "Tell the story of your app: problem, research, flow, before and after, and your live link. Publish it and share the URL.",
+      href: "session-7-guide.html#assign"
     }
   ]
 };
