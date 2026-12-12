@@ -99,7 +99,7 @@ window.CLASS_GALLERY = {
     {
       id: "session-7",
       number: "07",
-      date: "Final session · date to be confirmed",
+      date: "Date to be confirmed",
       title: "Ship it",
       focus: "Recap, close the designs, prototype in Figma Make, then learn vibe coding and go live. No BUILD, no finish.",
       status: "published",
@@ -109,6 +109,19 @@ window.CLASS_GALLERY = {
         { label: "Starter page", href: "starter/index.html", note: "Download" }
       ],
       assignmentIds: ["assign-case-study"]
+    },
+    {
+      id: "session-8",
+      number: "08",
+      date: "Date to be confirmed",
+      title: "UI craft",
+      focus: "Hierarchy, space and grid, type and colour, components and tokens, then motion. Restyle your own app. Every pixel has a reason.",
+      status: "published",
+      slides: [
+        { label: "Session 8 deck", href: "session-8.html", note: "Classroom" },
+        { label: "Studio sheet", href: "session-8-guide.html", note: "Keep open" }
+      ],
+      assignmentIds: ["assign-ui-polish"]
     }
   ],
   assignments: [
@@ -164,9 +177,17 @@ window.CLASS_GALLERY = {
       id: "assign-case-study",
       session: "07",
       title: "Case-study page",
-      due: "After the final session",
+      due: "After Session 7",
       summary: "Tell the story of your app: problem, research, flow, before and after, and your live build. Publish it and share the URL.",
       href: "session-7-guide.html#assign"
+    },
+    {
+      id: "assign-ui-polish",
+      session: "08",
+      title: "UI polish file",
+      due: "After Session 8",
+      summary: "One Figma page: before and after for three screens, a one-page style guide, and a prototype with three animated moments. Share the link and your build.",
+      href: "session-8-guide.html#assign"
     }
   ]
 };

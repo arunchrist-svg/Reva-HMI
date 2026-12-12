@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Session 8 · UI craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css?v=23">
+  <link rel="stylesheet" href="deck-v2.css?v=12">
+  <link rel="stylesheet" href="mobile.css?v=9">
+  <style>
+    .s6-two, .s6-three, .s6-four {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .s6-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s6-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .s6-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .s6-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+    .s6-card strong {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--lime);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .s6-card h3 {
+      margin: 0 0 .45rem;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      line-height: 1.1;
+    }
+    .s6-card p { color: var(--muted); font-size: clamp(.72rem, .95vw, .84rem); line-height: 1.55; }
+    .s6-path {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+    .s6-path span {
+      flex: 1;
+      padding: .85rem .65rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      text-align: center;
+      font-size: clamp(.68rem, .95vw, .86rem);
+      line-height: 1.35;
+    }
+    .s6-path b { color: var(--lime); font-size: 1.25rem; }
+    .s6-symbols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .7rem;
+      margin-top: 1.25rem;
+    }
+    .s6-symbols article { text-align: center; padding: .9rem .65rem; border: 1px solid var(--line); }
+    .s6-symbols strong { display: block; color: var(--lime); margin-bottom: .4rem; font-size: .85rem; }
+    .s6-symbols span { color: var(--muted); font-size: .75rem; }
+    .s6-shape {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 34px;
+      margin: 0 auto .65rem;
+      border: 1px solid var(--lime);
+      color: var(--paper);
+      font-size: .6rem;
+      letter-spacing: .06em;
+    }
+    .s6-shape.oval { width: 66px; border-radius: 999px; }
+    .s6-shape.diamond { width: 36px; height: 36px; transform: rotate(45deg); }
+    .s6-shape.diamond span { transform: rotate(-45deg); }
+    .s6-source { margin-top: 1.1rem; font-size: .75rem; color: var(--muted); }
+    .s6-source a { color: var(--lime); }
+    .s6-resource-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .8rem; }
+    .s6-resource-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(212,241,105,.35);
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .s6-resource-links a:hover, .s6-resource-links a:focus-visible {
+      background: rgba(212,241,105,.08);
+      text-decoration: underline;
+    }
+    .s6-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+    .s6-output-card { padding: .7rem .8rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-output-card h3 { margin: 0 0 .35rem; color: var(--lime); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .s6-output-card p, .s6-output-card li { color: var(--muted); font-size: clamp(.65rem, .82vw, .76rem); line-height: 1.4; }
+    .s6-output-card ol, .s6-output-card ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+    .s6-output-card li { margin: .08rem 0; }
+    .s6-prompt {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(212,241,105,.24);
+      background: rgba(0,0,0,.2);
+      color: var(--paper);
+      font: clamp(.67rem, .85vw, .82rem)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .s6-login-root, .s6-login-choice {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      border: 1px solid var(--lime);
+      background: rgba(212,241,105,.07);
+      text-align: center;
+      font-size: .8rem;
+    }
+    .s6-login-root { border-radius: 999px; }
+    .s6-login-down { margin: .25rem auto; color: var(--lime); text-align: center; }
+    .s6-login-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .s6-login-branch { padding: .8rem 1rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-login-branch h3 { margin: 0 0 .55rem; color: var(--lime); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s6-login-step { padding: .48rem .6rem; border: 1px solid var(--line); text-align: center; font-size: .72rem; line-height: 1.35; }
+    .s6-login-arrow { margin: .12rem 0; color: var(--lime); text-align: center; line-height: 1; }
+    .s6-login-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .5rem; }
+    .s6-login-outcomes span { padding: .45rem; background: rgba(212,241,105,.06); color: var(--paper); font-size: .65rem; line-height: 1.4; }
+    .s6-login-note { margin-top: .55rem; color: var(--muted); font-size: .62rem; line-height: 1.4; }
+    @media (max-width: 800px) {
+      .s6-two, .s6-three, .s6-four { grid-template-columns: 1fr; }
+      .s6-path { display: grid; grid-template-columns: 1fr; }
+      .s6-path b { transform: rotate(90deg); text-align: center; }
+      .s6-symbols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s6-login-branches, .s6-login-outcomes { grid-template-columns: 1fr; }
+      .s6-output-grid { grid-template-columns: 1fr; }
+    }
+  
+    .s7-copy { float: right; margin: 0 0 .5rem .75rem; padding: .3rem .7rem; border: 1px solid rgba(212,241,105,.35); background: transparent; color: var(--lime); font: 700 .68rem/1 var(--sans, inherit); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .s7-copy:hover, .s7-copy:focus-visible { background: rgba(212,241,105,.1); }
+    .s7-prompt { max-height: 56vh; overflow: auto; font-size: clamp(.72rem, 1vw, 1rem); }
+    .s7-prompt.long { font-size: clamp(.62rem, .82vw, .84rem); }
+    .s7-fig { margin: 1rem 0 0; display: flex; justify-content: center; }
+    .s7-fig svg { width: 100%; max-width: 900px; max-height: 50vh; }
+    .s6-four .s6-card h3 { font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+    .s7-term svg { width: 56px; height: 42px; margin-bottom: .4rem; }
+    .s7-how { margin-top: .85rem; padding: .7rem .95rem; border-left: 3px solid var(--lime); background: rgba(212,241,105,.06); color: var(--paper); font-size: clamp(.72rem, .95vw, .88rem); line-height: 1.5; }
+    .s7-how b { color: var(--lime); letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; margin-right: .5rem; }
+    .s7-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.1rem; }
+    .s7-times article { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-times b { color: var(--lime); font-size: .8rem; letter-spacing: .04em; }
+    .s7-times span { font-size: clamp(.7rem, .95vw, .86rem); line-height: 1.35; }
+    .s7-audit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+    .s7-audit article { padding: .75rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .s7-audit h3 { margin: 0 0 .25rem; font-family: var(--serif); font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+    .s7-audit h3 i { color: var(--lime); font-style: normal; font-family: inherit; font-size: .7rem; letter-spacing: .12em; margin-right: .5rem; }
+    .s7-audit p { margin: 0; color: var(--muted); font-size: clamp(.64rem, .85vw, .78rem); line-height: 1.45; }
+    .s7-audit em { display: block; margin-top: .3rem; color: var(--lime); font-style: normal; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s7-q { display: grid; gap: .5rem; margin-top: 1rem; counter-reset: q; }
+    .s7-q article { display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-q b { color: var(--lime); font-size: .8rem; letter-spacing: .08em; }
+    .s7-q span { font-size: clamp(.8rem, 1.1vw, 1rem); }
+    .s7-q2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; }
+    .s7-q2 article { grid-template-columns: 1.6rem 1fr; padding: .45rem .65rem; }
+    .s7-q2 span { font-size: clamp(.6rem, .82vw, .78rem); }
+    .s7-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.6rem; }
+    .s7-opts article { padding: 1rem 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,.04); display: grid; gap: .5rem; align-content: start; }
+    .s7-opts b { color: var(--lime); font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1; }
+    .s7-opts span { font-size: clamp(.9rem, 1.45vw, 1.35rem); font-weight: 700; line-height: 1.25; }
+    @media (max-width: 800px) { .s7-opts { grid-template-columns: 1fr; } }
+    .s7-bigq { font-weight: 800; font-size: clamp(2rem, 4.2vw, 4.2rem) !important; line-height: 1.3 !important; max-width: 24ch; margin-bottom: .4em; }
+    .s7-q small { display: block; color: var(--muted); font-size: .72em; margin-top: .15rem; }
+    @media (max-width: 800px) { .s7-times, .s7-audit { grid-template-columns: 1fr; } .s7-prompt { max-height: 40vh; } }
+
+    .s8-tracks { margin-top: 1.2rem; display: grid; gap: .35rem; }
+    .s8-track { position: relative; height: 40px; border-bottom: 1px solid var(--line); }
+    .s8-track b { position: absolute; left: 0; top: 10px; font-size: .72rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .s8-lane { position: absolute; left: 9rem; right: 0; top: 8px; height: 24px; }
+    .s8-dot { position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); }
+    .slide.is-active .s8-dot { animation: s8run 1.6s infinite alternate; }
+    @keyframes s8run { from { left: 0; } to { left: calc(100% - 24px); } }
+    .s8-demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .s8-demo article { display: grid; place-items: center; gap: 1rem; padding: 2rem 1rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .s8-demo span { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s8-btn { padding: .95rem 2.6rem; border-radius: 999px; background: var(--lime); color: #101116; font-weight: 800; font-size: 1.05rem; }
+    .slide.is-active .s8-press { animation: s8press 1.8s infinite; }
+    @keyframes s8press { 0%, 100% { transform: scale(1); } 25% { transform: scale(.94); background: #b5d14e; } 50% { transform: scale(1.03); } 65% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .slide.is-active .s8-dot, .slide.is-active .s8-press { animation: none; } }
+</style>
+</head>
+<body class="deck-v2" data-deck-title="Session 8 · UI craft">
+  <main class="deck" aria-live="polite">
+    <section class="slide cover title-only is-active" data-title="Session 8 · UI craft">
+      <div class="slide-meta"><span>SESSION 08</span><span>UI DESIGN · 6 HOURS</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">Every pixel has a reason</p>
+        <h1>UI<br>craft.</h1>
+        <p class="lede">Can someone tell what matters on your screen in two seconds?</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The day">
+      <div class="slide-meta"><span>TODAY</span><span>6 HOURS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Teach, then do</p>
+          <h2>Five blocks. Each ends with your own app, restyled.</h2>
+          <p class="lp-subtitle">You restyle the screens you built in Session 7. At 5:25 you put BEFORE next to AFTER.</p>
+        </div>
+        <div class="s7-times"><article><b>0:00–0:15</b><span>Open: save your BEFORE</span></article><article><b>0:15–1:25</b><span>Foundations: hierarchy, space, grid, alignment</span></article><article><b>1:25–1:35</b><span>Break</span></article><article><b>1:35–3:00</b><span>Type and colour</span></article><article><b>3:00–3:10</b><span>Break</span></article><article><b>3:10–4:20</b><span>Components and systems</span></article><article><b>4:20–5:25</b><span>Motion and animation</span></article><article><b>5:25–6:00</b><span>Assemble, critique, submit</span></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Open">
+      <div class="slide-meta"><span>OPEN · 0:00–0:15</span><span>BEFORE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Before anything else</p>
+          <h2>Save your BEFORE.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>0:00</b><span>Pick the screen where your user does the main task.</span></article><article><b>0:05</b><span>Screenshot it. Name it BEFORE.</span></article><article><b>0:10</b><span>Write three things that feel off. Do not fix them yet.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 0:15:</strong> one screenshot named BEFORE, and three things that feel off.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Three passes">
+      <div class="slide-meta"><span>TODAY</span><span>HOW THE DAY WORKS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Three passes</p>
+          <h2>Structure. Style. Life.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Pass 1 · Structure</strong><h3>Hierarchy, space, grid</h3><p>What is first, second, third? Where does everything sit?</p></article><article class="s6-card"><strong>Pass 2 · Style</strong><h3>Type, colour, components</h3><p>One system, used everywhere.</p></article><article class="s6-card"><strong>Pass 3 · Life</strong><h3>Motion</h3><p>Three small moments that answer the user.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="F question">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>0:15–1:25</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 1 · Foundations</p>
+        <h2>Same words.<br><em>Why does one screen look expensive?</em></h2>
+        <p class="approach-intro-lede">Someone decided what you see first, second and third.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Hierarchy">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>HIERARCHY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Hierarchy</p>
+          <h2>One thing first. Then the next.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 292" role="img" aria-label="A phone screen with three numbered levels: heading, image, button."><rect x="60" y="8" width="150" height="276" rx="18" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="78" y="34" width="100" height="14" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="78" y="56" width="80" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="78" y="68" width="64" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="78" y="92" width="114" height="70" rx="6" fill="rgba(255,255,255,.14)" stroke="none" stroke-width="0" /><rect x="78" y="176" width="114" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="78" y="190" width="90" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="78" y="232" width="114" height="30" rx="15" fill="var(--lime)" stroke="none" stroke-width="0" /><circle cx="240" cy="41" r="11" fill="var(--lime)"/><text x="240" y="46" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">1</text><text x="262" y="46" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">Heading: the biggest, boldest thing</text><circle cx="240" cy="127" r="11" fill="var(--lime)"/><text x="240" y="132" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">2</text><text x="262" y="132" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">Image: the next thing the eye finds</text><circle cx="240" cy="247" r="11" fill="var(--lime)"/><text x="240" y="252" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">3</text><text x="262" y="252" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">Button: the action, in the loudest colour</text><text x="262" y="82" font-size="15" fill="var(--muted)" font-weight="600" text-anchor="start">Body text stays quiet.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Squint">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>THE SQUINT TEST</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Test it</p>
+          <h2>Blur the screen. What survives?</h2>
+          <p class="lp-subtitle">Whatever you can still see is your hierarchy. If it is the wrong thing, change the screen.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 292" role="img" aria-label="The same screen sharp and blurred. Only the heading, image and button survive the blur."><defs><filter id="sq8"><feGaussianBlur stdDeviation="3.6"/></filter></defs><rect x="150" y="8" width="150" height="250" rx="18" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="168" y="34" width="100" height="14" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="168" y="56" width="80" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="168" y="68" width="64" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="168" y="92" width="114" height="70" rx="6" fill="rgba(255,255,255,.14)" stroke="none" stroke-width="0" /><rect x="168" y="176" width="114" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="168" y="190" width="90" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="168" y="232" width="114" height="30" rx="15" fill="var(--lime)" stroke="none" stroke-width="0" /><rect x="500" y="8" width="150" height="250" rx="18" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><g filter="url(#sq8)"><rect x="518" y="34" width="100" height="14" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="518" y="56" width="80" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="518" y="68" width="64" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="518" y="92" width="114" height="70" rx="6" fill="rgba(255,255,255,.14)" stroke="none" stroke-width="0" /><rect x="518" y="176" width="114" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="518" y="190" width="90" height="7" rx="3" fill="rgba(255,255,255,.3)" stroke="none" stroke-width="0" /><rect x="518" y="232" width="114" height="30" rx="15" fill="var(--lime)" stroke="none" stroke-width="0" /></g><text x="225" y="282" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="middle">Sharp</text><text x="575" y="282" font-size="15" fill="var(--lime)" font-weight="700" text-anchor="middle">Squint</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Four tools">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>HIERARCHY TOOLS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Four tools</p>
+          <h2>Size. Weight. Colour. Space.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>1 · Size</strong><h3>Bigger is first</h3><p>The biggest element is read first.</p></article><article class="s6-card"><strong>2 · Weight</strong><h3>Bolder is first</h3><p>Bold stands out from regular.</p></article><article class="s6-card"><strong>3 · Colour</strong><h3>Loudest colour is first</h3><p>Use your accent once per screen.</p></article><article class="s6-card"><strong>4 · Space</strong><h3>More room is first</h3><p>An element with air around it looks important.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Space">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>SPACING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Spacing</p>
+          <h2>Every gap is a multiple of 8.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 280" role="img" aria-label="Bars at 8, 16, 24, 32, 48 and 64 pixels, with where each is used."><text x="20" y="33" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">8</text><rect x="60" y="14" width="32" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="20" y="77" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">16</text><rect x="60" y="58" width="64" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="20" y="121" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">24</text><rect x="60" y="102" width="96" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="20" y="165" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">32</text><rect x="60" y="146" width="128" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="20" y="209" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">48</text><rect x="60" y="190" width="192" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="20" y="253" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="start">64</text><rect x="60" y="234" width="256" height="26" rx="4" fill="rgba(212,241,105,.18)" stroke="var(--lime)" stroke-width="1.5" /><text x="430" y="52" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">Inside a group: 8–16</text><text x="430" y="96" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">Between groups: 24–48</text><text x="430" y="140" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">Screen margin: 16–24</text><text x="430" y="190" font-size="17" fill="var(--muted)" font-weight="600" text-anchor="start">Every gap is a multiple of 8.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Proximity">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>GROUPING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Grouping</p>
+          <h2>Close means related.</h2>
+          <p class="lp-subtitle">Put less space inside a group than between groups.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 288" role="img" aria-label="Two forms. Equal gaps make it unclear which label goes with which field. Grouped gaps make it clear."><text x="20" y="24" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="start">Equal gaps</text><rect x="20" y="44" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="20" y="64" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><rect x="20" y="104" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="20" y="124" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><rect x="20" y="164" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="20" y="184" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><text x="420" y="24" font-size="15" fill="var(--lime)" font-weight="700" text-anchor="start">Grouped</text><rect x="420" y="44" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="56" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><rect x="420" y="110" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="122" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><rect x="420" y="176" width="90" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="188" width="300" height="28" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--muted)" stroke-width="1.5" /><text x="20" y="272" font-size="15" fill="var(--muted)" font-weight="600" text-anchor="start">Which label belongs to which field?</text><text x="420" y="272" font-size="15" fill="var(--lime)" font-weight="700" text-anchor="start">Close means related.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Grid">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>GRID</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Layout grid</p>
+          <h2>Columns, gutters, margins.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 304" role="img" aria-label="A phone with a four-column grid. The heading spans three columns, the image four, two cards two each."><rect x="60" y="6" width="280" height="292" rx="18" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="72" y="20" width="55" height="266" rx="0" fill="rgba(212,241,105,.14)" stroke="none" stroke-width="0" /><rect x="139" y="20" width="55" height="266" rx="0" fill="rgba(212,241,105,.14)" stroke="none" stroke-width="0" /><rect x="206" y="20" width="55" height="266" rx="0" fill="rgba(212,241,105,.14)" stroke="none" stroke-width="0" /><rect x="273" y="20" width="55" height="266" rx="0" fill="rgba(212,241,105,.14)" stroke="none" stroke-width="0" /><rect x="72" y="40" width="189" height="22" rx="4" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="72" y="80" width="256" height="80" rx="6" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="72" y="178" width="122" height="80" rx="6" fill="rgba(255,255,255,.5)" stroke="none" stroke-width="0" /><rect x="206" y="178" width="122" height="80" rx="6" fill="rgba(255,255,255,.5)" stroke="none" stroke-width="0" /><text x="400" y="60" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">390 pt wide</text><text x="400" y="104" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">4 columns</text><text x="400" y="148" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">16 margin</text><text x="400" y="192" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">16 gutter</text><text x="400" y="236" font-size="20" fill="var(--lime)" font-weight="700" text-anchor="start">Snap every edge to a column</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Alignment">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>ALIGNMENT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Alignment</p>
+          <h2>Share one edge.</h2>
+          <p class="lp-subtitle">Every stray edge makes a screen look unfinished.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 270" role="img" aria-label="Five bars with ragged left edges next to five bars sharing one left edge."><text x="20" y="24" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="start">Ragged edges</text><text x="420" y="24" font-size="15" fill="var(--lime)" font-weight="700" text-anchor="start">One left edge</text><rect x="20" y="44" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="44" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="38" y="84" width="242" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="84" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="26" y="124" width="254" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="124" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="46" y="164" width="234" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="164" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="31" y="204" width="249" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><rect x="420" y="204" width="260" height="20" rx="4" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /><line x1="420" y1="34" x2="420" y2="250" stroke="var(--lime)" stroke-width="2" stroke-dasharray="5 4"/></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Gestalt">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>HOW EYES GROUP</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Gestalt</p>
+          <h2>Six ways the eye groups things.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Proximity</strong><h3>Near is related</h3><p>Items close together read as one group.</p></article><article class="s6-card"><strong>Similarity</strong><h3>Alike works alike</h3><p>Same colour and shape suggest the same job.</p></article><article class="s6-card"><strong>Common region</strong><h3>A box groups</h3><p>A card or a background says these belong together.</p></article><article class="s6-card"><strong>Continuity</strong><h3>Eyes follow a line</h3><p>A row or column reads as a path.</p></article><article class="s6-card"><strong>Closure</strong><h3>The mind completes shapes</h3><p>Icons can be simple because we fill the gaps.</p></article><article class="s6-card"><strong>Figure and ground</strong><h3>Object against background</h3><p>A dimmed backdrop puts the sheet in front.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Principles">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>SIX PRINCIPLES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Visual principles</p>
+          <h2>Six checks for any screen.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Contrast</strong><h3>Make differences clear</h3><p>If two things differ, differ a lot.</p></article><article class="s6-card"><strong>Hierarchy</strong><h3>Rank everything</h3><p>One first. One second. The rest quiet.</p></article><article class="s6-card"><strong>Balance</strong><h3>Spread the weight</h3><p>Heavy on one side needs a counterweight.</p></article><article class="s6-card"><strong>Alignment</strong><h3>Share edges</h3><p>Every element lines up with another.</p></article><article class="s6-card"><strong>Repetition</strong><h3>Do it the same way</h3><p>Same job, same look. Every time.</p></article><article class="s6-card"><strong>White space</strong><h3>Leave room</h3><p>Empty space is not wasted. It is rest.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Foundations exercise">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>YOUR TURN · 0:45–1:25</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Restructure your screens.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>0:45</b><span>Squint test. Blur your screen. Mark what you see first, second, third. Change the screen until that order is right.</span></article><article><b>0:55</b><span>Space. Snap every gap to the 8 scale. Related items closer than unrelated ones.</span></article><article><b>1:10</b><span>Align. Pick one left edge. Move everything to it.</span></article><article><b>1:20</b><span>Run the critique prompt once. Fix its top two.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 1:25:</strong> every screen has one clear first thing, and every gap is a multiple of 8.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Critique prompt">
+      <div class="slide-meta"><span>ACT 1 · FOUNDATIONS</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI critique</p>
+          <h2>Ask for a visual critique.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a senior UI designer.
+Context: [your idea]. This is screen [n]: [what the user does here]. A screenshot is attached.
+Task: Critique the visual design only.
+Format: A table with Issue, Where, Why it hurts, Fix. Eight rows at most, biggest first.
+Constraints: Judge hierarchy, spacing, alignment, type, colour contrast and states. Do not suggest new features. Give sizes in px and colours in hex.</pre></div><p class="s7-how"><b>How to use</b>Attach one screenshot. Fill the brackets. Fix the top two rows, then run it again on the new screenshot. Trust your eyes over the AI when they disagree.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Break 1">
+      <div class="slide-meta"><span>BREAK</span><span>1:25–1:35</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten minutes</p>
+          <h2>Break.</h2>
+          
+        </div>
+        <p class="lp-subtitle">Back at 1:35 for type and colour.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="T question">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>1:35–3:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 2 · Type and colour</p>
+        <h2>Why does this text<br><em>make your eyes work?</em></h2>
+        <p class="approach-intro-lede">Size, line height and contrast. One of them is off.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Type scale">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>TYPE SCALE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Type scale</p>
+          <h2>Pick sizes by a ratio, not by feel.</h2>
+          <p class="lp-subtitle">Start at 16 and multiply by 1.25. Six sizes are enough for most apps.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 254" role="img" aria-label="A type scale at 1.25 ratio: 16, 20, 25, 31, 39 and 49 pixels."><text x="20" y="59" font-size="49" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="59" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">49 px · Display</text><text x="20" y="108" font-size="39" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="108" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">39 px · Title</text><text x="20" y="149" font-size="31" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="149" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">31 px · Heading</text><text x="20" y="184" font-size="25" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="184" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">25 px · Subhead</text><text x="20" y="214" font-size="20" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="214" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">20 px · Large</text><text x="20" y="240" font-size="16" fill="var(--paper)" font-weight="700" text-anchor="start">Calm starts here</text><text x="560" y="240" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="start">16 px · Body</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Type pairing">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>FONTS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Choosing fonts</p>
+          <h2>One family. Two at most.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Rule 1</strong><h3>One or two families</h3><p>A heading font and a body font. Never three.</p></article><article class="s6-card"><strong>Rule 2</strong><h3>Pair by contrast</h3><p>A serif heading with a sans body works. Two similar fonts clash.</p></article><article class="s6-card"><strong>Rule 3</strong><h3>Use weight for rank</h3><p>Regular, medium and bold in one family make a full hierarchy.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Readable">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>READABILITY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Readable text</p>
+          <h2>Four numbers to remember.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Size</strong><h3>16 px or more</h3><p>Body text on a phone. Smaller needs a reason.</p></article><article class="s6-card"><strong>Line height</strong><h3>1.4 to 1.6</h3><p>Body text. Headings can be tighter, around 1.2.</p></article><article class="s6-card"><strong>Line length</strong><h3>45 to 75 characters</h3><p>Longer lines tire the eye.</p></article><article class="s6-card"><strong>Alignment</strong><h3>Left-aligned</h3><p>Centre only short lines, like a title.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Colour model">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>COLOUR THEORY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Colour theory</p>
+          <h2>Hue. Saturation. Lightness.</h2>
+          <p class="lp-subtitle">Change one at a time. Most palettes need lightness steps, not more hues.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 260" role="img" aria-label="Three gradient strips: hue, saturation and lightness."><defs><linearGradient id="gh"><stop offset="0.000" stop-color="#EB4747"/><stop offset="0.167" stop-color="#EBEB47"/><stop offset="0.333" stop-color="#47EB47"/><stop offset="0.500" stop-color="#47EBEB"/><stop offset="0.667" stop-color="#4747EB"/><stop offset="0.833" stop-color="#EB47EB"/><stop offset="1.000" stop-color="#EB4747"/></linearGradient><linearGradient id="gs"><stop offset="0.000" stop-color="#808080"/><stop offset="0.500" stop-color="#4650B9"/><stop offset="1.000" stop-color="#0D20F2"/></linearGradient><linearGradient id="gl"><stop offset="0.000" stop-color="#030417"/><stop offset="0.250" stop-color="#0E177E"/><stop offset="0.500" stop-color="#192AE6"/><stop offset="0.750" stop-color="#818AF1"/><stop offset="1.000" stop-color="#E8EAFC"/></linearGradient></defs><text x="20" y="42" font-size="20" fill="var(--lime)" font-weight="800" text-anchor="start">Hue</text><text x="20" y="64" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="start">Which colour</text><rect x="200" y="14" width="560" height="44" rx="8" fill="url(#gh)"/><text x="20" y="126" font-size="20" fill="var(--lime)" font-weight="800" text-anchor="start">Saturation</text><text x="20" y="148" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="start">How vivid</text><rect x="200" y="98" width="560" height="44" rx="8" fill="url(#gs)"/><text x="20" y="210" font-size="20" fill="var(--lime)" font-weight="800" text-anchor="start">Lightness</text><text x="20" y="232" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="start">How light or dark</text><rect x="200" y="182" width="560" height="44" rx="8" fill="url(#gl)"/></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Colour roles">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>COLOUR ROLES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Colour roles</p>
+          <h2>Sixty. Thirty. Ten.</h2>
+          <p class="lp-subtitle">Most of the screen is neutral. Brand supports. Accent is for the one action that matters.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 244" role="img" aria-label="A 60, 30, 10 split of neutral, brand and accent, and four meaning colours."><rect x="20" y="30" width="456" height="90" rx="0" fill="#2a2c36" stroke="var(--muted)" stroke-width="1" /><rect x="476" y="30" width="228" height="90" rx="0" fill="#5B6CFF" stroke="none" stroke-width="0" /><rect x="704" y="30" width="76" height="90" rx="0" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="36" y="70" font-size="20" fill="var(--paper)" font-weight="800" text-anchor="start">60% Neutral</text><text x="36" y="96" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="start">Backgrounds, surfaces, text</text><text x="490" y="70" font-size="20" fill="#fff" font-weight="800" text-anchor="start">30% Brand</text><text x="490" y="96" font-size="14" fill="#fff" font-weight="600" text-anchor="start">Key surfaces</text><text x="742" y="70" font-size="20" fill="#101116" font-weight="800" text-anchor="middle">10%</text><text x="742" y="96" font-size="14" fill="#101116" font-weight="700" text-anchor="middle">Accent</text><text x="20" y="168" font-size="16" fill="var(--muted)" font-weight="700" text-anchor="start">Meaning colours</text><rect x="20" y="182" width="170" height="44" rx="8" fill="#4ADE80" stroke="none" stroke-width="0" /><text x="105" y="210" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Success</text><rect x="210" y="182" width="170" height="44" rx="8" fill="#FBBF24" stroke="none" stroke-width="0" /><text x="295" y="210" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Warning</text><rect x="400" y="182" width="170" height="44" rx="8" fill="#FF7A7A" stroke="none" stroke-width="0" /><text x="485" y="210" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Error</text><rect x="590" y="182" width="170" height="44" rx="8" fill="#60A5FA" stroke="none" stroke-width="0" /><text x="675" y="210" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Info</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Tints">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>BUILD A SCALE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">One colour, nine steps</p>
+          <h2>Make a scale from your brand colour.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 204" role="img" aria-label="A nine-step scale of one blue from 50 to 800."><rect x="20" y="40" width="78" height="90" rx="8" fill="#ECEEFD" stroke="none" stroke-width="0" /><text x="59" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">50</text><rect x="106" y="40" width="78" height="90" rx="8" fill="#D0D3FB" stroke="none" stroke-width="0" /><text x="145" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">100</text><rect x="192" y="40" width="78" height="90" rx="8" fill="#A1A8F7" stroke="none" stroke-width="0" /><text x="231" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">200</text><rect x="278" y="40" width="78" height="90" rx="8" fill="#6874F3" stroke="none" stroke-width="0" /><text x="317" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">300</text><rect x="364" y="40" width="78" height="90" rx="8" fill="#2F3FEE" stroke="none" stroke-width="0" /><text x="403" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">400</text><rect x="450" y="40" width="78" height="90" rx="8" fill="#1222D9" stroke="var(--lime)" stroke-width="3" /><text x="489" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">500</text><rect x="536" y="40" width="78" height="90" rx="8" fill="#0E1BAA" stroke="none" stroke-width="0" /><text x="575" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">600</text><rect x="622" y="40" width="78" height="90" rx="8" fill="#0A137B" stroke="none" stroke-width="0" /><text x="661" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">700</text><rect x="708" y="40" width="78" height="90" rx="8" fill="#060C4B" stroke="none" stroke-width="0" /><text x="747" y="152" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">800</text><text x="20" y="26" font-size="14" fill="var(--muted)" font-weight="700" text-anchor="start">Tints</text><text x="780" y="26" font-size="14" fill="var(--muted)" font-weight="700" text-anchor="end">Shades</text><text x="20" y="190" font-size="17" fill="var(--paper)" font-weight="600" text-anchor="start">500 is the brand colour. 50 tints a background. 700 is the pressed state.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Contrast">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>CONTRAST</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Accessibility</p>
+          <h2>Check every text pair.</h2>
+          <p class="lp-subtitle">White on this blue misses 4.5 : 1 for body text. It passes for large text.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 224" role="img" aria-label="Four text and background pairs with their contrast ratios and pass or fail."><rect x="20" y="20" width="176" height="96" rx="10" fill="#D4F169" stroke="var(--muted)" stroke-width="1" /><text x="108" y="78" font-size="24" fill="#101116" font-weight="800" text-anchor="middle">Pay now</text><text x="108" y="146" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">14.9 : 1</text><text x="108" y="172" font-size="16" fill="var(--lime)" font-weight="800" text-anchor="middle">PASS</text><rect x="212" y="20" width="176" height="96" rx="10" fill="#767676" stroke="var(--muted)" stroke-width="1" /><text x="300" y="78" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="middle">Pay now</text><text x="300" y="146" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">4.5 : 1</text><text x="300" y="172" font-size="16" fill="var(--lime)" font-weight="800" text-anchor="middle">PASS</text><rect x="404" y="20" width="176" height="96" rx="10" fill="#FFFFFF" stroke="var(--muted)" stroke-width="1" /><text x="492" y="78" font-size="24" fill="#9A9A9A" font-weight="800" text-anchor="middle">Pay now</text><text x="492" y="146" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">2.8 : 1</text><text x="492" y="172" font-size="16" fill="#FF7A7A" font-weight="800" text-anchor="middle">FAIL</text><rect x="596" y="20" width="176" height="96" rx="10" fill="#5B6CFF" stroke="var(--muted)" stroke-width="1" /><text x="684" y="78" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="middle">Pay now</text><text x="684" y="146" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="middle">4.2 : 1</text><text x="684" y="172" font-size="16" fill="#FF7A7A" font-weight="800" text-anchor="middle">FAIL</text><text x="400" y="212" font-size="17" fill="var(--muted)" font-weight="600" text-anchor="middle">Body text needs 4.5 : 1. Large text and icons need 3 : 1.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Dark mode">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>DARK MODE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Dark mode</p>
+          <h2>Do not just invert.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1 · Not pure black</strong><h3>Use a dark grey</h3><p>Very dark grey, not #000, is easier on the eyes.</p></article><article class="s6-card"><strong>2 · Soften colours</strong><h3>Lower saturation</h3><p>Vivid colours glare on dark. Use lighter, calmer steps.</p></article><article class="s6-card"><strong>3 · Depth by lightness</strong><h3>Higher is lighter</h3><p>A raised surface is a lighter grey, not a heavier shadow.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Colour meaning">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>MEANING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Colour and meaning</p>
+          <h2>Never rely on colour alone.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Pair it</strong><h3>Colour plus a word or icon</h3><p>Error is red, an icon and a sentence.</p></article><article class="s6-card"><strong>Keep it</strong><h3>One meaning per colour</h3><p>If red means error, red never means sale.</p></article><article class="s6-card"><strong>Test it</strong><h3>Greyscale view</h3><p>Turn colour off. Can you still use the screen?</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Type and colour exercise">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>YOUR TURN · 2:15–3:00</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Style your screens.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>2:15</b><span>Type. Choose the families. Save six text styles in Figma.</span></article><article><b>2:30</b><span>Colour. Build brand, neutral, accent and meaning colours as Figma variables. Light mode first.</span></article><article><b>2:45</b><span>Apply both to every screen. Check each text pair with a contrast checker.</span></article><article><b>2:55</b><span>Fix every pair below 4.5 : 1.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 3:00:</strong> six text styles, a colour set as variables, and no text pair below 4.5 : 1.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Type prompt">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Get a type system.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a UI designer.
+Context: [your idea], a mobile app for [user]. Mood: [three words, for example calm, clear, warm].
+Task: Propose a type system.
+Format: One table with Style, Font, Size, Weight, Line height. Styles: Display, Title, Heading, Body, Caption, Button.
+Constraints: One or two families from Google Fonts. Body 16 px or more. Scale ratio 1.25. Body line height 1.4 to 1.6. Explain each choice in one line.</pre></div><p class="s7-how"><b>How to use</b>Read the answer, then choose. You decide the fonts. Check each one exists in Figma. Save the six styles.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Palette prompt">
+      <div class="slide-meta"><span>ACT 2 · TYPE AND COLOUR</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Get a palette.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a UI designer.
+Context: [your idea], for [user]. Mood: [three words]. My brand colour, if I have one: [hex or none].
+Task: Build a colour palette for light and dark mode.
+Format: One table with Role, Light hex, Dark hex. Roles: Background, Surface, Text, Text muted, Brand, Accent, Success, Warning, Error, Border.
+Constraints: Body text on its background reaches 4.5:1. Large text and icons reach 3:1. Show the ratio beside each text pair. Never use colour alone to show a state.</pre></div><p class="s7-how"><b>How to use</b>Paste your answer into Figma as variables. Check every ratio yourself with a contrast checker. Do not trust a number you did not test.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Break 2">
+      <div class="slide-meta"><span>BREAK</span><span>3:00–3:10</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten minutes</p>
+          <h2>Break.</h2>
+          
+        </div>
+        <p class="lp-subtitle">Back at 3:10 for components and systems.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="C question">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>3:10–4:20</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 3 · Components and systems</p>
+        <h2>Why does a good app<br><em>feel like one family?</em></h2>
+        <p class="approach-intro-lede">Every button, field and card comes from the same few parts.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Buttons">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>BUTTONS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Buttons</p>
+          <h2>One primary per screen.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 204" role="img" aria-label="Primary, secondary and tertiary buttons."><rect x="40" y="30" width="200" height="52" rx="26" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="140" y="63" font-size="19" fill="#101116" font-weight="800" text-anchor="middle">Pay now</text><rect x="300" y="30" width="200" height="52" rx="26" fill="none" stroke="var(--lime)" stroke-width="2" /><text x="400" y="63" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">Save for later</text><text x="620" y="63" font-size="19" fill="var(--paper)" font-weight="700" text-anchor="middle">Skip</text><line x1="596" y1="72" x2="644" y2="72" stroke="var(--paper)" stroke-width="1.5"/><text x="140" y="118" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">Primary</text><text x="140" y="142" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">One per screen</text><text x="400" y="118" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">Secondary</text><text x="400" y="142" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Another way forward</text><text x="620" y="118" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">Tertiary</text><text x="620" y="142" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Low priority</text><text x="400" y="190" font-size="16" fill="var(--paper)" font-weight="600" text-anchor="middle">Height 48. The label is a verb. The loudest colour goes to the one action that matters.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Button states">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>STATES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">States</p>
+          <h2>Five states for every button.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 172" role="img" aria-label="A button in five states: default, pressed, focus, disabled and loading."><rect x="20" y="30" width="130" height="44" rx="22" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="85" y="58" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Pay now</text><text x="85" y="108" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">Default</text><rect x="174" y="30" width="130" height="44" rx="22" fill="#B5D14E" stroke="none" stroke-width="0" /><text x="239" y="58" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Pay now</text><text x="239" y="108" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">Pressed</text><rect x="323" y="25" width="140" height="54" rx="31" fill="none" stroke="var(--paper)" stroke-width="2" /><rect x="328" y="30" width="130" height="44" rx="22" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="393" y="58" font-size="16" fill="#101116" font-weight="800" text-anchor="middle">Pay now</text><text x="393" y="108" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">Focus</text><rect x="482" y="30" width="130" height="44" rx="22" fill="rgba(255,255,255,.1)" stroke="none" stroke-width="0" /><text x="547" y="58" font-size="16" fill="var(--muted)" font-weight="800" text-anchor="middle">Pay now</text><text x="547" y="108" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">Disabled</text><rect x="636" y="30" width="130" height="44" rx="22" fill="var(--lime)" stroke="none" stroke-width="0" /><circle cx="686" cy="52" r="4" fill="#101116" opacity="0.35"/><circle cx="701" cy="52" r="4" fill="#101116" opacity="0.6499999999999999"/><circle cx="716" cy="52" r="4" fill="#101116" opacity="0.95"/><text x="701" y="108" font-size="15" fill="var(--paper)" font-weight="700" text-anchor="middle">Loading</text><text x="400" y="158" font-size="17" fill="var(--lime)" font-weight="700" text-anchor="middle">A button is not finished until all five are designed.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Fields">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>FORMS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Form fields</p>
+          <h2>Label. Field. Helper. Error.</h2>
+          <p class="lp-subtitle">Keep the label above the field. Say what is wrong and how to fix it.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 150" role="img" aria-label="A text field in default, focus and error states, each with a label and helper text."><text x="20" y="20" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="start">Default</text><text x="20" y="52" font-size="14" fill="var(--paper)" font-weight="600" text-anchor="start">Phone number</text><rect x="20" y="62" width="230" height="44" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="34" y="90" font-size="16" fill="var(--paper)" font-weight="500" text-anchor="start">98765 43210</text><text x="20" y="132" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="start">We send a code by text.</text><text x="280" y="20" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="start">Focus</text><text x="280" y="52" font-size="14" fill="var(--paper)" font-weight="600" text-anchor="start">Phone number</text><rect x="280" y="62" width="230" height="44" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="3" /><text x="294" y="90" font-size="16" fill="var(--paper)" font-weight="500" text-anchor="start">98765 43210</text><text x="280" y="132" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="start">We send a code by text.</text><text x="540" y="20" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="start">Error</text><text x="540" y="52" font-size="14" fill="var(--paper)" font-weight="600" text-anchor="start">Phone number</text><rect x="540" y="62" width="230" height="44" rx="8" fill="rgba(255,255,255,.04)" stroke="#FF7A7A" stroke-width="2.5" /><text x="554" y="90" font-size="16" fill="var(--paper)" font-weight="500" text-anchor="start">98765 4</text><text x="540" y="132" font-size="14" fill="#FF7A7A" font-weight="500" text-anchor="start">! Enter all 10 digits.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Touch">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>TOUCH TARGETS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Touch targets</p>
+          <h2>Fingers need room.</h2>
+          <p class="lp-subtitle">Keep at least 8 px between tappable things.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 226" role="img" aria-label="A 24 pixel icon inside a 44 point iOS tap target and a 48 dp Android tap target."><rect x="60" y="56.0" width="72" height="72" rx="8" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><text x="96.0" y="190" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">24 px</text><text x="96.0" y="214" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Icon</text><rect x="260" y="26.0" width="132" height="132" rx="8" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><rect x="290.0" y="56.0" width="72" height="72" rx="8" fill="rgba(255,255,255,.25)" stroke="none" stroke-width="0" /><text x="326.0" y="190" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">44 pt</text><text x="326.0" y="214" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">iOS tap target</text><rect x="520" y="20.0" width="144" height="144" rx="8" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><rect x="556.0" y="56.0" width="72" height="72" rx="8" fill="rgba(255,255,255,.25)" stroke="none" stroke-width="0" /><text x="592.0" y="190" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">48 dp</text><text x="592.0" y="214" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Android tap target</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Shape">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>SHAPE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Shape</p>
+          <h2>Pick a radius. Keep it.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 212" role="img" aria-label="Four boxes with corner radius 0, 8, 16 and pill."><rect x="30" y="20" width="150" height="100" rx="0" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><text x="105" y="150" font-size="16" fill="var(--paper)" font-weight="700" text-anchor="middle">0 · sharp</text><rect x="220" y="20" width="150" height="100" rx="8" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><text x="295" y="150" font-size="16" fill="var(--paper)" font-weight="700" text-anchor="middle">8 · friendly</text><rect x="410" y="20" width="150" height="100" rx="16" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><text x="485" y="150" font-size="16" fill="var(--paper)" font-weight="700" text-anchor="middle">16 · soft</text><rect x="600" y="20" width="150" height="100" rx="40" fill="rgba(212,241,105,.1)" stroke="var(--lime)" stroke-width="2" /><text x="675" y="150" font-size="16" fill="var(--paper)" font-weight="700" text-anchor="middle">Pill · buttons</text><text x="400" y="196" font-size="18" fill="var(--muted)" font-weight="600" text-anchor="middle">Pick one or two radii. Use them everywhere.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Depth">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>DEPTH</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Depth</p>
+          <h2>Three levels are enough.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Flat</strong><h3>On the page</h3><p>Text and plain content. No shadow.</p></article><article class="s6-card"><strong>Raised</strong><h3>Cards and inputs</h3><p>A soft, small shadow or a thin border. Not both.</p></article><article class="s6-card"><strong>Floating</strong><h3>Sheets and menus</h3><p>A larger shadow, because it sits above everything.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Icons">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>ICONS AND IMAGES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Icons and images</p>
+          <h2>One style, everywhere.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Icons</strong><h3>One set, one weight</h3><p>Same stroke width, same corners, same size grid, 24 px.</p></article><article class="s6-card"><strong>Labels</strong><h3>Add a word</h3><p>An icon alone is a guess. Add text unless it is universal.</p></article><article class="s6-card"><strong>Images</strong><h3>One ratio, one crop</h3><p>Pick 16:9 or 1:1 and use it for the same job each time.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Tokens">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>TOKENS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Design tokens</p>
+          <h2>Name the value. Use the name.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 224" role="img" aria-label="A raw colour value feeds a token which feeds a component."><defs><marker id="tk8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="40" width="200" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><rect x="46" y="58" width="44" height="44" rx="6" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="104" y="87" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="start">#D4F169</text><path d="M232 80 H298" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#tk8)"/><rect x="300" y="40" width="200" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="400" y="87" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">color/accent</text><path d="M502 80 H568" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#tk8)"/><rect x="570" y="40" width="200" height="80" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="670" y="78" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">button/primary</text><text x="670" y="100" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">/background</text><text x="130" y="152" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">Raw value</text><text x="400" y="152" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">Token: what it is for</text><text x="670" y="152" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">Component: where it is used</text><text x="400" y="204" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">Change one token. Every button follows.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Figma parts">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>IN FIGMA</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Build it in Figma</p>
+          <h2>Four features do the work.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Components</strong><h3>Make it once</h3><p>Select it and press Ctrl or Cmd with Alt and K.</p></article><article class="s6-card"><strong>Variants</strong><h3>Every state in one set</h3><p>Default, pressed, disabled live together.</p></article><article class="s6-card"><strong>Auto layout</strong><h3>Space that follows</h3><p>Padding and gaps stay at 8 when text changes.</p></article><article class="s6-card"><strong>Variables</strong><h3>Colour, type, space</h3><p>Change a variable and every screen updates.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Design system">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>A MINI SYSTEM</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Design system</p>
+          <h2>Six parts. One page.</h2>
+          <p class="lp-subtitle">A mini design system is the page you hand to anyone who builds your app.</p>
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1</strong><h3>Colour</h3><p>Brand, neutral, accent, meaning.</p></article><article class="s6-card"><strong>2</strong><h3>Type</h3><p>Six styles.</p></article><article class="s6-card"><strong>3</strong><h3>Space</h3><p>The 8 scale.</p></article><article class="s6-card"><strong>4</strong><h3>Components</h3><p>Button, input, card, with states.</p></article><article class="s6-card"><strong>5</strong><h3>Icons</h3><p>One set.</p></article><article class="s6-card"><strong>6</strong><h3>Motion</h3><p>Durations and easing.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Components exercise">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>YOUR TURN · 3:35–4:20</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Build your parts.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>3:35</b><span>Button. One component, variants: primary, secondary, pressed, disabled.</span></article><article><b>3:50</b><span>Input. Variants: default, focus, error. Use auto layout.</span></article><article><b>4:00</b><span>Card. One component, used for every card in your app.</span></article><article><b>4:10</b><span>Swap every loose element on your screens for the components.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 4:20:</strong> three components with states, and every screen built from them.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Tokens prompt">
+      <div class="slide-meta"><span>ACT 3 · COMPONENTS AND SYSTEMS</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">For web builds</p>
+          <h2>Move your variables into code.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a front-end developer.
+Context: These are my Figma variables: [paste colours, type sizes, spacing and radius].
+Task: Turn them into CSS custom properties and update my page to use them.
+Format: A :root block, then only the CSS that changed. Name them --color-primary, --space-2 and so on.
+Constraints: Replace every hard-coded colour, size and spacing in my CSS. Do not change the layout. Do not add anything new.</pre></div><p class="s7-how"><b>How to use</b>Copy your Figma variables as text. Paste them in the brackets. Push, wait a minute, open your live build on your phone.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="M question">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>4:20–5:25</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 4 · Motion</p>
+        <h2>You tap. Nothing moves.<br><em>Did it work?</em></h2>
+        <p class="approach-intro-lede">Motion answers that in under 300 milliseconds.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Why motion">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>FOUR JOBS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Why animate</p>
+          <h2>Motion has four jobs.</h2>
+          <p class="lp-subtitle">If a movement does none of these, remove it.</p>
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>1 · Feedback</strong><h3>It heard you</h3><p>A button presses in. A switch slides.</p></article><article class="s6-card"><strong>2 · Orientation</strong><h3>Where did that come from</h3><p>A sheet rises from where you tapped.</p></article><article class="s6-card"><strong>3 · Focus</strong><h3>Look here</h3><p>A new item slides in. An error shakes once.</p></article><article class="s6-card"><strong>4 · Delight</strong><h3>A small reward</h3><p>A check draws itself after you pay.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Duration">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>DURATION</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">How long</p>
+          <h2>Most interface motion takes 100 to 300 ms.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 224" role="img" aria-label="A timeline from 0 to 600 milliseconds. 100 to 300 is the range for most interface motion."><rect x="40.0" y="60" width="120.0" height="64" rx="0" fill="#2a2c36" stroke="var(--line)" stroke-width="1" /><text x="100.0" y="98" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Instant</text><text x="100.0" y="158" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Press</text><rect x="160.0" y="60" width="240.0" height="64" rx="0" fill="rgba(212,241,105,.35)" stroke="var(--line)" stroke-width="1" /><text x="280.0" y="98" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Most UI</text><text x="280.0" y="158" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Menu · toggle · sheet</text><rect x="400.0" y="60" width="240.0" height="64" rx="0" fill="#2a2c36" stroke="var(--line)" stroke-width="1" /><text x="520.0" y="98" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Large moves</text><text x="520.0" y="158" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Full screen</text><rect x="640.0" y="60" width="120.0" height="64" rx="0" fill="#3a2326" stroke="var(--line)" stroke-width="1" /><text x="700.0" y="98" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Slow</text><text x="40.0" y="48" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="middle">0 ms</text><text x="160.0" y="48" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="middle">100 ms</text><text x="400.0" y="48" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="middle">300 ms</text><text x="640.0" y="48" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="middle">500 ms</text><text x="400" y="206" font-size="18" fill="var(--paper)" font-weight="600" text-anchor="middle">Under 100 feels instant. Over 500 feels slow.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Easing">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>EASING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Easing</p>
+          <h2>Nothing in life moves at one speed.</h2>
+          <p class="lp-subtitle">Arriving things ease out. Leaving things ease in. Things moving across ease in and out.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 224" role="img" aria-label="Four easing curves: linear, ease-in, ease-out and ease-in-out."><rect x="40" y="20" width="140" height="140" rx="0" fill="rgba(255,255,255,.03)" stroke="var(--line)" stroke-width="1" /><g transform="translate(40,20)"><path d="M0 140 L140 0" fill="none" stroke="var(--lime)" stroke-width="3"/></g><text x="110.0" y="188" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Linear</text><text x="110.0" y="210" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Loaders</text><rect x="230" y="20" width="140" height="140" rx="0" fill="rgba(255,255,255,.03)" stroke="var(--line)" stroke-width="1" /><g transform="translate(230,20)"><path d="M0 140 C58.8 140 140 0 140 0" fill="none" stroke="var(--lime)" stroke-width="3"/></g><text x="300.0" y="188" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Ease-in</text><text x="300.0" y="210" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Leaving</text><rect x="420" y="20" width="140" height="140" rx="0" fill="rgba(255,255,255,.03)" stroke="var(--line)" stroke-width="1" /><g transform="translate(420,20)"><path d="M0 140 C0 140 81.2 0 140 0" fill="none" stroke="var(--lime)" stroke-width="3"/></g><text x="490.0" y="188" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Ease-out</text><text x="490.0" y="210" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Arriving</text><rect x="610" y="20" width="140" height="140" rx="0" fill="rgba(255,255,255,.03)" stroke="var(--line)" stroke-width="1" /><g transform="translate(610,20)"><path d="M0 140 C58.8 140 81.2 0 140 0" fill="none" stroke="var(--lime)" stroke-width="3"/></g><text x="680.0" y="188" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Ease-in-out</text><text x="680.0" y="210" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Moving across</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="See easing">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>WATCH IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Same time. Different feel.</p>
+          <h2>Watch the four move.</h2>
+          <p class="lp-subtitle">All four take 1.6 seconds. Which one feels natural? Which feels like a machine?</p>
+        </div>
+        <div class="s8-tracks"><div class="s8-track"><b>Linear</b><div class="s8-lane"><div class="s8-dot" style="animation-timing-function:linear"></div></div></div><div class="s8-track"><b>Ease-in</b><div class="s8-lane"><div class="s8-dot" style="animation-timing-function:ease-in"></div></div></div><div class="s8-track"><b>Ease-out</b><div class="s8-lane"><div class="s8-dot" style="animation-timing-function:ease-out"></div></div></div><div class="s8-track"><b>Ease-in-out</b><div class="s8-lane"><div class="s8-dot" style="animation-timing-function:ease-in-out"></div></div></div></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Press demo">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>FEEDBACK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Micro-feedback</p>
+          <h2>Which button feels alive?</h2>
+          
+        </div>
+        <div class="s8-demo"><article><div class="s8-btn">Pay now</div><span>No feedback</span></article><article><div class="s8-btn s8-press">Pay now</div><span>Press feedback · 120 ms</span></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Micro">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>MICRO-INTERACTION</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Micro-interactions</p>
+          <h2>Trigger. Rules. Feedback. Loop.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 222" role="img" aria-label="Trigger, rules, feedback and loop for tapping a heart."><defs><marker id="mi8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="20" y="50" width="160" height="100" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="100" y="82" font-size="15" fill="var(--lime)" font-weight="800" text-anchor="middle">Trigger</text><text x="100" y="112" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">Tap the heart</text><path d="M182 100 H212" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mi8)"/><rect x="215" y="50" width="160" height="100" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="295" y="82" font-size="15" fill="var(--lime)" font-weight="800" text-anchor="middle">Rules</text><text x="295" y="112" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">Save the item</text><path d="M377 100 H407" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mi8)"/><rect x="410" y="50" width="160" height="100" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="490" y="82" font-size="15" fill="var(--lime)" font-weight="800" text-anchor="middle">Feedback</text><text x="490" y="112" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">Heart fills, small</text><text x="490" y="132" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">pop, count +1</text><path d="M572 100 H602" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#mi8)"/><rect x="605" y="50" width="160" height="100" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="685" y="82" font-size="15" fill="var(--lime)" font-weight="800" text-anchor="middle">Loop</text><text x="685" y="112" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">Tap again to</text><text x="685" y="132" font-size="15" fill="var(--paper)" font-weight="600" text-anchor="middle">undo</text><text x="400" y="204" font-size="18" fill="var(--muted)" font-weight="600" text-anchor="middle">A micro-interaction is one small, complete moment.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Transitions">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>TRANSITIONS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Transitions</p>
+          <h2>Pick the move that matches the meaning.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 252" role="img" aria-label="Four screen transitions: fade, push, sheet and expand."><defs><marker id="tr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="40" y="10" width="110" height="180" rx="16" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="54" y="30" width="82" height="130" rx="8" fill="rgba(212,241,105,.25)" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="95" y="218" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Fade</text><text x="95" y="240" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Same level</text><rect x="230" y="10" width="110" height="180" rx="16" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="270" y="30" width="82" height="130" rx="8" fill="rgba(212,241,105,.25)" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M326 98 H286" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#tr8)"/><text x="285" y="218" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Push</text><text x="285" y="240" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Go deeper</text><rect x="420" y="10" width="110" height="180" rx="16" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="428" y="112" width="94" height="70" rx="12" fill="rgba(212,241,105,.25)" stroke="var(--lime)" stroke-width="1.5" /><path d="M475 108 V70" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#tr8)"/><text x="475" y="218" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Sheet</text><text x="475" y="240" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Quick task, then back</text><rect x="610" y="10" width="110" height="180" rx="16" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="626" y="40" width="40" height="40" rx="6" fill="var(--lime)" stroke="none" stroke-width="0" /><path d="M670 78 L688 100" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#tr8)"/><rect x="624" y="100" width="82" height="76" rx="8" fill="rgba(212,241,105,.25)" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="665" y="218" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Expand</text><text x="665" y="240" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Same object, more detail</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Twelve 1">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>THE 12 PRINCIPLES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Animation principles</p>
+          <h2>Six that matter most in UI.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Timing</strong><h3>Speed sets the mood</h3><p>Quick is light. Slow is heavy.</p></article><article class="s6-card"><strong>Slow in, slow out</strong><h3>Easing</h3><p>Start and end gently.</p></article><article class="s6-card"><strong>Anticipation</strong><h3>A small wind-up</h3><p>A button dips before it fires.</p></article><article class="s6-card"><strong>Follow-through</strong><h3>Settle after</h3><p>A sheet overshoots, then rests.</p></article><article class="s6-card"><strong>Staging</strong><h3>One focus at a time</h3><p>Move the thing that matters. Keep the rest still.</p></article><article class="s6-card"><strong>Squash and stretch</strong><h3>Press scale</h3><p>Scale to 0.96 on press. Keep it subtle.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Twelve 2">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>THE 12 PRINCIPLES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The other six</p>
+          <h2>In interface terms.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Arcs</strong><h3>Natural paths</h3><p>Things that fly across curve a little.</p></article><article class="s6-card"><strong>Secondary action</strong><h3>A supporting move</h3><p>The count ticks up as the heart fills.</p></article><article class="s6-card"><strong>Exaggeration</strong><h3>Use sparingly</h3><p>Only for one big moment, like success.</p></article><article class="s6-card"><strong>Straight ahead, pose to pose</strong><h3>Keyframes</h3><p>Design the start and the end. The tool fills between.</p></article><article class="s6-card"><strong>Solid drawing</strong><h3>Consistent depth</h3><p>Same shadows and angles on every layer.</p></article><article class="s6-card"><strong>Appeal</strong><h3>Character</h3><p>Pick a motion personality and keep to it.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Motion rules">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>DO AND DO NOT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Keep it quiet</p>
+          <h2>Four ways motion goes wrong.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Too slow</strong><h3>Over 500 ms</h3><p>The user waits. Shorten it.</p></article><article class="s6-card"><strong>Too much</strong><h3>Everything moves</h3><p>Motion loses its meaning. Move one thing.</p></article><article class="s6-card"><strong>Blocking</strong><h3>Cannot tap during it</h3><p>Never make people wait for an animation to end.</p></article><article class="s6-card"><strong>No fallback</strong><h3>Ignores reduced motion</h3><p>Some people get ill from movement. Offer a still version.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Smart animate">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>IN FIGMA</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Smart animate</p>
+          <h2>Two frames. One connection.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Duplicate</strong> the frame. Change the one thing: position, size, opacity or colour.</span></li><li><span class="lp-rule-num">02</span><span><strong>Keep layer names</strong> identical in both frames. Smart animate matches by name.</span></li><li><span class="lp-rule-num">03</span><span><strong>Connect</strong> them in Prototype. Trigger: On click, or While pressing.</span></li><li><span class="lp-rule-num">04</span><span><strong>Set</strong> Animation to Smart animate, Easing to Ease out, Duration to 250 ms.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>If nothing animates,</strong> the layer names differ between the two frames.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Motion exercise">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>YOUR TURN · 4:45–5:25</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Add three moments.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>4:45</b><span>Button press. While pressing, Smart animate, 120 ms.</span></article><article><b>4:55</b><span>Sheet or screen change. On click, Smart animate, ease-out, 250 ms.</span></article><article><b>5:05</b><span>Success. A short confirmation after the main task.</span></article><article><b>5:15</b><span>Play it on your phone. Fix the timing, then stop.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 5:25:</strong> three working interactions, played on your phone.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Motion prompt">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Write the motion spec.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a UI motion designer.
+Context: [your idea]. These are the three moments I will animate: [1 button press, 2 sheet opening, 3 success after the main task].
+Task: Write a motion spec for each.
+Format: One table with Moment, What moves, Duration in ms, Easing, Why it helps the user.
+Constraints: Durations 100 to 300 ms. Enter with ease-out, exit with ease-in. Nothing moves without a reason. Add a reduced-motion fallback for each.</pre></div><p class="s7-how"><b>How to use</b>Fill in your three moments. Paste the table into your Figma notes. Use these numbers when you set the prototype.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Motion CSS">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">For web builds</p>
+          <h2>Put the motion in code.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a front-end developer.
+Context: This is my page: [paste your HTML and CSS]. This is my motion spec: [paste the table].
+Task: Add the three animations in CSS.
+Format: The CSS to add, and any class to change in the HTML. Keep it short.
+Constraints: Animate only transform and opacity. Use the durations and easing in my spec. Wrap them so people who set prefers-reduced-motion see no movement. Do not change the layout.</pre></div><p class="s7-how"><b>How to use</b>Paste your HTML, CSS and the spec table. Add only the CSS it gives you. Check it on your phone, then check it again with reduced motion on.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Make restyle">
+      <div class="slide-meta"><span>ACT 4 · MOTION</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">For your Make prototype</p>
+          <h2>Restyle the Make prototype.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Restyle my prototype. Keep every screen, the flow and the copy as they are.
+Type: [paste your type scale]. Colours: [paste your palette, hex].
+Spacing: multiples of 8. Radius: [8] on cards, pill on buttons.
+Buttons: one primary per screen, 48 px tall. Show pressed and disabled states.
+Motion: [button press scales to 0.96 in 120 ms], [the sheet slides up in 250 ms, ease-out].
+Do not add features.</pre></div><p class="s7-how"><b>How to use</b>Paste your type scale and palette. Attach your new frames. Say what motion to add. Run it, then check the result against your Figma frames.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="A question">
+      <div class="slide-meta"><span>ACT 5 · ASSEMBLE AND CRITIQUE</span><span>5:25–6:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 5 · Assemble and critique</p>
+        <h2>Which screen changed<br><em>the most today?</em></h2>
+        <p class="approach-intro-lede">Put BEFORE and AFTER side by side.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Assemble">
+      <div class="slide-meta"><span>ACT 5 · ASSEMBLE AND CRITIQUE</span><span>YOUR TURN · 5:25–6:00</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Show the change.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>5:25</b><span>Assemble the board: BEFORE and AFTER side by side, three screens.</span></article><article><b>5:35</b><span>Critique. Swap with another team. Each gives one keep and one fix per check.</span></article><article><b>5:50</b><span>Submit your Figma link and your updated build.</span></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Critique">
+      <div class="slide-meta"><span>ACT 5 · ASSEMBLE AND CRITIQUE</span><span>SIX CHECKS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Critique</p>
+          <h2>Six checks. One keep and one fix each.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1 · Hierarchy</strong><h3>First thing</h3><p>Can I see it in two seconds?</p></article><article class="s6-card"><strong>2 · Space</strong><h3>Gaps</h3><p>Are all gaps multiples of 8?</p></article><article class="s6-card"><strong>3 · Type</strong><h3>Readable</h3><p>Body 16 or more, clear scale?</p></article><article class="s6-card"><strong>4 · Colour</strong><h3>Contrast</h3><p>Every pair 4.5 : 1 or better?</p></article><article class="s6-card"><strong>5 · Components</strong><h3>Same family</h3><p>Do all buttons and cards match?</p></article><article class="s6-card"><strong>6 · Motion</strong><h3>Purposeful</h3><p>Does each move help the user?</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Keep practising">
+      <div class="slide-meta"><span>AFTER TODAY</span><span>PRACTICE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Keep going</p>
+          <h2>Five habits. Ten minutes a day.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Copy</strong><h3>Rebuild one screen</h3><p>Pick a screen from an app you admire. Rebuild it in Figma pixel by pixel.</p></article><article class="s6-card"><strong>Squint</strong><h3>Blur your own work</h3><p>Do it before you call anything finished.</p></article><article class="s6-card"><strong>Measure</strong><h3>Check the numbers</h3><p>Gaps, sizes and contrast ratios. Never guess.</p></article><article class="s6-card"><strong>Collect</strong><h3>Save good motion</h3><p>Screen-record apps that feel good. Note the duration.</p></article><article class="s6-card"><strong>Read</strong><h3>Platform guidelines</h3><p>Apple Human Interface Guidelines and Material Design 3.</p></article><article class="s6-card"><strong>Share</strong><h3>Ask for a critique</h3><p>Post a before and after. Ask what to keep and what to fix.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Links">
+      <div class="slide-meta"><span>AFTER TODAY</span><span>LINKS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Keep these open</p>
+          <h2>Four sites to bookmark.</h2>
+          
+        </div>
+        <div class="s6-resource-links"><a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener">Apple Human Interface Guidelines</a><a href="https://m3.material.io/" target="_blank" rel="noopener">Material Design 3</a><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM contrast checker</a><a href="https://easings.net/" target="_blank" rel="noopener">Easing cheat sheet</a></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Assignment 08">
+      <div class="slide-meta"><span>ASSIGNMENT</span><span>SESSION 08</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Assignment 08</p>
+          <h2>UI polish file.</h2>
+          
+        </div>
+        <p class="lp-subtitle">One Figma page with: BEFORE and AFTER for three screens, a one-page style guide (type scale, palette with contrast ratios, spacing, components with states), and a prototype with three animated moments. If you built in code, push your tokens and one animation to your live build. Share the Figma link and your build.</p>
+        <div class="lp-checkpoint"><p><strong>Check:</strong> could another designer rebuild your app from this page alone?</p></div>
+      </div>
+    </section>
+
+    <section class="slide cover title-only" data-title="Every pixel has a reason">
+      <div class="slide-meta"><span>SESSION 08</span><span>UI CRAFT</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">Close</p>
+        <h1>Every pixel<br>has a reason.</h1>
+        <p class="lede">Ask why before you ship.</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="Slide controls">
+    <button class="prev" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" aria-live="polite">01 / 67</span>
+    <button class="next" type="button" aria-label="Next slide">→</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <script src="deck.js"></script>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pre = b.parentElement.querySelector('pre');
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
