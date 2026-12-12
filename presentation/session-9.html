@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Session 9 · Present it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css?v=23">
+  <link rel="stylesheet" href="deck-v2.css?v=12">
+  <link rel="stylesheet" href="mobile.css?v=9">
+  <style>
+    .s6-two, .s6-three, .s6-four {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .s6-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s6-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .s6-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .s6-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+    .s6-card strong {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--lime);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .s6-card h3 {
+      margin: 0 0 .45rem;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      line-height: 1.1;
+    }
+    .s6-card p { color: var(--muted); font-size: clamp(.72rem, .95vw, .84rem); line-height: 1.55; }
+    .s6-path {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+    .s6-path span {
+      flex: 1;
+      padding: .85rem .65rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      text-align: center;
+      font-size: clamp(.68rem, .95vw, .86rem);
+      line-height: 1.35;
+    }
+    .s6-path b { color: var(--lime); font-size: 1.25rem; }
+    .s6-symbols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .7rem;
+      margin-top: 1.25rem;
+    }
+    .s6-symbols article { text-align: center; padding: .9rem .65rem; border: 1px solid var(--line); }
+    .s6-symbols strong { display: block; color: var(--lime); margin-bottom: .4rem; font-size: .85rem; }
+    .s6-symbols span { color: var(--muted); font-size: .75rem; }
+    .s6-shape {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 34px;
+      margin: 0 auto .65rem;
+      border: 1px solid var(--lime);
+      color: var(--paper);
+      font-size: .6rem;
+      letter-spacing: .06em;
+    }
+    .s6-shape.oval { width: 66px; border-radius: 999px; }
+    .s6-shape.diamond { width: 36px; height: 36px; transform: rotate(45deg); }
+    .s6-shape.diamond span { transform: rotate(-45deg); }
+    .s6-source { margin-top: 1.1rem; font-size: .75rem; color: var(--muted); }
+    .s6-source a { color: var(--lime); }
+    .s6-resource-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .8rem; }
+    .s6-resource-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(212,241,105,.35);
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .s6-resource-links a:hover, .s6-resource-links a:focus-visible {
+      background: rgba(212,241,105,.08);
+      text-decoration: underline;
+    }
+    .s6-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+    .s6-output-card { padding: .7rem .8rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-output-card h3 { margin: 0 0 .35rem; color: var(--lime); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .s6-output-card p, .s6-output-card li { color: var(--muted); font-size: clamp(.65rem, .82vw, .76rem); line-height: 1.4; }
+    .s6-output-card ol, .s6-output-card ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+    .s6-output-card li { margin: .08rem 0; }
+    .s6-prompt {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(212,241,105,.24);
+      background: rgba(0,0,0,.2);
+      color: var(--paper);
+      font: clamp(.67rem, .85vw, .82rem)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .s6-login-root, .s6-login-choice {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      border: 1px solid var(--lime);
+      background: rgba(212,241,105,.07);
+      text-align: center;
+      font-size: .8rem;
+    }
+    .s6-login-root { border-radius: 999px; }
+    .s6-login-down { margin: .25rem auto; color: var(--lime); text-align: center; }
+    .s6-login-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .s6-login-branch { padding: .8rem 1rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .s6-login-branch h3 { margin: 0 0 .55rem; color: var(--lime); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s6-login-step { padding: .48rem .6rem; border: 1px solid var(--line); text-align: center; font-size: .72rem; line-height: 1.35; }
+    .s6-login-arrow { margin: .12rem 0; color: var(--lime); text-align: center; line-height: 1; }
+    .s6-login-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .5rem; }
+    .s6-login-outcomes span { padding: .45rem; background: rgba(212,241,105,.06); color: var(--paper); font-size: .65rem; line-height: 1.4; }
+    .s6-login-note { margin-top: .55rem; color: var(--muted); font-size: .62rem; line-height: 1.4; }
+    @media (max-width: 800px) {
+      .s6-two, .s6-three, .s6-four { grid-template-columns: 1fr; }
+      .s6-path { display: grid; grid-template-columns: 1fr; }
+      .s6-path b { transform: rotate(90deg); text-align: center; }
+      .s6-symbols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s6-login-branches, .s6-login-outcomes { grid-template-columns: 1fr; }
+      .s6-output-grid { grid-template-columns: 1fr; }
+    }
+  
+    .s7-copy { float: right; margin: 0 0 .5rem .75rem; padding: .3rem .7rem; border: 1px solid rgba(212,241,105,.35); background: transparent; color: var(--lime); font: 700 .68rem/1 var(--sans, inherit); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .s7-copy:hover, .s7-copy:focus-visible { background: rgba(212,241,105,.1); }
+    .s7-prompt { max-height: 56vh; overflow: auto; font-size: clamp(.72rem, 1vw, 1rem); }
+    .s7-prompt.long { font-size: clamp(.62rem, .82vw, .84rem); }
+    .s7-fig { margin: 1rem 0 0; display: flex; justify-content: center; }
+    .s7-fig svg { width: 100%; max-width: 900px; max-height: 50vh; }
+    .s6-four .s6-card h3 { font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+    .s7-term svg { width: 56px; height: 42px; margin-bottom: .4rem; }
+    .s7-how { margin-top: .85rem; padding: .7rem .95rem; border-left: 3px solid var(--lime); background: rgba(212,241,105,.06); color: var(--paper); font-size: clamp(.72rem, .95vw, .88rem); line-height: 1.5; }
+    .s7-how b { color: var(--lime); letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; margin-right: .5rem; }
+    .s7-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.1rem; }
+    .s7-times article { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-times b { color: var(--lime); font-size: .8rem; letter-spacing: .04em; }
+    .s7-times span { font-size: clamp(.7rem, .95vw, .86rem); line-height: 1.35; }
+    .s7-audit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+    .s7-audit article { padding: .75rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .s7-audit h3 { margin: 0 0 .25rem; font-family: var(--serif); font-size: clamp(.95rem, 1.3vw, 1.2rem); }
+    .s7-audit h3 i { color: var(--lime); font-style: normal; font-family: inherit; font-size: .7rem; letter-spacing: .12em; margin-right: .5rem; }
+    .s7-audit p { margin: 0; color: var(--muted); font-size: clamp(.64rem, .85vw, .78rem); line-height: 1.45; }
+    .s7-audit em { display: block; margin-top: .3rem; color: var(--lime); font-style: normal; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+    .s7-q { display: grid; gap: .5rem; margin-top: 1rem; counter-reset: q; }
+    .s7-q article { display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; padding: .7rem .9rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); align-items: baseline; }
+    .s7-q b { color: var(--lime); font-size: .8rem; letter-spacing: .08em; }
+    .s7-q span { font-size: clamp(.8rem, 1.1vw, 1rem); }
+    .s7-q2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; }
+    .s7-q2 article { grid-template-columns: 1.6rem 1fr; padding: .45rem .65rem; }
+    .s7-q2 span { font-size: clamp(.6rem, .82vw, .78rem); }
+    .s7-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.6rem; }
+    .s7-opts article { padding: 1rem 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,.04); display: grid; gap: .5rem; align-content: start; }
+    .s7-opts b { color: var(--lime); font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1; }
+    .s7-opts span { font-size: clamp(.9rem, 1.45vw, 1.35rem); font-weight: 700; line-height: 1.25; }
+    @media (max-width: 800px) { .s7-opts { grid-template-columns: 1fr; } }
+    .s7-bigq { font-weight: 800; font-size: clamp(2rem, 4.2vw, 4.2rem) !important; line-height: 1.3 !important; max-width: 24ch; margin-bottom: .4em; }
+    .s7-q small { display: block; color: var(--muted); font-size: .72em; margin-top: .15rem; }
+    @media (max-width: 800px) { .s7-times, .s7-audit { grid-template-columns: 1fr; } .s7-prompt { max-height: 40vh; } }
+</style>
+</head>
+<body class="deck-v2" data-deck-title="Session 9 · Present it">
+  <main class="deck" aria-live="polite">
+    <section class="slide cover title-only is-active" data-title="Session 9 · Present it">
+      <div class="slide-meta"><span>SESSION 09</span><span>DESIGN PRESENTATION · 6 HOURS</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">Story first, screens second</p>
+        <h1>Present<br>it.</h1>
+        <p class="lede">Can a room say yes in five minutes?</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The day">
+      <div class="slide-meta"><span>TODAY</span><span>6 HOURS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Teach, then do</p>
+          <h2>Five blocks. You end with a deck, a page and a talk.</h2>
+          <p class="lp-subtitle">You present the app you designed and built. Every block ends with something you can use.</p>
+        </div>
+        <div class="s7-times"><article><b>0:00–0:20</b><span>Open: present in 60 seconds, save your BEFORE</span></article><article><b>0:20–1:30</b><span>Story: audience, ask, arc, titles</span></article><article><b>1:30–1:40</b><span>Break</span></article><article><b>1:40–3:00</b><span>The deck: slides, flow, evidence</span></article><article><b>3:00–3:10</b><span>Break</span></article><article><b>3:10–4:20</b><span>Deliver: open, demo, questions, feedback</span></article><article><b>4:20–5:25</b><span>Lead: stakeholders, metrics, trade-offs</span></article><article><b>5:25–6:00</b><span>Present: four minutes each, one minute of questions</span></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Open">
+      <div class="slide-meta"><span>OPEN · 0:00–0:20</span><span>BEFORE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Before anything else</p>
+          <h2>Present in 60 seconds.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>0:00</b><span>Tell a partner about your app in 60 seconds, any way you like.</span></article><article><b>0:08</b><span>Your partner writes down: what was the point, and what did they remember?</span></article><article><b>0:15</b><span>Save their notes. This is your BEFORE.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 0:20:</strong> your partner’s notes on what the point was.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="S question">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>0:20–1:30</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 1 · Story</p>
+        <h2>You show the screen first.<br><em>Why does the room look lost?</em></h2>
+        <p class="approach-intro-lede">They do not know the problem yet.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Watch">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>WATCH · 3 MIN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Watch</p>
+          <h2>Nielsen Norman Group: How to Present UX Design Ideas.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1</strong><h3>Do not just show the solution</h3><p>A screen alone does not explain itself.</p></article><article class="s6-card"><strong>2</strong><h3>Set the stage</h3><p>Give the background the room needs to understand the design.</p></article><article class="s6-card"><strong>3</strong><h3>Tell the full UX story</h3><p>Follow with visuals that carry the story to the end.</p></article></div><div class="s6-resource-links"><a href="https://www.youtube.com/watch?v=2brmo3wgG48" target="_blank" rel="noopener">Watch the video, 2 min 41 s</a></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Stage">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>THE ORDER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Three steps</p>
+          <h2>Stage. Solution. Story.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 232" role="img" aria-label="Three steps: stage the problem, show the solution, tell the story with visuals."><defs><marker id="st9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="40" width="220" height="120" rx="12" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="140" y="82" font-size="21" fill="var(--lime)" font-weight="800" text-anchor="middle">1 · Stage</text><text x="140" y="114" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="middle">Who it is for</text><text x="140" y="138" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">The problem, the goal</text><path d="M254 100 H284" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#st9)"/><rect x="290" y="40" width="220" height="120" rx="12" fill="rgba(212,241,105,.12)" stroke="var(--lime)" stroke-width="2" /><text x="400" y="82" font-size="21" fill="var(--lime)" font-weight="800" text-anchor="middle">2 · Solution</text><text x="400" y="114" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="middle">What you made</text><text x="400" y="138" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">The screens</text><path d="M514 100 H544" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#st9)"/><rect x="550" y="40" width="220" height="120" rx="12" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="660" y="82" font-size="21" fill="var(--lime)" font-weight="800" text-anchor="middle">3 · Story</text><text x="660" y="114" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="middle">Why it works</text><text x="660" y="138" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Flow, before and after, proof</text><text x="400" y="210" font-size="20" fill="var(--paper)" font-weight="800" text-anchor="middle">Never open with the screen.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Audience">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>WHO IS IN THE ROOM</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Audience</p>
+          <h2>Know what each person listens for.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Executive</strong><h3>Outcome, risk, cost</h3><p>Will this move the number? What could go wrong?</p></article><article class="s6-card"><strong>Product manager</strong><h3>Scope, users, timing</h3><p>What is in, what is out, when can it ship?</p></article><article class="s6-card"><strong>Engineer</strong><h3>Feasibility and states</h3><p>What are the edge cases? How hard is it to build?</p></article><article class="s6-card"><strong>Designer</strong><h3>Craft and reasoning</h3><p>Why this pattern? Is it consistent?</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="The ask">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>THE DECISION</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">The ask</p>
+          <h2>Know the one decision you need.</h2>
+          <p class="lp-subtitle">Say it in the first minute and again on the last slide.</p>
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Approve</strong><h3>Yes or no</h3><p>They decide whether it goes ahead.</p></article><article class="s6-card"><strong>Choose</strong><h3>Pick an option</h3><p>You show options and recommend one.</p></article><article class="s6-card"><strong>Advise</strong><h3>Give feedback</h3><p>You want ideas while it can still change.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Arc">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>THE ARC</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Story arc</p>
+          <h2>Context. Problem. Insight. Solution. Ask.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 210" role="img" aria-label="A story arc: context, problem, insight, solution, ask."><defs><marker id="ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="15" y="50" width="130" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="80" y="90" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Context</text><text x="80" y="116" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">Who, where</text><path d="M147 95 H173" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ar9)"/><rect x="175" y="50" width="130" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="240" y="90" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Problem</text><text x="240" y="116" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">What hurts</text><path d="M307 95 H333" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ar9)"/><rect x="335" y="50" width="130" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="400" y="90" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Insight</text><text x="400" y="116" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">What we learned</text><path d="M467 95 H493" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ar9)"/><rect x="495" y="50" width="130" height="90" rx="10" fill="rgba(212,241,105,.15)" stroke="var(--lime)" stroke-width="2" /><text x="560" y="90" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">Solution</text><text x="560" y="116" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">What we made</text><path d="M627 95 H653" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ar9)"/><rect x="655" y="50" width="130" height="90" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="720" y="90" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Ask</text><text x="720" y="116" font-size="14" fill="var(--muted)" font-weight="500" text-anchor="middle">What we need</text><text x="400" y="190" font-size="17" fill="var(--muted)" font-weight="600" text-anchor="middle">Proof sits between the solution and the ask.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Pyramid">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>ANSWER FIRST</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Answer first</p>
+          <h2>Say the recommendation, then the reasons.</h2>
+          <p class="lp-subtitle">People follow better when they know where you are going.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 296" role="img" aria-label="A pyramid: the recommendation on top, three reasons, then the evidence."><polygon points="330,16 470,16 520,100 280,100" fill="rgba(212,241,105,.25)" stroke="var(--lime)" stroke-width="2"/><polygon points="280,108 520,108 590,192 210,192" fill="rgba(255,255,255,.06)" stroke="var(--lime)" stroke-width="2"/><polygon points="204,200 596,200 670,284 130,284" fill="rgba(255,255,255,.03)" stroke="var(--lime)" stroke-width="2"/><text x="400" y="62" font-size="18" fill="var(--lime)" font-weight="800" text-anchor="middle">Recommendation</text><text x="400" y="156" font-size="20" fill="var(--paper)" font-weight="800" text-anchor="middle">Three reasons</text><text x="400" y="250" font-size="20" fill="var(--paper)" font-weight="800" text-anchor="middle">Evidence: quotes, tests, numbers</text><text x="684" y="60" font-size="14" fill="var(--lime)" font-weight="700" text-anchor="start">Say this first</text><text x="684" y="160" font-size="14" fill="var(--muted)" font-weight="700" text-anchor="start">Then this</text><text x="684" y="250" font-size="14" fill="var(--muted)" font-weight="700" text-anchor="start">Keep this ready</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Titles">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>TITLES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Titles</p>
+          <h2>A title is a sentence, not a topic.</h2>
+          
+        </div>
+        <div class="s6-two"><article class="s6-card"><strong>Topic title</strong><h3>Checkout redesign</h3><p>Names the subject. Says nothing.</p></article><article class="s6-card"><strong>Point title</strong><h3>Checkout drops from five steps to two</h3><p>States the point. Read only the titles and you have the story.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Time">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>FIVE MINUTES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Time</p>
+          <h2>Spend the time on the solution.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 190" role="img" aria-label="A five minute talk split into context 30 seconds, problem 60, solution 120, proof 60 and ask 30."><rect x="40" y="50" width="72.0" height="70" rx="0" fill="rgba(255,255,255,.05)" stroke="var(--lime)" stroke-width="1.5" /><text x="76.0" y="82" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">Context</text><text x="76.0" y="104" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">30 s</text><rect x="112.0" y="50" width="144.0" height="70" rx="0" fill="rgba(255,255,255,.05)" stroke="var(--lime)" stroke-width="1.5" /><text x="184.0" y="82" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">Problem</text><text x="184.0" y="104" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">60 s</text><rect x="256.0" y="50" width="288.0" height="70" rx="0" fill="rgba(212,241,105,.3)" stroke="var(--lime)" stroke-width="1.5" /><text x="400.0" y="82" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">Solution</text><text x="400.0" y="104" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">120 s</text><rect x="544.0" y="50" width="144.0" height="70" rx="0" fill="rgba(255,255,255,.05)" stroke="var(--lime)" stroke-width="1.5" /><text x="616.0" y="82" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">Proof</text><text x="616.0" y="104" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">60 s</text><rect x="688.0" y="50" width="72.0" height="70" rx="0" fill="rgba(255,255,255,.05)" stroke="var(--lime)" stroke-width="1.5" /><text x="724.0" y="82" font-size="16" fill="var(--paper)" font-weight="800" text-anchor="middle">Ask</text><text x="724.0" y="104" font-size="14" fill="var(--muted)" font-weight="600" text-anchor="middle">30 s</text><text x="400" y="170" font-size="18" fill="var(--muted)" font-weight="600" text-anchor="middle">A five-minute talk. Leave the last minute for questions.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Story exercise">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>YOUR TURN · 0:55–1:30</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Build your story.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>0:55</b><span>Write your audience and the one decision you need from them.</span></article><article><b>1:05</b><span>Put six story beats on notes: Context, Problem, Insight, Solution, Proof, Ask.</span></article><article><b>1:15</b><span>Write each beat as a title that is a full sentence.</span></article><article><b>1:25</b><span>Run the titles prompt. Keep what is better.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 1:30:</strong> an audience, one decision, and six sentence titles that tell the story.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Story prompt">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Get a story outline.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt long">Act as a head of design coaching me.
+Context: I designed [your app] for [user]. My audience is [who, for example a product manager and two engineers]. I have [5] minutes. The decision I need from them: [your ask].
+Task: Turn my notes into a story outline.
+Format: Six slides: Context, Problem, Insight, Solution, Proof, Ask. For each, one sentence as the slide title and one line on what to show.
+Constraints: Titles are full sentences that state the point. Start with the audience's problem, not my screens. Use only facts from my notes: [paste notes]. Do not invent numbers.</pre></div><p class="s7-how"><b>How to use</b>Paste your notes where it says so. Read the outline, then change it. It is a draft. You know the audience.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Titles prompt">
+      <div class="slide-meta"><span>ACT 1 · STORY</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Tighten the titles.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a presentation editor.
+Context: These are the slide titles of my design presentation, in order: [paste titles].
+Task: Rewrite each title so it states the point as a sentence.
+Format: A table with Old title and New title. Each new title under 12 words.
+Constraints: Read only the titles, in order. They must tell the whole story on their own. Do not add claims I did not make.</pre></div><p class="s7-how"><b>How to use</b>Paste only your titles. If the new list does not tell the whole story on its own, a slide is missing.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Break 1">
+      <div class="slide-meta"><span>BREAK</span><span>1:30–1:40</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten minutes</p>
+          <h2>Break.</h2>
+          
+        </div>
+        <p class="lp-subtitle">Back at 1:40 to build the deck.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="D question">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>1:40–3:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 2 · The deck</p>
+        <h2>Which slide did the room<br><em>actually read?</em></h2>
+        <p class="approach-intro-lede">Usually the one with a single idea.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Anatomy">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>ONE SLIDE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Slide anatomy</p>
+          <h2>One slide. One idea.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 280" role="img" aria-label="A slide with a sentence title, one visual and one takeaway line."><rect x="40" y="10" width="460" height="258" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="64" y="56" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="start">Checkout drops from five steps to two</text><rect x="64" y="78" width="280" height="150" rx="8" fill="rgba(255,255,255,.12)" stroke="none" stroke-width="0" /><rect x="362" y="78" width="114" height="150" rx="8" fill="rgba(212,241,105,.2)" stroke="none" stroke-width="0" /><text x="419" y="160" font-size="17" fill="var(--lime)" font-weight="800" text-anchor="middle">3 fewer taps</text><rect x="64" y="242" width="200" height="8" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><circle cx="540" cy="45" r="11" fill="var(--lime)"/><text x="540" y="50" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">1</text><text x="562" y="51" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">Title: the point as a sentence</text><circle cx="540" cy="150" r="11" fill="var(--lime)"/><text x="540" y="155" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">2</text><text x="562" y="156" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">One visual: show, do not tell</text><circle cx="540" cy="246" r="11" fill="var(--lime)"/><text x="540" y="251" font-size="14" fill="#101116" font-weight="800" text-anchor="middle">3</text><text x="562" y="252" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">One takeaway line</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Clear slide">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>BEFORE AND AFTER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Compare</p>
+          <h2>Cut the bullets. Show the change.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 270" role="img" aria-label="A crowded slide with bullets next to a clear slide with a sentence title and one visual."><text x="20" y="22" font-size="15" fill="#FF7A7A" font-weight="800" text-anchor="start">Hard to read</text><text x="420" y="22" font-size="15" fill="var(--lime)" font-weight="800" text-anchor="start">Easy to read</text><rect x="20" y="34" width="360" height="220" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="36" y="66" font-size="17" fill="var(--paper)" font-weight="700" text-anchor="start">Checkout redesign</text><rect x="36" y="86" width="220" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="102" width="190" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="118" width="160" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="134" width="220" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="150" width="190" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="166" width="160" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="36" y="182" width="220" height="6" rx="3" fill="rgba(255,255,255,.35)" stroke="none" stroke-width="0" /><rect x="270" y="90" width="90" height="70" rx="4" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="0" /><rect x="270" y="170" width="90" height="50" rx="4" fill="rgba(255,255,255,.18)" stroke="none" stroke-width="0" /><rect x="420" y="34" width="360" height="220" rx="8" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="436" y="70" font-size="22" fill="var(--paper)" font-weight="800" text-anchor="start">Five steps became two</text><rect x="436" y="90" width="328" height="110" rx="8" fill="rgba(212,241,105,.15)" stroke="none" stroke-width="0" /><text x="600" y="154" font-size="20" fill="var(--lime)" font-weight="800" text-anchor="middle">Before  →  After</text><rect x="436" y="220" width="180" height="8" rx="3" fill="rgba(255,255,255,.4)" stroke="none" stroke-width="0" /></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Flow">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>SHOW THE FLOW</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Storyboard</p>
+          <h2>Show the journey in frames.</h2>
+          <p class="lp-subtitle">A row of screens with one caption each explains a flow faster than a paragraph.</p>
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 256" role="img" aria-label="Four phone frames in a row: start, choose, pay, done."><defs><marker id="sb9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="30" y="10" width="100" height="170" rx="14" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="44" y="28" width="72" height="10" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="44" y="50" width="72" height="56" rx="6" fill="rgba(255,255,255,.15)" stroke="none" stroke-width="0" /><rect x="44" y="136" width="72" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="80" y="206" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Start</text><path d="M136 95 H206" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#sb9)"/><rect x="220" y="10" width="100" height="170" rx="14" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="234" y="28" width="72" height="10" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="234" y="50" width="72" height="56" rx="6" fill="rgba(255,255,255,.15)" stroke="none" stroke-width="0" /><rect x="234" y="136" width="72" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="270" y="206" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Choose</text><path d="M326 95 H396" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#sb9)"/><rect x="410" y="10" width="100" height="170" rx="14" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="424" y="28" width="72" height="10" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="424" y="50" width="72" height="56" rx="6" fill="rgba(255,255,255,.15)" stroke="none" stroke-width="0" /><rect x="424" y="136" width="72" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="460" y="206" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Pay</text><path d="M516 95 H586" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#sb9)"/><rect x="600" y="10" width="100" height="170" rx="14" fill="rgba(255,255,255,.03)" stroke="var(--muted)" stroke-width="1.5" /><rect x="614" y="28" width="72" height="10" rx="3" fill="var(--paper)" stroke="none" stroke-width="0" /><rect x="614" y="50" width="72" height="56" rx="6" fill="rgba(255,255,255,.15)" stroke="none" stroke-width="0" /><rect x="614" y="136" width="72" height="24" rx="12" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="650" y="206" font-size="17" fill="var(--paper)" font-weight="800" text-anchor="middle">Done</text><text x="400" y="240" font-size="18" fill="var(--lime)" font-weight="700" text-anchor="middle">One frame. One step. One caption.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Annotate">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>SCREENSHOTS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Annotate</p>
+          <h2>Point at the part that matters.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Crop</strong><h3>Show only the part</h3><p>A whole screen hides the point. Crop to the change.</p></article><article class="s6-card"><strong>Highlight</strong><h3>One box, one colour</h3><p>Use your accent colour to draw attention once.</p></article><article class="s6-card"><strong>Caption</strong><h3>One line</h3><p>Say what the user does or feels here.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Evidence">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>PROOF</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Evidence</p>
+          <h2>Four kinds of proof.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Quote</strong><h3>A real user, in their words</h3><p>Short, with their name or role.</p></article><article class="s6-card"><strong>Number</strong><h3>A measured result</h3><p>Task time, success rate, drop-off. Say how you measured.</p></article><article class="s6-card"><strong>Observation</strong><h3>What you saw</h3><p>A 10-second clip of someone stuck, then succeeding.</p></article><article class="s6-card"><strong>Before and after</strong><h3>Same task, two versions</h3><p>The clearest proof of a change.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Demo">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>DEMO OR VIDEO</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Prototype</p>
+          <h2>Live demo or recorded clip?</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Live</strong><h3>Best when it works</h3><p>Walk only the happy path. Never explore.</p></article><article class="s6-card"><strong>Recorded</strong><h3>Safe</h3><p>A 30-second screen recording. No network, no surprise taps.</p></article><article class="s6-card"><strong>Both</strong><h3>The pro move</h3><p>Demo live. Keep the recording one click away.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Slide type">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>READABLE SLIDES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Type and layout</p>
+          <h2>Make it readable from the back.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Titles</strong><h3>32 pt or more</h3><p>Sentence titles, short enough for two lines.</p></article><article class="s6-card"><strong>Body</strong><h3>20 pt or more</h3><p>If it does not fit, cut words.</p></article><article class="s6-card"><strong>Grid</strong><h3>Same edges every slide</h3><p>Use the 8 scale and one left edge.</p></article><article class="s6-card"><strong>Contrast</strong><h3>4.5 : 1 or better</h3><p>Check light text on photos and on your accent.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Brand">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>CONSISTENCY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your system</p>
+          <h2>Use your own style.</h2>
+          <p class="lp-subtitle">Use what you built in Session 8. It proves the system works.</p>
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Type</strong><h3>The same families</h3><p>The deck looks like the product.</p></article><article class="s6-card"><strong>Colour</strong><h3>The same palette</h3><p>Accent once per slide.</p></article><article class="s6-card"><strong>Components</strong><h3>Real screens</h3><p>Show the product, not a mock of a mock.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Options">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>TRADE-OFFS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Options</p>
+          <h2>Show options. Recommend one.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 236" role="img" aria-label="Three options with option B marked as recommended."><rect x="30" y="40" width="225" height="130" rx="12" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="142" y="82" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="middle">Option A</text><text x="142" y="112" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Smallest change</text><text x="142" y="140" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Fast, low risk, small gain</text><rect x="285" y="40" width="225" height="130" rx="12" fill="rgba(212,241,105,.15)" stroke="var(--lime)" stroke-width="3" /><text x="397" y="82" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="middle">Option B</text><text x="397" y="112" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Redesign checkout</text><text x="397" y="140" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Medium effort, biggest gain</text><rect x="345" y="20" width="105" height="28" rx="14" fill="var(--lime)" stroke="none" stroke-width="0" /><text x="397" y="40" font-size="13" fill="#101116" font-weight="800" text-anchor="middle">Recommended</text><rect x="540" y="40" width="225" height="130" rx="12" fill="rgba(255,255,255,.04)" stroke="var(--muted)" stroke-width="1.5" /><text x="652" y="82" font-size="15" fill="var(--muted)" font-weight="700" text-anchor="middle">Option C</text><text x="652" y="112" font-size="19" fill="var(--paper)" font-weight="800" text-anchor="middle">Rebuild the app</text><text x="652" y="140" font-size="13" fill="var(--muted)" font-weight="500" text-anchor="middle">Slow, high risk</text><text x="400" y="214" font-size="19" fill="var(--lime)" font-weight="800" text-anchor="middle">Show options. Recommend one. Say why.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Deck exercise">
+      <div class="slide-meta"><span>ACT 2 · THE DECK</span><span>YOUR TURN · 2:10–3:00</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Build the deck.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>2:10</b><span>Build eight slides in Figma Slides, Google Slides or Keynote: one per beat, two for the solution.</span></article><article><b>2:35</b><span>Add the flow as a storyboard and one before and after.</span></article><article><b>2:50</b><span>Cut every word and slide that does not serve the point.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 3:00:</strong> eight slides, each with a sentence title and one visual.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Break 2">
+      <div class="slide-meta"><span>BREAK</span><span>3:00–3:10</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Ten minutes</p>
+          <h2>Break.</h2>
+          
+        </div>
+        <p class="lp-subtitle">Back at 3:10 to practise delivery.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="V question">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>3:10–4:20</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 3 · Deliver</p>
+        <h2>You have thirty seconds<br><em>before they decide to listen.</em></h2>
+        <p class="approach-intro-lede">What do you say first?</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Opening">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>THE OPENING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">First 30 seconds</p>
+          <h2>Open with the problem, not your name.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1</strong><h3>One sentence</h3><p>State the problem in plain words.</p></article><article class="s6-card"><strong>2</strong><h3>Who it hurts</h3><p>Name the user and the moment.</p></article><article class="s6-card"><strong>3</strong><h3>What you will show</h3><p>Tell them the shape: the problem, the fix, the ask.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Voice">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>DELIVERY</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Delivery</p>
+          <h2>Four habits that make you sound sure.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Slow down</strong><h3>Slower than feels right</h3><p>Nerves speed you up. Breathe between slides.</p></article><article class="s6-card"><strong>Pause</strong><h3>After the main point</h3><p>Let it land for two seconds.</p></article><article class="s6-card"><strong>Look up</strong><h3>At people, not slides</h3><p>Know the slide so you do not read it.</p></article><article class="s6-card"><strong>Stand calm</strong><h3>Still hands, steady feet</h3><p>Move on purpose, not from nerves.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Demo steps">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>LIVE DEMO</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Demo rules</p>
+          <h2>Four rules for a live demo.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Set the task</strong> first: “Aarti wants to pay a bill.”</span></li><li><span class="lp-rule-num">02</span><span><strong>Click only the happy path.</strong> Do not explore.</span></li><li><span class="lp-rule-num">03</span><span><strong>Say what the user thinks</strong> at each step.</span></li><li><span class="lp-rule-num">04</span><span><strong>Stop at the success.</strong> Then go back to the slide.</span></li></ol>
+        <div class="lp-checkpoint"><p><strong>If it breaks,</strong> switch to the recording. Do not debug in front of the room.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Questions">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>QUESTIONS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Questions</p>
+          <h2>Listen. Repeat. Answer short.</h2>
+          <p class="lp-subtitle">If you do not know: “I do not know yet. I will find out by Friday.”</p>
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1 · Listen</strong><h3>Let them finish</h3><p>Do not start your answer early.</p></article><article class="s6-card"><strong>2 · Repeat</strong><h3>Say it back</h3><p>It shows you heard, and gives you time to think.</p></article><article class="s6-card"><strong>3 · Answer short</strong><h3>Then check</h3><p>Ask: does that answer it?</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Feedback">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>RECEIVING FEEDBACK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Feedback</p>
+          <h2>Ask for the problem, not the fix.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Ask</strong><h3>“What problem do you see?”</h3><p>People hand you a solution. Look for the need behind it.</p></article><article class="s6-card"><strong>Separate</strong><h3>Problem from opinion</h3><p>Write the problem down. Decide on the fix later.</p></article><article class="s6-card"><strong>Close</strong><h3>Say what you will do</h3><p>Repeat what you heard and what happens next.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Objections">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>PUSHBACK</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Objections</p>
+          <h2>Three you will hear.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>“It costs too much”</strong><h3>Show the smallest version</h3><p>Offer phase one, with a clear result.</p></article><article class="s6-card"><strong>“Engineering says it is hard”</strong><h3>Ask what makes it hard</h3><p>Then offer a simpler version of that part.</p></article><article class="s6-card"><strong>“We do not have the data”</strong><h3>Name what you know</h3><p>Say what you saw, and what test you would run next.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Remote">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>ON A CALL</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Remote</p>
+          <h2>Presenting on a call.</h2>
+          
+        </div>
+        <div class="s6-four"><article class="s6-card"><strong>Share one window</strong><h3>Not the whole screen</h3><p>No notifications. No stray tabs.</p></article><article class="s6-card"><strong>Camera on</strong><h3>At the start and the ask</h3><p>People trust a face.</p></article><article class="s6-card"><strong>Questions</strong><h3>Pause for chat</h3><p>Stop at the end of each section and look.</p></article><article class="s6-card"><strong>Record</strong><h3>So absent people can watch</h3><p>Share the link with the one-pager.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Deliver exercise">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>YOUR TURN · 3:40–4:20</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Rehearse out loud.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>3:40</b><span>Write speaker notes for each slide, 30 seconds each.</span></article><article><b>3:55</b><span>Rehearse in pairs with a timer. Your partner plays the sceptic.</span></article><article><b>4:10</b><span>Run the questions prompt. Write answers to the two worst questions.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 4:20:</strong> you have said the whole talk aloud once, inside the time.</p></div>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Notes prompt">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Write speaker notes.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a speaking coach.
+Context: This is my slide: [title and what it shows]. I have [30 seconds] for it.
+Task: Write speaker notes.
+Format: Three short sentences I can say aloud, then one line that leads into the next slide: [next title].
+Constraints: Plain words, no jargon. Say what the slide shows, why it matters and what I want them to notice.</pre></div><p class="s7-how"><b>How to use</b>Run it for one slide at a time. Say the notes aloud. Change any word that does not sound like you.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Questions prompt">
+      <div class="slide-meta"><span>ACT 3 · DELIVER</span><span>COPY IT</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">AI helper</p>
+          <h2>Practise the hard questions.</h2>
+          
+        </div>
+        <div class="prompt-wrap"><button class="s7-copy" type="button" data-copy>Copy</button><pre class="s6-prompt s7-prompt">Act as a sceptical [product manager / engineer / business head] who has just seen my presentation.
+Context: I presented [your app] for [user]. My recommendation: [your ask]. My evidence: [paste].
+Task: Ask me the five hardest questions you would ask.
+Format: Number them. Ask one at a time. After I answer, give one line of feedback and ask the next.
+Constraints: Include one about cost or time, one about risk, one about a user I did not test with, and one asking why not the alternative. Do not answer for me.</pre></div><p class="s7-how"><b>How to use</b>Pick the role of the person you most fear. Answer out loud, then type your answer. It asks the next one.</p>
+        
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="L question">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>4:20–5:25</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 4 · Lead</p>
+        <h2>Your design is good.<br><em>Why did they still say no?</em></h2>
+        <p class="approach-intro-lede">They heard about it for the first time in the meeting.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Pre-wire">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>PRE-WIRING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Pre-wire</p>
+          <h2>No surprises in the room.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Share early</strong> with the people who decide, before the meeting.</span></li><li><span class="lp-rule-num">02</span><span><strong>Ask one question:</strong> what would stop you saying yes?</span></li><li><span class="lp-rule-num">03</span><span><strong>Fold in the concern</strong> and tell them you did.</span></li><li><span class="lp-rule-num">04</span><span><strong>In the room,</strong> the decision is already half made.</span></li></ol>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Metric chain">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>TIE TO RESULTS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Impact</p>
+          <h2>Link each choice to a result.</h2>
+          
+        </div>
+        <figure class="s7-fig"><svg viewBox="0 0 800 220" role="img" aria-label="A chain from design change to user behaviour to product metric to business result."><defs><marker id="ch9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--lime)"/></marker></defs><rect x="20" y="50" width="160" height="96" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="100" y="84" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="middle">Design change</text><text x="100" y="118" font-size="18" fill="var(--paper)" font-weight="700" text-anchor="middle">One-tap pay</text><path d="M182 98 H212" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ch9)"/><rect x="215" y="50" width="160" height="96" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="295" y="84" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="middle">User behaviour</text><text x="295" y="118" font-size="18" fill="var(--paper)" font-weight="700" text-anchor="middle">Fewer taps</text><path d="M377 98 H407" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ch9)"/><rect x="410" y="50" width="160" height="96" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="490" y="84" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="middle">Product metric</text><text x="490" y="118" font-size="18" fill="var(--paper)" font-weight="700" text-anchor="middle">Task time down</text><path d="M572 98 H602" fill="none" stroke="var(--lime)" stroke-width="2" marker-end="url(#ch9)"/><rect x="605" y="50" width="160" height="96" rx="10" fill="rgba(255,255,255,.04)" stroke="var(--lime)" stroke-width="2" /><text x="685" y="84" font-size="14" fill="var(--lime)" font-weight="800" text-anchor="middle">Business result</text><text x="685" y="118" font-size="18" fill="var(--paper)" font-weight="700" text-anchor="middle">More orders</text><text x="400" y="202" font-size="16" fill="var(--muted)" font-weight="600" text-anchor="middle">Example. Link every design choice to a result the room cares about.</text></svg></figure>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Metrics">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>MEASURES</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Numbers</p>
+          <h2>Six measures designers can use.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Task success</strong><h3>Did they finish?</h3><p>Percent who complete the main task.</p></article><article class="s6-card"><strong>Time on task</strong><h3>How long?</h3><p>Shorter is usually better.</p></article><article class="s6-card"><strong>Error rate</strong><h3>How often wrong?</h3><p>Count wrong taps and failed entries.</p></article><article class="s6-card"><strong>Drop-off</strong><h3>Where do they leave?</h3><p>The step with the biggest fall.</p></article><article class="s6-card"><strong>Support tickets</strong><h3>What do they ask?</h3><p>Fewer questions means a clearer design.</p></article><article class="s6-card"><strong>Satisfaction</strong><h3>How did it feel?</h3><p>A short rating after the task.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Review type">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>WHAT KIND OF MEETING</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Name the meeting</p>
+          <h2>Critique, review or approval?</h2>
+          <p class="lp-subtitle">Say which one it is at the start. Many bad meetings are a mix-up of these three.</p>
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Critique</strong><h3>Early</h3><p>You want ideas. Nothing is final.</p></article><article class="s6-card"><strong>Review</strong><h3>Middle</h3><p>Check it against the goals and the constraints.</p></article><article class="s6-card"><strong>Approval</strong><h3>Late</h3><p>A yes or no. Everything is ready.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Tradeoffs">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>DECISIONS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Trade-offs</p>
+          <h2>Say what you chose not to do.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Name it</strong><h3>What is out</h3><p>Every yes is a no to something else.</p></article><article class="s6-card"><strong>Give the reason</strong><h3>Why not</h3><p>Time, risk, or no evidence yet.</p></article><article class="s6-card"><strong>Write it down</strong><h3>A decision log</h3><p>Date, decision, reason, who decided.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="One page">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>THE ONE-PAGER</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Write it</p>
+          <h2>Seven lines on one page.</h2>
+          
+        </div>
+        <ol class="lp-rules"><li><span class="lp-rule-num">01</span><span><strong>Problem:</strong> one sentence.</span></li><li><span class="lp-rule-num">02</span><span><strong>Users:</strong> who and what they do.</span></li><li><span class="lp-rule-num">03</span><span><strong>Decision needed:</strong> from whom, by when.</span></li><li><span class="lp-rule-num">04</span><span><strong>Recommendation:</strong> what you propose.</span></li><li><span class="lp-rule-num">05</span><span><strong>Evidence:</strong> two or three proofs.</span></li><li><span class="lp-rule-num">06</span><span><strong>Risks:</strong> what could go wrong.</span></li><li><span class="lp-rule-num">07</span><span><strong>Next steps:</strong> who does what.</span></li></ol>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Case study">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>PORTFOLIO</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Case study</p>
+          <h2>The same story, written down.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1 · Context</strong><h3>The product and your role</h3><p>Two sentences.</p></article><article class="s6-card"><strong>2 · Problem</strong><h3>What was wrong</h3><p>For whom.</p></article><article class="s6-card"><strong>3 · Process</strong><h3>What you did</h3><p>Research, ideas, tests.</p></article><article class="s6-card"><strong>4 · Solution</strong><h3>What you made</h3><p>Flow and key screens.</p></article><article class="s6-card"><strong>5 · Result</strong><h3>What changed</h3><p>A number or a quote.</p></article><article class="s6-card"><strong>6 · Learning</strong><h3>What you would do next</h3><p>Be honest.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Culture">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>AS A HEAD OF DESIGN</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Lead the team</p>
+          <h2>Habits that raise the whole team.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Weekly critique</strong><h3>Same time, same format</h3><p>Work in progress, not polished.</p></article><article class="s6-card"><strong>Design principles</strong><h3>Three to five</h3><p>Used to settle arguments.</p></article><article class="s6-card"><strong>Decision log</strong><h3>Write it down</h3><p>So the team can learn from why.</p></article><article class="s6-card"><strong>Share wins</strong><h3>With numbers</h3><p>So the business sees design as a lever.</p></article><article class="s6-card"><strong>Show failures</strong><h3>And the lesson</h3><p>So people take smart risks.</p></article><article class="s6-card"><strong>Grow others</strong><h3>Let them present</h3><p>You are not the only voice in the room.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Lead exercise">
+      <div class="slide-meta"><span>ACT 4 · LEAD</span><span>YOUR TURN · 4:50–5:25</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Make it persuasive.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>4:50</b><span>Add the metric chain and an options slide with one recommendation.</span></article><article><b>5:00</b><span>Write a one-page summary: problem, recommendation, evidence, risks, next steps.</span></article><article><b>5:15</b><span>Pre-wire: send the page to a classmate. Collect one objection and answer it.</span></article></div>
+        <div class="lp-checkpoint"><p><strong>Checkpoint 5:25:</strong> a metric chain, an options slide, a one-pager and one objection answered.</p></div>
+      </div>
+    </section>
+
+    <section class="slide approach-intro" data-title="P question">
+      <div class="slide-meta"><span>ACT 5 · PRESENT</span><span>5:25–6:00</span></div>
+      <div class="approach-intro-content">
+        <p class="eyebrow">Act 5 · Present</p>
+        <h2>Can the room say yes<br><em>in five minutes?</em></h2>
+        <p class="approach-intro-lede">Four minutes of talk. One minute of questions.</p>
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Present order">
+      <div class="slide-meta"><span>ACT 5 · PRESENT</span><span>YOUR TURN · 5:25–6:00</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Your turn</p>
+          <h2>Present.</h2>
+          
+        </div>
+        <div class="s7-times"><article><b>5:25</b><span>Each team presents for 4 minutes.</span></article><article><b>5:29</b><span>One minute of questions from the room.</span></article><article><b>5:30–5:55</b><span>Repeat for every team. Score the six checks.</span></article><article><b>5:55</b><span>Submit your deck and your one-pager.</span></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Score">
+      <div class="slide-meta"><span>ACT 5 · PRESENT</span><span>SIX CHECKS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Score</p>
+          <h2>Six checks for every talk.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>1 · Story</strong><h3>Problem first</h3><p>Did they set the stage before the solution?</p></article><article class="s6-card"><strong>2 · Slides</strong><h3>One idea each</h3><p>Sentence titles, one visual.</p></article><article class="s6-card"><strong>3 · Delivery</strong><h3>Clear and calm</h3><p>Slow, looked up, inside the time.</p></article><article class="s6-card"><strong>4 · Evidence</strong><h3>Proof, not opinion</h3><p>A quote, a number or a before and after.</p></article><article class="s6-card"><strong>5 · The ask</strong><h3>One clear decision</h3><p>Said early and again at the end.</p></article><article class="s6-card"><strong>6 · Questions</strong><h3>Listened and answered</h3><p>Short, honest answers.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Keep practising">
+      <div class="slide-meta"><span>AFTER TODAY</span><span>PRACTICE</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Keep going</p>
+          <h2>Five habits.</h2>
+          
+        </div>
+        <div class="s6-three"><article class="s6-card"><strong>Present weekly</strong><h3>Even to one person</h3><p>Reps matter more than talent.</p></article><article class="s6-card"><strong>Record yourself</strong><h3>Watch it once</h3><p>You will notice what to fix in the first minute.</p></article><article class="s6-card"><strong>Steal structure</strong><h3>From talks you admire</h3><p>Write down their opening and their ask.</p></article><article class="s6-card"><strong>Ask for notes</strong><h3>One keep, one fix</h3><p>From someone who was in the room.</p></article><article class="s6-card"><strong>Write it down</strong><h3>A one-pager per project</h3><p>It is also your portfolio.</p></article><article class="s6-card"><strong>Read</strong><h3>Nielsen Norman Group</h3><p>Short, practical articles on UX work.</p></article></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Links">
+      <div class="slide-meta"><span>AFTER TODAY</span><span>LINKS</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Keep these open</p>
+          <h2>Where to go next.</h2>
+          
+        </div>
+        <div class="s6-resource-links"><a href="https://www.youtube.com/watch?v=2brmo3wgG48" target="_blank" rel="noopener">NN/g: How to Present UX Design Ideas</a><a href="https://www.nngroup.com/" target="_blank" rel="noopener">Nielsen Norman Group</a></div>
+        
+      </div>
+    </section>
+
+    <section class="slide lesson-plan" data-title="Assignment 09">
+      <div class="slide-meta"><span>ASSIGNMENT</span><span>SESSION 09</span></div>
+      <div class="lp-body">
+        <div class="lp-heading">
+          <p class="eyebrow">Assignment 09</p>
+          <h2>Present your design.</h2>
+          
+        </div>
+        <p class="lp-subtitle">Submit your eight-slide deck, a one-page summary and a recording of your 4-minute talk. Add a short note on the one objection you expect and your answer. Check: could someone who was not in the room say yes from your page alone?</p>
+        <div class="lp-checkpoint"><p><strong>Check:</strong> do the titles alone tell the story?</p></div>
+      </div>
+    </section>
+
+    <section class="slide cover title-only" data-title="Close">
+      <div class="slide-meta"><span>SESSION 09</span><span>PRESENT IT</span></div>
+      <div class="grid-lines"></div>
+      <div class="cover-content">
+        <p class="eyebrow">Close</p>
+        <h1>Story first,<br>screens second.</h1>
+        <p class="lede">Set the stage. Then show it.</p>
+      </div>
+      <div class="cover-footer"><span>UI/UX Design in Practice</span><span>REVA UNIVERSITY</span></div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="Slide controls">
+    <button class="prev" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" aria-live="polite">01 / 56</span>
+    <button class="next" type="button" aria-label="Next slide">→</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <script src="deck.js"></script>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pre = b.parentElement.querySelector('pre');
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

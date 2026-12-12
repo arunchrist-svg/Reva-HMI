@@ -122,6 +122,19 @@ window.CLASS_GALLERY = {
         { label: "Studio sheet", href: "session-8-guide.html", note: "Keep open" }
       ],
       assignmentIds: ["assign-ui-polish"]
+    },
+    {
+      id: "session-9",
+      number: "09",
+      date: "Date to be confirmed",
+      title: "Present it",
+      focus: "Present your design like a head of design: story first, a clear deck, calm delivery, and the stakeholder moves that get a yes.",
+      status: "published",
+      slides: [
+        { label: "Session 9 deck", href: "session-9.html", note: "Classroom" },
+        { label: "Studio sheet", href: "session-9-guide.html", note: "Keep open" }
+      ],
+      assignmentIds: ["assign-present"]
     }
   ],
   assignments: [
@@ -188,6 +201,14 @@ window.CLASS_GALLERY = {
       due: "After Session 8",
       summary: "One Figma page: before and after for three screens, a one-page style guide, and a prototype with three animated moments. Share the link and your build.",
       href: "session-8-guide.html#assign"
+    },
+    {
+      id: "assign-present",
+      session: "09",
+      title: "Present your design",
+      due: "After Session 9",
+      summary: "An eight-slide deck, a one-page summary and a recording of your 4-minute talk. Add the one objection you expect and your answer.",
+      href: "session-9-guide.html#assign"
     }
   ]
 };
